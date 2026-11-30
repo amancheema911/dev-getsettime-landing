@@ -17,13 +17,6 @@ type PreviewIcon =
   | "x"
   | "calendar-plus";
 
-type CalendarView = "Today" | "Week" | "Month";
-
-type Toast = {
-  id: number;
-  message: string;
-};
-
 type CalendarEvent = {
   time: string;
   label: string;
@@ -197,7 +190,6 @@ const quickDates = [
   { day: "15", weekday: "Tue" },
   { day: "16", weekday: "Wed" },
 ];
-const calendarViews: CalendarView[] = ["Today", "Week", "Month"];
 
 const calendarDays: CalendarDay[] = [
   {
@@ -250,32 +242,17 @@ const calendarDays: CalendarDay[] = [
 
 export default function FeatureHeroPreview() {
   const showcaseRef = useRef<HTMLDivElement>(null);
-  const toastId = useRef(0);
   const [selectedDay, setSelectedDay] = useState("14");
   const [selectedWeekday, setSelectedWeekday] = useState("Mon");
   const [selectedTime, setSelectedTime] = useState("11:00 am");
-  const [calendarView, setCalendarView] = useState<CalendarView>("Month");
-  const [signupOpen, setSignupOpen] = useState(false);
-  const [toasts, setToasts] = useState<Toast[]>([]);
-
-  function showToast(message: string) {
-    const id = toastId.current + 1;
-    toastId.current = id;
-    setToasts((current) => [...current, { id, message }]);
-    window.setTimeout(() => {
-      setToasts((current) => current.filter((toast) => toast.id !== id));
-    }, 3000);
-  }
 
   function selectDate(day: string, weekday: string) {
     setSelectedDay(day);
     setSelectedWeekday(weekday);
-    showToast(`Viewing availability for ${weekday}, Sep ${day}`);
   }
 
   function selectTimeSlot(time: string) {
     setSelectedTime(time);
-    showToast(`Time slot ${time} selected`);
   }
 
   function cycleQuickDate(direction: number) {
@@ -283,11 +260,6 @@ export default function FeatureHeroPreview() {
     const nextIndex = currentIndex === -1 ? 0 : (currentIndex + direction + quickDates.length) % quickDates.length;
     const next = quickDates[nextIndex];
     selectDate(next.day, next.weekday);
-  }
-
-  function changeCalendarView(view: CalendarView) {
-    setCalendarView(view);
-    showToast(`Switched desktop calendar to ${view} view`);
   }
 
   return (        
@@ -301,32 +273,13 @@ export default function FeatureHeroPreview() {
                     <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
                     </div>
-                    <div className="flex items-center gap-2 pl-1">
-                    <div className="flex h-6 w-6 items-center justify-center rounded-md bg-[#6544E8] text-white">
-                        <Icon name="calendar" className="h-3.5 w-3.5" />
+                    <div className="flex items-center gap-2 pl-1">                    
+                      <span className="text-sm font-bold text-slate-800">Bookings</span>
                     </div>
-                    <span className="text-sm font-bold text-slate-800">Bookings</span>
-                    </div>
-                </div>
-
-                <div className="flex items-center rounded-lg bg-slate-200/70 p-0.5 text-[11px] font-semibold">
-                    {calendarViews.map((view) => (
-                    <button
-                        key={view}
-                        type="button"
-                        onClick={() => changeCalendarView(view)}
-                        className={`rounded-md px-2.5 py-1 transition-all ${calendarView === view ? "bg-white text-[#5032C9] shadow-sm" : "text-slate-600 hover:text-slate-900"}`}
-                    >
-                        {view}
-                    </button>
-                    ))}
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <span className="hidden text-xs font-bold text-slate-700 @min-[680px]:inline">September 2026</span>
-                    <button type="button" onClick={() => setSignupOpen(true)} title="New Appointment" className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#6544E8] text-white shadow-sm transition-colors hover:bg-[#5032C9]">
-                    <Icon name="plus" className="h-4 w-4" />
-                    </button>
+                    <span className="hidden text-xs font-bold text-slate-700 @min-[680px]:inline">September 2026</span>                    
                     <span className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-[#211551] text-[10px] font-bold text-white">ZB</span>
                 </div>
                 </div>
@@ -360,17 +313,17 @@ export default function FeatureHeroPreview() {
                             </span>
                             {active ? <span className="h-1.5 w-1.5 rounded-full bg-[#6544E8]" /> : null}
                         </div>
-                        <div className="space-y-1">
+                        <div className="space-y-2">
                             {cell.events.map((event) => (
                             <div key={event.label} className={`rounded border-l-2 px-1.5 py-1 text-[10px] ${event.box}`}>
-                                <p className={`truncate font-bold ${event.title}`}>{event.time}</p>
-                                <p className={`truncate ${event.detail}`}>{event.label}</p>
+                                <div className={`truncate font-bold ${event.title}`}>{event.time}</div>
+                                <div className={`truncate ${event.detail}`}>{event.label}</div>
                             </div>
                             ))}
                             {cell.booked ? (
                             <div className="animate-fade-in rounded bg-[#6544E8] px-1.5 py-1 text-[10px] text-white shadow-sm">
-                                <p className="truncate font-bold">{selectedTime.toUpperCase()}</p>
-                                <p className="truncate text-[#E2D8FF]">Booked • You</p>
+                                <div className="truncate font-bold">{selectedTime.toUpperCase()}</div>
+                                <div className="truncate text-[#E2D8FF]">Booked • You</div>
                             </div>
                             ) : null}
                             {cell.open ? (
@@ -404,7 +357,7 @@ export default function FeatureHeroPreview() {
                 <div className="mb-2.5 flex items-center justify-between">
                 <div>
                     <h3 className="text-xs font-bold text-slate-900">Available Slots</h3>
-                    <p className="text-[11px] text-slate-500">{selectedWeekday}, Sep {selectedDay} • 30 mins</p>
+                    <div className="text-[11px] text-slate-500">{selectedWeekday}, Sep {selectedDay} • 30 mins</div>
                 </div>
                 <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">IST</span>
                 </div>
@@ -427,9 +380,6 @@ export default function FeatureHeroPreview() {
                 </div>
                 <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
                 <span className="text-[11px] text-slate-500">Selected: <strong className="text-slate-800">Sep {selectedDay}, {selectedTime}</strong></span>
-                <button type="button" onClick={() => showToast(`Test meeting confirmed for Sep ${selectedDay} at ${selectedTime}!`)} className="flex items-center gap-0.5 text-[11px] font-bold text-[#6544E8] hover:text-[#5032C9]">
-                    Book <Icon name="chevron-right" className="h-3 w-3" />
-                </button>
                 </div>
             </div>
 

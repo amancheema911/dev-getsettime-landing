@@ -110,7 +110,7 @@ export default function Features() {
   const [active, setActive] = useState<string>("Overview");
 
   return (
-    <section id="features" className="relative py-14 sm:py-20 scroll-mt-20">
+    <section className="relative py-14 sm:py-20 scroll-mt-20">
       
       <div className="absolute top-10 left-4 sm:top-16 sm:left-6 md:top-20 md:left-10 hidden sm:block w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 bg-indigo-600/30 rounded-full blur-3xl animate-float" />
       <div className="absolute bottom-10 right-4 sm:bottom-16 sm:right-6 md:bottom-20 md:right-10 hidden sm:block w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 bg-emerald-500/20 rounded-full blur-3xl animate-float" />

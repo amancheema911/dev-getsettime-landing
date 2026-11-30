@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import CallToAction from "@/app/component/CallToAction";
 import { APP_NAME, BASE_URL, REGISTER_URL, contactInfo } from "@/lib/config";
 import ScreenGate from "@/app/component/ScreenGate";
@@ -9,6 +8,9 @@ import Button from "@/app/component/ui/button/Button";
 import FeatureHeroPreview from "@/app/component/FeatureHeroPreview";
 import Eventtype from "./Eventtype";
 import TeamsServices from "./TeamsServices";
+import IntakeForm from "./intakeForm";
+import TrustedCompanies from "@/app/component/TrustedCompanies";
+import WorkspaceTeam from "./WorkspaceTeam";
 
 
 const pageUrl = `${BASE_URL}/features-new`;
@@ -131,13 +133,19 @@ export default function FeaturesNewPage() {
         </div>
       </section> 
 
+      <TrustedCompanies />
+
       <Eventtype />
 
       <TeamsServices />
 
+      <IntakeForm />
+
+      <WorkspaceTeam />
+
       <CallToAction
         badge="Start with a live booking page"
-        title="Ready for GetSetTime to manage your appointments"
+        title="What would your day look like with less time spent scheduling?"
         description="Create a workspace, add your services and hours, and share the public booking link. Upgrade from pricing when the team needs more seats."
         buttonLink={`${REGISTER_URL}`}
         buttonText="Start Free"

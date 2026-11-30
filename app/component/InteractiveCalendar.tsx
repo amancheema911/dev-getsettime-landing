@@ -235,7 +235,7 @@ export default function InteractiveCalendar() {
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
             {FEATURES.map((feature) => (
-              <CheckListItem key={feature} text={feature} />
+              <CheckListItem key={feature} text={feature} wrapperClassName="shadow-md rounded-xl bg-white/80 p-2 hover:-translate-y-1 transition-all duration-300"/>
             ))}
           </div>
         </div>

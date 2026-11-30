@@ -1,9 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import Heading from "../component/Heading";
+import { CheckListItem } from "../component/CheckList";
+
 
 type MeetingType = "one-time" | "one-to-one" | "group-class" | "recurring";
-
 type MeetingPreset = {
   label: string;
   audience: string;
@@ -171,6 +173,21 @@ function Icon({
   );
 }
 
+const FeaturePoint = [
+    {
+      title: "Custom durations & buffers",
+      description: "Prevent back-to-back fatigue with smart pre- and post-meeting padding.",
+    },
+    {
+      title: "Multi-location support",
+      description: "Generate Zoom, Google Meet, or Microsoft Teams links, or use a physical address.",
+    },
+    {
+      title: "Flexible booking formats",
+      description: "Choose one time, one-to-one, group/class, or recurring for each service.",
+    }
+]
+
 export default function Eventtype() {
   const [selected, setSelected] = useState<MeetingType>("one-time");
   const showcaseRef = useRef<HTMLDivElement>(null);
@@ -183,28 +200,17 @@ export default function Eventtype() {
   }
 
   return (
-    <section id="event-types" className="relative overflow-hidden bg-white py-14 sm:py-20">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:24px_24px] opacity-40" aria-hidden />
+    <section className="relative overflow-hidden bg-white py-14 sm:py-20">
+      <div className="absolute top-10 left-4 sm:top-16 sm:left-6 md:top-20 md:left-10 hidden sm:block w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 bg-indigo-600/30 rounded-full blur-3xl animate-float" />
+      <div className="absolute bottom-10 right-4 sm:bottom-16 sm:right-6 md:bottom-20 md:right-10 hidden sm:block w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 bg-emerald-500/20 rounded-full blur-3xl animate-float" />
 
       <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="w-full lg:col-span-6">
-            <div
-              ref={showcaseRef}
-              className={`relative rounded-[2rem] bg-gradient-to-br ${preset.backdrop} p-5 ring-1 ring-slate-900/[0.04] transition-colors duration-500 sm:p-8 lg:p-10`}
-            >
-              <div className="pointer-events-none absolute -top-6 -left-6 h-36 w-36 rounded-full bg-violet-300/30 blur-2xl" aria-hidden />
-              <div className="pointer-events-none absolute -right-6 -bottom-6 h-36 w-36 rounded-full bg-amber-200/40 blur-2xl" aria-hidden />
-
+        <div className="w-full grid items-center gap-10 grid-cols-1 lg:grid-cols-2 lg:gap-14">
+          {/* Left Column */}
+          <div className="relative">
+            <div ref={showcaseRef} className="relative">            
               <div className="relative overflow-hidden rounded-2xl bg-white/95 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.09),0_4px_16px_-2px_rgba(15,23,42,0.04),0_0_0_1px_rgba(15,23,42,0.05)] backdrop-blur-md">
-                <div className={`h-1.5 w-full bg-gradient-to-r ${preset.accent} transition-all duration-300`} />
-
                 <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6">
-                  <div className="hidden items-center gap-2 sm:flex" aria-hidden>
-                    <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-slate-200" />
-                  </div>
                   <h2 className="text-sm font-bold tracking-tight text-slate-900 sm:text-base">Select meeting type</h2>
                   <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
@@ -259,7 +265,7 @@ export default function Eventtype() {
 
                 <div className="border-t border-slate-100 bg-slate-50/90 px-4 py-3.5 sm:px-6">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-medium text-slate-500">Live preset:</span>
+                    <span className="font-medium text-slate-500">Preset:</span>
                     <div key={selected} className="animate-fade-in flex flex-wrap items-center gap-2">
                       <MetaPill icon={<Icon name="clock" className="h-3.5 w-3.5 text-slate-400" />} value={preset.duration} />
                       <MetaPill icon={<Icon name="video" className="h-3.5 w-3.5 text-emerald-500" />} value={preset.location} />
@@ -271,24 +277,21 @@ export default function Eventtype() {
             </div>
           </div>
 
-          <div className="w-full lg:col-span-6">
-            <div className="max-w-xl">
-              <div className="inline-flex items-center gap-2.5 rounded-xl bg-indigo-50/90 px-3.5 py-2 text-indigo-600 ring-1 ring-indigo-600/15">
-                <Icon name="calendar" />
-                <span className="text-xs font-semibold tracking-wider text-indigo-700 uppercase">Scheduling flexibility</span>
-              </div>
+          {/* Right Column */}
+          <div className="relative">
+            <div className="max-w-xl">              
+              <Heading
+                badge="Scheduling flexibility"
+                title="Event types &amp; meeting options"
+                description="Set what people can book, for how long, and where. Offer single appointments, personal sessions, group classes, or a recurring series."
+              />
 
-              <h2 className="mt-6 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
-                Event types &amp; meeting options
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-slate-600 sm:text-lg">
-                Set what people can book, for how long, and where. Offer single appointments, personal sessions, group classes, or a recurring series.
-              </p>
-
-              <ul className="mt-7 space-y-3.5 border-t border-slate-100 pt-6">
-                <FeaturePoint title="Custom durations & buffers">Prevent back-to-back fatigue with smart pre- and post-meeting padding.</FeaturePoint>
-                <FeaturePoint title="Multi-location support">Generate Zoom, Google Meet, or Microsoft Teams links, or use a physical address.</FeaturePoint>
-                <FeaturePoint title="Flexible booking formats">Choose one time, one-to-one, group/class, or recurring for each service.</FeaturePoint>
+              <ul className="mt-7 space-y-3.5">
+                {FeaturePoint.map((point) => (
+                  <CheckListItem key={point.title} as="li">
+                    <strong className="font-semibold text-slate-900">{point.title}:</strong> {point.description}
+                  </CheckListItem>
+                ))}
               </ul>
             </div>
           </div>
@@ -304,18 +307,5 @@ function MetaPill({ icon, value }: { icon: ReactNode; value: string }) {
       {icon}
       {value}
     </span>
-  );
-}
-
-function FeaturePoint({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <li className="flex items-start gap-3">
-      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-indigo-600">
-        <Icon name="check" className="h-3.5 w-3.5" />
-      </span>
-      <span className="text-sm text-slate-700 sm:text-[15px]">
-        <strong className="font-semibold text-slate-900">{title}:</strong> {children}
-      </span>
-    </li>
   );
 }

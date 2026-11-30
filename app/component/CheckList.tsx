@@ -19,7 +19,7 @@ export function CheckListItem({
   icon,
   index,
   as: Tag = "div",
-  wrapperClassName = "group rounded-xl bg-white/80 p-2 shadow-md transition-all duration-300 hover:-translate-y-1",
+  wrapperClassName = "group p-2",
   innerClassName = "flex items-start sm:items-center gap-2",
   iconClassName = "flex h-6 w-6 min-h-6 min-w-6 rounded-lg text-xs sm:h-9 sm:w-9 sm:min-h-9 sm:min-w-9 items-center justify-center sm:rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 sm:text-sm font-bold text-white drop-shadow-lg drop-shadow-indigo-500/25",
   textClassName = "",

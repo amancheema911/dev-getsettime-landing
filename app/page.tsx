@@ -288,7 +288,7 @@ export default function Home() {
 
       <HeroBanner />
 
-      <section className="relative overflow-hidden bg-slate-50 py-12 sm:py-16" aria-labelledby="industries-heading">
+      <section className="relative overflow-hidden bg-slate-50 pt-12 sm:pt-20" aria-labelledby="industries-heading">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-200 to-transparent" aria-hidden />
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-8 max-w-2xl text-center">
@@ -353,7 +353,7 @@ export default function Home() {
                 />
                 <div className="grid sm:grid-cols-2 gap-3">
                   {whatsappFeatures.map((item) => (
-                    <CheckListItem key={item} text={item} />
+                    <CheckListItem key={item} text={item} wrapperClassName="shadow-md rounded-xl bg-white/80 p-2 hover:-translate-y-1 transition-all duration-300" />
                   ))}
                 </div>
               </div>
@@ -446,7 +446,7 @@ export default function Home() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {bookingFeatures.map((feature, index) => (
-                  <CheckListItem key={feature} text={feature} index={index + 1} />
+                  <CheckListItem key={feature} text={feature} index={index + 1} wrapperClassName="shadow-md rounded-xl bg-white/80 p-2 hover:-translate-y-1 transition-all duration-300"/>
                 ))}
               </div>
               
@@ -557,8 +557,6 @@ export default function Home() {
       </section>
 
       <Pricing pricingSource="home-pricing" />
-
-      {/* <Support /> */}
 
       <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">
         

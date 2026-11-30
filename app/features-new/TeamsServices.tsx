@@ -1,5 +1,8 @@
 "use client";
 import { useState, type ReactNode } from "react";
+import Heading from "../component/Heading";
+import { CheckListItem } from "../component/CheckList";
+
 type ServiceId = "health-consultation" | "follow-up-review";
 type ProviderId = "maya" | "liam" | "priya" | "noah";
 type SchedulingMode = "team" | "round-robin" | "collective" | "locations";
@@ -115,12 +118,10 @@ export default function TeamsServices() {
   const [timeSlot, setTimeSlot] = useState<(typeof timeSlots)[number]>("9:30 am");
   const [modeId, setModeId] = useState<SchedulingMode>("team");
   const [showAllServices, setShowAllServices] = useState(false);
-  const [confirmed, setConfirmed] = useState(false);
 
   const service = services.find((item) => item.id === serviceId) ?? services[0];
   const provider = providers.find((item) => item.id === providerId) ?? providers[0];
   const mode = modes[modeId];
-  const visibleServices = showAllServices ? services : services.filter((item) => item.id === serviceId);
 
   function resetDemo() {
     setServiceId("health-consultation");
@@ -128,102 +129,54 @@ export default function TeamsServices() {
     setTimeSlot("9:30 am");
     setModeId("team");
     setShowAllServices(false);
-    setConfirmed(false);
   }
 
   function updateSelection(callback: () => void) {
     callback();
-    setConfirmed(false);
   }
 
   return (
-    <section aria-labelledby="teams-services-heading" className="relative w-full overflow-hidden bg-white py-14 sm:py-20">
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-1/2 -z-10 h-[420px] -translate-y-1/2 bg-gradient-to-r from-purple-50/40 via-transparent to-amber-50/35 blur-3xl" />
+    <section className="relative w-full overflow-hidden bg-white py-14 sm:py-20">
+      <div className="absolute w-full inset-0 bg-gradient-to-br from-transparent via-indigo-400/20 to-transparent pointer-events-none"></div>
 
       <div className="mx-auto container px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">         
-          <div className="w-full lg:col-span-6">
-            <div className="mx-auto max-w-xl lg:mx-0">
-              <div className="mb-6 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-200/60 bg-[#DDF7EE] text-[#0F7657] shadow-sm">
-                <TeamIcon />
-              </div>
+          {/* Left Column */}
+          <div className="w-full lg:col-span-6">            
+              <Heading
+                badge="Team Scheduling"
+                title="Teams, services & locations"
+                description="Share one booking flow while each member keeps separate availability, service assignments, and locations."
+              /> 
 
-              <h2 id="teams-services-heading" className="text-3xl leading-[1.14] font-bold tracking-[-0.025em] text-[#11131A] sm:text-4xl lg:text-[42px]">
-                Teams, services &amp; locations
-              </h2>
-              <p className="mt-4 text-base leading-[1.65] text-slate-600 sm:text-[17px]">
-                Share one booking flow while each member keeps separate availability, service assignments, and locations.
-              </p>
-
-              <nav aria-label="Scheduling capabilities" className="mt-8 grid grid-cols-1 gap-x-6 gap-y-3.5 sm:grid-cols-2">
-                {(Object.keys(modes) as SchedulingMode[]).map((id) => {
-                  const active = id === modeId;
-                  return (
-                    <button
-                      key={id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => updateSelection(() => setModeId(id))}
-                      className={`group -mx-3.5 inline-flex items-center justify-between gap-2 rounded-xl px-3.5 py-2.5 text-left text-sm font-semibold text-[#6D4AFF] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]/40 sm:mx-0 sm:justify-start sm:text-[15px] ${
-                        active ? "bg-[#F3EFFF]/80" : "hover:bg-[#F3EFFF]/70"
-                      }`}
-                    >
-                      <span>{modes[id].label}</span>
-                      <span className={`transition-transform group-hover:translate-x-1 ${active ? "translate-x-1" : ""}`} aria-hidden>→</span>
-                    </button>
-                  );
-                })}
-              </nav>
-
-              <div key={modeId} className="animate-fade-in mt-6 rounded-2xl border border-slate-200/80 bg-slate-50/70 p-4 text-xs text-slate-600 sm:text-sm">
-                <div className="flex items-start gap-3">
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#6D4AFF]/10 text-xs font-bold text-[#6D4AFF]">i</span>
-                  <div>
-                    <p className="font-semibold text-[#11131A]">{mode.title}</p>
-                    <p className="mt-0.5 leading-relaxed">{mode.description}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+              <ul className="mt-7 space-y-3.5">
+                {Object.values(modes).map((item) => (
+                  <CheckListItem key={item.title} as="li">
+                    <strong className="font-semibold text-slate-900">
+                      {item.title}:
+                    </strong>{" "}
+                    {item.description}
+                  </CheckListItem>
+                ))}
+              </ul>                        
           </div>
-
+          
+          {/* Right Column */}
           <div className="w-full lg:col-span-6">
-            <div className="relative rounded-3xl border border-purple-100/80 bg-[radial-gradient(circle_at_12%_10%,rgba(167,139,250,0.34)_0%,transparent_52%),radial-gradient(circle_at_88%_86%,rgba(251,191,146,0.36)_0%,transparent_54%),linear-gradient(145deg,#F6F3FF_0%,#FAF8FF_52%,#FFF5EE_100%)] p-4 shadow-sm sm:p-7 md:p-9">
-              <div className="mb-4 flex items-center justify-between gap-2 px-1">
-                <div className="inline-flex min-w-0 items-center gap-2 rounded-full border border-purple-100 bg-white/85 px-3 py-1 text-xs font-medium text-slate-600 shadow-sm backdrop-blur-sm">
-                  <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#6D4AFF]" />
-                  <span className="truncate">{mode.badge}</span>
-                  <span className="text-slate-300">•</span>
-                  <span className="hidden truncate text-slate-400 sm:inline">{mode.location}</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={resetDemo}
-                  className="rounded-lg px-2 py-1 text-xs font-medium text-slate-400 transition-colors hover:text-[#6D4AFF] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]/40"
-                  title="Reset selection to defaults"
-                >
-                  Reset
-                </button>
-              </div>
-
-              <div className="overflow-hidden rounded-2xl border border-slate-100/90 bg-white shadow-[0_24px_60px_-15px_rgba(24,24,46,0.12),0_4px_16px_-4px_rgba(24,24,46,0.05)]">
-                <div className="h-1.5 w-full bg-gradient-to-r from-[#6D4AFF] via-purple-500 to-indigo-400" />
-
+            <div className="relative">             
+              <div className="overflow-hidden rounded-2xl border border-slate-100/90 bg-white shadow-xl">
                 <div className="p-5 sm:p-7">
-                  <div className="mb-5 border-b border-slate-100 pb-4 text-center">
+                  <div className="mb-5 border-b border-slate-100 pb-4">
                     <h2 className="text-base font-semibold tracking-tight text-[#11131A] sm:text-lg">Book a Session</h2>
                     <p className="mt-1 text-xs text-slate-400">{mode.helper}</p>
                   </div>
 
                   <div className="relative space-y-6">
-                    <div
-                      aria-hidden
-                      className="pointer-events-none absolute top-3 bottom-5 left-[7px] w-px bg-gradient-to-b from-violet-400 via-violet-200 to-slate-200"
-                    />
+                    <div aria-hidden className="pointer-events-none absolute top-3 bottom-5 left-[7px] w-px bg-gradient-to-b from-violet-400 via-violet-200 to-slate-200"/>
 
                     <BookingStep title="Select a service" aside="Click to switch">
                       <div className="space-y-2" role="radiogroup" aria-label="Select a service">
-                        {visibleServices.map((item) => {
+                        {services.map((item) => {
                           const selected = item.id === serviceId;
                           return (
                             <button
@@ -246,15 +199,6 @@ export default function TeamsServices() {
                             </button>
                           );
                         })}
-                        <div className="flex justify-end pt-0.5">
-                          <button
-                            type="button"
-                            onClick={() => setShowAllServices((current) => !current)}
-                            className="text-[11px] font-medium text-slate-400 transition-colors hover:text-[#6D4AFF]"
-                          >
-                            {showAllServices ? "Show compact view" : "+ Switch service"}
-                          </button>
-                        </div>
                       </div>
                     </BookingStep>
 
@@ -285,10 +229,10 @@ export default function TeamsServices() {
                             );
                           })}
                         </div>
-                        <p className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                        <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-slate-600">
                           <span>{provider.role}</span>
                           <span className="shrink-0 font-medium text-emerald-600">● {provider.badge}</span>
-                        </p>
+                        </div>
                       </div>
                     </BookingStep>
 
@@ -318,19 +262,13 @@ export default function TeamsServices() {
                   </div>
 
                   <div className="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className={`text-xs leading-relaxed ${confirmed ? "font-medium text-emerald-700" : "text-slate-600"}`} role="status" aria-live="polite">
-                      {confirmed ? "✓ Slot reserved: " : "Ready: "}
+                    <div className="text-xs leading-relaxed text-slate-600" role="status" aria-live="polite">
+                      Ready: 
                       <strong className="font-semibold text-[#11131A]">
                         {service.title} ({service.duration}) with {provider.name} at {timeSlot}
                       </strong>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setConfirmed(true)}
-                      className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#6D4AFF] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_10px_25px_-5px_rgba(109,74,255,0.25)] transition hover:bg-[#5B38F5] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]/50 focus-visible:ring-offset-1"
-                    >
-                      Confirm slot <span aria-hidden>→</span>
-                    </button>
+                    <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#6D4AFF] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_10px_25px_-5px_rgba(109,74,255,0.25)] transition hover:bg-[#5B38F5] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]/50 focus-visible:ring-offset-1">Continue</span>
                   </div>
                 </div>
               </div>
@@ -360,15 +298,5 @@ function BookingStep({
       </div>
       {children}
     </div>
-  );
-}
-
-function TeamIcon() {
-  return (
-    <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.9} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-    </svg>
   );
 }
