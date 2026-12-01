@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { APP_NAME, BASE_URL, contactInfo } from "@/lib/config";
-import { hubSolutions, platformBenefits } from "@/lib/solutions-hub-data";
 import Heading from "@/app/component/Heading";
 import SolutionCtaSection from "@/app/component/SolutionCtaSection";
 import IndustryProfessionGrid from "@/app/component/IndustryProfessionGrid";
-import { PlatformBenefits, SolutionCardGrid } from "./SolutionCard";
 import SolutionsHeroPreview from "@/app/component/SolutionsHeroPreview";
 import BookingTypesSection from "./BookingTypesSection";
 import SigngoogleButton from "@/app/component/ui/button/SigngoogleButton";
 import Button from "@/app/component/ui/button/Button";
 import ScreenGate from "@/app/component/ScreenGate";
 import { REGISTER_URL } from "@/lib/config";
-import Card from "@/app/component/Card";
+import Card from "../component/Card";
 
 const pageUrl = `${BASE_URL}/solutions`;
 
@@ -54,28 +52,81 @@ export const metadata: Metadata = {
   },
 };
 
-const features = [
+const platformBenefits = [
   {
-    title: "Qr code block",
-    description: "Let customers scan a QR code to open your booking page instantly.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="text-indigo-600"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>,
+    id: "booking-link",
+    title: "A booking link that stays open",
+    description: "Clients book from a page you share on your website, Google profile, or messages — including after hours.",
   },
   {
-    title: "Waitlist software",
-    description: "Fill cancelled slots automatically by notifying customers on your waitlist.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="text-indigo-600"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>,
+    id: "reminders",
+    title: "Reminders on the channels you use",
+    description: "Send WhatsApp, SMS, and email reminders on the schedule you choose, so fewer appointments go empty.",
   },
   {
-    title: "public booking short link",
-    description: "Share a simple, memorable link that takes customers directly to booking.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="text-indigo-600"><path d="m11 6 1.5-1.5a5 5 0 018.415 3.51A5 5 0 0119.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 01-8.415-3.51A5 5 0 014.5 12.5L6 11"/><path d="m9 15 6-6"/></svg>,
+    id: "calendar-sync",
+    title: "Calendars that match",
+    description: "Two-way Google Calendar sync and live availability keep the book you show clients aligned with your day.",
   },
   {
-    title: "Automatic confirmation",
-    description: "Send customers an instant confirmation as soon as an appointment is booked.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="text-indigo-600"><path d="M11 10v4h4"/><path d="m11 14 1.535-1.605a5 5 0 018 1.5"/><path d="M16 2v3"/><path d="m21 18-1.535 1.605a5 5 0 01-8-1.5"/><path d="M21 22v-4h-4"/><path d="M21 8.517V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h3.517"/><path d="M3 9h4"/><path d="M8 2v3"/></svg>,
+    id: "team",
+    title: "A roster the whole team can use",
+    description: "Add staff, assign services, and give each person a view of their own schedule from phone, tablet, or desktop.",
   },
 ];
+
+const iconProps = {
+  className: "h-6 w-6 text-indigo-600",
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true as const,
+  focusable: false as const,
+};
+
+function BenefitIcon({ id }: { id: string }) {
+  switch (id) {
+    case "booking-link":
+      return (
+        <svg {...iconProps}>
+          <rect x="3.5" y="4.5" width="17" height="16" rx="2" />
+          <path d="M8 3.5v3M16 3.5v3M3.5 9.5h17" />
+          <path d="m8.5 14.2 2.2 2.2 4.3-4.4" />
+        </svg>
+      );
+    case "reminders":
+      return (
+        <svg {...iconProps}>
+          <path d="M6 9.2a6 6 0 1 1 12 0c0 4.2 1.4 5.6 1.4 5.6H4.6S6 13.4 6 9.2Z" />
+          <path d="M10.2 18.2a2 2 0 0 0 3.6 0" />
+        </svg>
+      );
+    case "calendar-sync":
+      return (
+        <svg {...iconProps}>
+          <path d="M16.5 4.2h.2A2.3 2.3 0 0 1 19 6.5V8" />
+          <path d="M19 5.2 16.8 7.4 19 9.6" />
+          <path d="M7.5 19.8h-.2A2.3 2.3 0 0 1 5 17.5V16" />
+          <path d="M5 18.8 7.2 16.6 5 14.4" />
+          <rect x="7" y="7" width="10" height="10" rx="1.8" />
+        </svg>
+      );
+    case "team":
+      return (
+        <svg {...iconProps}>
+          <path d="M16 19.5v-1.2a3.2 3.2 0 0 0-3.2-3.2H7.2A3.2 3.2 0 0 0 4 18.3v1.2" />
+          <circle cx="10" cy="8.2" r="2.6" />
+          <path d="M20 19.5v-1.1a3 3 0 0 0-2.2-2.9" />
+          <path d="M16.2 5.7a2.6 2.6 0 0 1 0 4.8" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
 
 export default function SolutionsPage() {
   const schemaData = {
@@ -165,18 +216,18 @@ export default function SolutionsPage() {
           { "@type": "ListItem", position: 2, name: "All Business Types", item: pageUrl },
         ],
       },
-      {
-        "@type": "ItemList",
-        "@id": `${pageUrl}/#solutions`,
-        "name": `${APP_NAME} Industry Solutions`,
-        "numberOfItems": hubSolutions.length,
-        "itemListElement": hubSolutions.map((solution, index) => ({
-          "@type": "ListItem",
-          "position": index + 1,
-          "name": solution.title,
-          "url": `${BASE_URL}${solution.href}`,
-        })),
-      },
+      // {
+      //   "@type": "ItemList",
+      //   "@id": `${pageUrl}/#solutions`,
+      //   "name": `${APP_NAME} Industry Solutions`,
+      //   "numberOfItems": hubSolutions.length,
+      //   "itemListElement": hubSolutions.map((solution, index) => ({
+      //     "@type": "ListItem",
+      //     "position": index + 1,
+      //     "name": solution.title,
+      //     "url": `${BASE_URL}${solution.href}`,
+      //   })),
+      // },
     ],
   };
 
@@ -268,25 +319,7 @@ export default function SolutionsPage() {
               </div>
             </div>
           </div>
-        </section>  
-
-         {/* FEATURES SECTION */}
-        <section className="relative pb-14 sm:py-20 bg-gradient-to-b from-white to-indigo-50 overflow-hidden">      
-          <div className="container px-4 sm:px-6 lg:px-8 mx-auto relative z-10">
-            <Heading
-              badge="Smarter booking tools"
-              title="Make every appointment easier to find and book"
-              description="Share your booking page anywhere, capture demand with a waitlist, and keep every customer informed with automatic confirmations."
-              wrapperClassName="text-center max-w-4xl mx-auto mb-8 space-y-3"
-            />
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 justify-center gap-3">
-              {features.map((feature) => (
-                <Card key={feature.title} title={feature.title} description={feature.description} icon={feature.icon} />
-              ))}
-            </div>
-          </div>
-        </section>     
+        </section>   
         
         {/* INDUSTRY SOLUTIONS SECTION */}
         <section className="relative overflow-hidden bg-slate-50 py-12 sm:py-16" aria-labelledby="industries-heading">
@@ -294,8 +327,8 @@ export default function SolutionsPage() {
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <Heading
-                  badge="Industry solutions"
-                  title="Choose the solution for"
+                  badge="Industries"
+                  title="Choose the industry for"
                   highlightText="your business"
                   description="These scheduling pages on the same platform. Each one is written for a different way of booking."                  
                 />
@@ -318,7 +351,16 @@ export default function SolutionsPage() {
               wrapperClassName="text-center max-w-4xl mx-auto mb-8 space-y-3"
             />
             <div className="mt-8 sm:mt-10">
-              <PlatformBenefits benefits={platformBenefits} />
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 justify-center gap-3">
+                {platformBenefits.map((benefit) => (        
+                    <Card
+                      key={benefit.id}          
+                      title={benefit.title}
+                      description={benefit.description}
+                      iconNode={<BenefitIcon id={benefit.id} />}            
+                    />
+                ))}
+              </div>
             </div>
           </div>
         </section>

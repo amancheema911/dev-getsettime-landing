@@ -1,5 +1,4 @@
 "use client";
-
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { useProfessions } from "@/app/component/useProfessions";
@@ -185,7 +184,7 @@ function ActivityIcon() {
 
 type ProfessionDetails = {
   href: string;
-  /** Shown under the name once it has text. Leave "" until the copy is ready. */
+  /** Short line shown under the profession name. */
   description: string;
   icon: ReactNode;
 };
@@ -196,88 +195,88 @@ type ProfessionDetails = {
  */
 const professionCards: Record<string, ProfessionDetails> = {
   Artist: {
-    href: "/solutions",
-    description: "",
+    href: "/contact-us",
+    description: "Book studio sessions, commissions, and client reviews online.",
     icon: <PaletteIcon />,
   },
   Automotive: {
-    href: "/solutions",
-    description: "",
+    href: "/contact-us",
+    description: "Schedule service bays, inspections, and vehicle handovers.",
     icon: <CarIcon />,
   },
   Consultant: {
-    href: "/solutions",
-    description: "",
+    href: "/contact-us",
+    description: "Offer discovery calls and paid advisory sessions 24/7.",
     icon: <UserIcon />,
   },
   Dentist: {
     href: "/solutions/dentist-appointment-scheduling-software",
-    description: "",
+    description: "Manage cleanings, treatments, and chair-time without double booking.",
     icon: <ToothIcon />,
   },
-  Dermatology: {
+  Dermatologists: {
     href: "/solutions/dermatology-appointment-scheduling-software",
-    description: "",
+    description: "Let patients book consults, follow-ups, and procedures online.",
     icon: <FaceIcon />,
   },
   Doctor: {
     href: "/solutions/doctor-appointment-scheduling-software",
-    description: "",
+    description: "Streamline clinic visits, telehealth, and patient reminders.",
     icon: <HeartPulseIcon />,
   },
   Education: {
     href: "/solutions/tutor-appointment-booking-software",
-    description: "",
+    description: "Set lesson slots for tutoring, coaching, and class bookings.",
     icon: <BookIcon />,
   },
   Events: {
-    href: "/solutions",
-    description: "",
+    href: "/contact-us",
+    description: "Coordinate venue tours, planning calls, and walkthroughs.",
     icon: <CalendarIcon />,
   },
   Finance: {
-    href: "/solutions",
-    description: "",
+    href: "/contact-us",
+    description: "Book advisory meetings and client reviews with clear availability.",
     icon: <BanknoteIcon />,
   },
   Fitness: {
-    href: "/solutions/gym-appointment-booking-software",
-    description: "",
+    href: "/contact-us",
+    description: "Fill personal training and class slots with easy online booking.",
     icon: <DumbbellIcon />,
   },
   "IT Services": {
-    href: "/solutions",
-    description: "",
+    href: "/contact-us",
+    description: "Schedule support calls, demos, and on-site service visits.",
     icon: <MonitorIcon />,
   },
   "Legal & Immigration Services": {
-    href: "/solutions/immigration-appointment-booking-software",
-    description: "",
+    href: "/contact-us",
+    description: "Organize client consultations and case follow-up appointments.",
     icon: <ScaleIcon />,
   },
   "Real Estate": {
-    href: "/solutions/real-estate-appointment-booking-software",
-    description: "",
+    href: "/contact-us",
+    description: "Book property viewings, valuations, and agent meetings.",
     icon: <HouseIcon />,
   },
   Recruitment: {
-    href: "/solutions",
-    description: "",
+    href: "/contact-us",
+    description: "Coordinate candidate interviews and hiring team availability.",
     icon: <UsersIcon />,
   },
   Salon: {
     href: "/solutions/salon-appointment-scheduling-software",
-    description: "",
+    description: "Let clients book stylists, services, and chairs anytime.",
     icon: <ScissorsIcon />,
   },
   "Sports & Fitness": {
-    href: "/solutions/gym-appointment-booking-software",
-    description: "",
+    href: "/contact-us",
+    description: "Manage coaching sessions, classes, and facility bookings.",
     icon: <DumbbellIcon />,
   },
   "Therapy Consultant": {
     href: "/solutions/physiotherapist-appointment-booking-software",
-    description: "",
+    description: "Book therapy sessions and rehab follow-ups with fewer no-shows.",
     icon: <ActivityIcon />,
   },
 };
@@ -286,6 +285,20 @@ function professionDetails(name: string) {
   const key = name.trim().toLowerCase();
   const match = Object.entries(professionCards).find(([label]) => label.toLowerCase() === key);
   return match?.[1];
+}
+
+function hasDedicatedHref(name: string) {
+  const href = professionDetails(name)?.href?.trim();
+  return Boolean(href && href !== "/contact-us");
+}
+
+function sortProfessionsByHref<T extends { name: string }>(items: readonly T[]) {
+  return [...items].sort((a, b) => {
+    const aDedicated = hasDedicatedHref(a.name);
+    const bDedicated = hasDedicatedHref(b.name);
+    if (aDedicated === bDedicated) return 0;
+    return aDedicated ? -1 : 1;
+  });
 }
 
 const tones = [
@@ -297,8 +310,7 @@ const tones = [
   "bg-violet-50 text-violet-600",
 ];
 
-const gridClassName =
-  "mx-auto grid w-full max-w-md grid-cols-2 justify-items-center gap-4 sm:max-w-2xl sm:grid-cols-3 sm:gap-5 lg:max-w-3xl lg:grid-cols-3 lg:gap-4 xl:max-w-none xl:grid-cols-6";
+const gridClassName = "mx-auto grid w-full grid-cols-2 justify-items-center items-center gap-4 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5";
 
 export default function IndustryProfessionGrid() {
   const { professions, status } = useProfessions();
@@ -326,26 +338,24 @@ export default function IndustryProfessionGrid() {
     );
   }
 
+  const sortedProfessions = sortProfessionsByHref(professions);
+
   return (
     <ul className={gridClassName}>
-      {professions.map((profession, index) => {
+      {sortedProfessions.map((profession, index) => {
         const details = professionDetails(profession.name);
-        const href = details?.href ?? "/solutions";
+        const href = details?.href ?? "/contact-us";
         const description = details?.description.trim() ?? "";
         const initial = profession.name.trim().charAt(0).toUpperCase();
         return (
-          <li key={profession.id} className="w-full max-w-[11.5rem] lg:max-w-none">
-            <Link
-              href={href}
-              aria-label={`${profession.name} scheduling software`}
-              className="flex h-full flex-col items-center rounded-2xl border border-white bg-white p-4 text-center shadow-sm shadow-slate-200/70 transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-            >
-              <span className={`mb-3 flex h-11 w-11 items-center justify-center rounded-xl text-sm font-semibold [&_svg]:h-5 [&_svg]:w-5 ${tones[index % tones.length]}`}>
+          <li key={profession.id} className="w-full">
+            <Link href={href} aria-label={`${profession.name} scheduling software`} className="flex h-full flex-col items-center rounded-2xl border border-white bg-white px-4 py-5 text-center shadow-sm shadow-slate-200/70 transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+              <span className={`mb-3 flex h-11 w-11 items-center justify-center rounded-xl [&_svg]:h-6 [&_svg]:w-6 ${tones[index % tones.length]}`}>
                 {details?.icon ?? initial}
               </span>
-              <span className="block text-sm font-semibold leading-tight text-neutral-900">{profession.name}</span>
+              <span className="block text-md font-semibold leading-tight text-neutral-900">{profession.name}</span>
               {description ? (
-                <span className="mt-1 block text-xs leading-snug text-neutral-500">{description}</span>
+                <span className="mt-1 block text-sm leading-snug text-neutral-500">{description}</span>
               ) : null}
             </Link>
           </li>

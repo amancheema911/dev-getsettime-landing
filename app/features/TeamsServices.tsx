@@ -1,5 +1,5 @@
 "use client";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Heading from "../component/Heading";
 import { CheckListItem } from "../component/CheckList";
 
@@ -71,7 +71,25 @@ const providers: readonly Provider[] = [
   },
 ];
 
-const timeSlots = ["8:30 am", "9:30 am", "10:00 am", "11:30 am"] as const;
+const serviceProviders: Record<ServiceId, readonly ProviderId[]> = {
+  "health-consultation": ["maya", "priya", "noah"],
+  "follow-up-review": ["liam", "priya", "maya"],
+};
+
+const availabilityByService: Record<ServiceId, Record<ProviderId, readonly string[]>> = {
+  "health-consultation": {
+    maya: ["8:30 am", "9:30 am", "11:00 am", "2:00 pm"],
+    liam: ["9:00 am", "10:30 am", "1:00 pm"],
+    priya: ["8:00 am", "10:00 am", "11:30 am", "3:30 pm"],
+    noah: ["9:00 am", "12:00 pm", "4:00 pm"],
+  },
+  "follow-up-review": {
+    maya: ["10:00 am", "11:30 am", "1:30 pm"],
+    liam: ["8:30 am", "9:30 am", "10:00 am", "11:30 am"],
+    priya: ["9:00 am", "12:30 pm", "2:30 pm"],
+    noah: ["10:30 am", "1:00 pm", "3:00 pm"],
+  },
+};
 
 const modes: Record<SchedulingMode, Mode> = {
   team: {
@@ -115,55 +133,66 @@ const modes: Record<SchedulingMode, Mode> = {
 export default function TeamsServices() {
   const [serviceId, setServiceId] = useState<ServiceId>("health-consultation");
   const [providerId, setProviderId] = useState<ProviderId>("maya");
-  const [timeSlot, setTimeSlot] = useState<(typeof timeSlots)[number]>("9:30 am");
-  const [modeId, setModeId] = useState<SchedulingMode>("team");
-  const [showAllServices, setShowAllServices] = useState(false);
+  const [modeId] = useState<SchedulingMode>("team");
+  const [providerSlideKey, setProviderSlideKey] = useState(0);
 
   const service = services.find((item) => item.id === serviceId) ?? services[0];
-  const provider = providers.find((item) => item.id === providerId) ?? providers[0];
+  const availableProviders = serviceProviders[serviceId]
+    .map((id) => providers.find((item) => item.id === id))
+    .filter((item): item is Provider => Boolean(item));
+  const provider =
+    availableProviders.find((item) => item.id === providerId) ?? availableProviders[0] ?? providers[0];
+  const availableTimes = availabilityByService[serviceId][provider.id] ?? [];
+  const timeSlot = availableTimes[0] ?? "";
   const mode = modes[modeId];
 
-  function resetDemo() {
-    setServiceId("health-consultation");
-    setProviderId("maya");
-    setTimeSlot("9:30 am");
-    setModeId("team");
-    setShowAllServices(false);
-  }
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const providerIds = serviceProviders[serviceId];
+      const providerIndex = providerIds.indexOf(providerId);
 
-  function updateSelection(callback: () => void) {
-    callback();
-  }
+      if (providerIndex >= 0 && providerIndex < providerIds.length - 1) {
+        setProviderId(providerIds[providerIndex + 1]);
+        setProviderSlideKey((key) => key + 1);
+        return;
+      }
+
+      const serviceIndex = services.findIndex((item) => item.id === serviceId);
+      const nextService = services[(serviceIndex + 1) % services.length];
+      const nextProviderId = serviceProviders[nextService.id][0];
+
+      setServiceId(nextService.id);
+      setProviderId(nextProviderId);
+      setProviderSlideKey((key) => key + 1);
+    }, 2400);
+
+    return () => window.clearInterval(id);
+  }, [serviceId, providerId]);
 
   return (
     <section className="relative w-full overflow-hidden bg-white py-14 sm:py-20">
-      <div className="absolute w-full inset-0 bg-gradient-to-br from-transparent via-indigo-400/20 to-transparent pointer-events-none"></div>
+      <div className="pointer-events-none absolute inset-0 w-full bg-gradient-to-br from-transparent via-indigo-400/20 to-transparent" />
 
-      <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">         
-          {/* Left Column */}
-          <div className="w-full lg:col-span-6">            
-              <Heading
-                badge="Team Scheduling"
-                title="Teams, services & locations"
-                description="Share one booking flow while each member keeps separate availability, service assignments, and locations."
-              /> 
-
-              <ul className="mt-7 space-y-3.5">
-                {Object.values(modes).map((item) => (
-                  <CheckListItem key={item.title} as="li">
-                    <strong className="font-semibold text-slate-900">
-                      {item.title}:
-                    </strong>{" "}
-                    {item.description}
-                  </CheckListItem>
-                ))}
-              </ul>                        
-          </div>
-          
-          {/* Right Column */}
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="w-full lg:col-span-6">
-            <div className="relative">             
+            <Heading
+              badge="Team Scheduling"
+              title="Teams, services & locations"
+              description="Share one booking flow while each member keeps separate availability, service assignments, and locations."
+            />
+
+            <ul className="mt-7 space-y-3.5">
+              {Object.values(modes).map((item) => (
+                <CheckListItem key={item.title} as="li">
+                  <strong className="font-semibold text-slate-900">{item.title}:</strong> {item.description}
+                </CheckListItem>
+              ))}
+            </ul>
+          </div>
+
+          <div className="w-full lg:col-span-6">
+            <div className="relative">
               <div className="overflow-hidden rounded-2xl border border-slate-100/90 bg-white shadow-xl">
                 <div className="p-5 sm:p-7">
                   <div className="mb-5 border-b border-slate-100 pb-4">
@@ -172,103 +201,103 @@ export default function TeamsServices() {
                   </div>
 
                   <div className="relative space-y-6">
-                    <div aria-hidden className="pointer-events-none absolute top-3 bottom-5 left-[7px] w-px bg-gradient-to-b from-violet-400 via-violet-200 to-slate-200"/>
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute top-3 bottom-5 left-[7px] w-px bg-gradient-to-b from-violet-400 via-violet-200 to-slate-200"
+                    />
 
-                    <BookingStep title="Select a service" aside="Click to switch">
-                      <div className="space-y-2" role="radiogroup" aria-label="Select a service">
+                    <BookingStep title="Select a service" aside="Auto preview">
+                      <div className="space-y-2" aria-label="Available services">
                         {services.map((item) => {
                           const selected = item.id === serviceId;
                           return (
-                            <button
+                            <div
                               key={item.id}
-                              type="button"
-                              role="radio"
-                              aria-checked={selected}
-                              onClick={() => updateSelection(() => setServiceId(item.id))}
-                              className={`flex w-full items-center justify-center gap-2.5 rounded-xl border px-4 py-3.5 text-center transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]/40 ${
+                              aria-current={selected ? "true" : undefined}
+                              className={`flex w-full items-center justify-center gap-2.5 rounded-xl border px-4 py-3.5 text-center transition-all duration-500 ${
                                 selected
                                   ? "border-[#D8CEFF] bg-[#F3EFFF]/85 shadow-sm"
-                                  : "border-slate-200/90 bg-white hover:border-[#D8CEFF] hover:bg-[#F3EFFF]/35"
+                                  : "border-slate-200/90 bg-white"
                               }`}
                             >
                               <span className="text-xs font-medium text-[#11131A] sm:text-sm">{item.title}</span>
-                              <span className="font-light text-slate-300" aria-hidden>|</span>
-                              <span className={`text-xs font-medium sm:text-sm ${selected ? "text-[#6D4AFF]" : "text-slate-600"}`}>
+                              <span className="font-light text-slate-300" aria-hidden>
+                                |
+                              </span>
+                              <span
+                                className={`text-xs font-medium sm:text-sm ${selected ? "text-[#6D4AFF]" : "text-slate-600"}`}
+                              >
                                 {item.duration}
                               </span>
-                            </button>
+                            </div>
                           );
                         })}
                       </div>
                     </BookingStep>
 
                     <BookingStep title="Choose your provider" aside={provider.name}>
-                      <div className="rounded-xl border border-slate-200/85 bg-slate-50/50 p-3">
-                        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5" role="radiogroup" aria-label="Choose your provider">
-                          {providers.map((item) => {
-                            const selected = item.id === providerId;
+                      <div className="overflow-hidden rounded-xl border border-slate-200/85 bg-slate-50/50 p-3">
+                        <div
+                          key={`providers-${serviceId}-${providerSlideKey}`}
+                          className="animate-slide-in-right flex flex-wrap items-center gap-2.5 sm:gap-3.5"
+                          aria-label="Available providers"
+                        >
+                          {availableProviders.map((item) => {
+                            const selected = item.id === provider.id;
                             return (
-                              <button
+                              <div
                                 key={item.id}
-                                type="button"
-                                role="radio"
-                                aria-checked={selected}
-                                aria-label={item.name}
                                 title={`${item.name} — ${item.role}`}
-                                onClick={() => updateSelection(() => setProviderId(item.id))}
-                                className={`relative rounded-full p-0.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]/50 ${
+                                aria-current={selected ? "true" : undefined}
+                                className={`relative rounded-full p-0.5 transition-all duration-500 ${
                                   selected
-                                    ? "scale-105 bg-[#F3EFFF] ring-2 ring-[#6D4AFF] shadow-sm"
-                                    : "opacity-85 ring-1 ring-slate-200 hover:opacity-100 hover:ring-[#6D4AFF]/60"
+                                    ? "scale-105 bg-[#F3EFFF] shadow-sm ring-2 ring-[#6D4AFF]"
+                                    : "opacity-85 ring-1 ring-slate-200"
                                 }`}
                               >
-                                <span className={`grid h-10 w-10 place-items-center rounded-full text-xs font-bold sm:h-11 sm:w-11 ${item.avatarClass}`}>
+                                <span
+                                  className={`grid h-10 w-10 place-items-center rounded-full text-xs font-bold sm:h-11 sm:w-11 ${item.avatarClass}`}
+                                >
                                   {item.initials}
                                 </span>
-                              </button>
+                              </div>
                             );
                           })}
                         </div>
-                        <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px] text-slate-600">
+                        <div
+                          key={`provider-meta-${provider.id}-${providerSlideKey}`}
+                          className="animate-fade-in mt-2.5 flex items-center justify-between gap-2 text-[11px] text-slate-600"
+                        >
                           <span>{provider.role}</span>
                           <span className="shrink-0 font-medium text-emerald-600">● {provider.badge}</span>
                         </div>
                       </div>
                     </BookingStep>
 
-                    <BookingStep title="Pick a time" aside={`${timeSlot} selected`}>
-                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Pick a time">
-                        {timeSlots.map((slot) => {
-                          const selected = slot === timeSlot;
-                          return (
-                            <button
-                              key={slot}
-                              type="button"
-                              role="radio"
-                              aria-checked={selected}
-                              onClick={() => updateSelection(() => setTimeSlot(slot))}
-                              className={`rounded-xl border px-2.5 py-2 text-center text-xs font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]/40 ${
-                                selected
-                                  ? "border-[#D8CEFF] bg-[#F3EFFF] font-semibold text-[#6D4AFF] shadow-sm"
-                                  : "border-slate-200/90 bg-white text-slate-600 hover:border-[#D8CEFF] hover:text-[#11131A]"
-                              }`}
-                            >
-                              {slot}
-                            </button>
-                          );
-                        })}
+                    <BookingStep title="Available times" aside={`${availableTimes.length} open`}>
+                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" aria-label="Available times">
+                        {availableTimes.map((slot) => (
+                          <div
+                            key={slot}
+                            className="rounded-xl border border-slate-200/90 bg-white px-2.5 py-2 text-center text-xs font-medium text-slate-600"
+                          >
+                            {slot}
+                          </div>
+                        ))}
                       </div>
                     </BookingStep>
                   </div>
 
                   <div className="mt-6 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="text-xs leading-relaxed text-slate-600" role="status" aria-live="polite">
-                      Ready: 
+                      Ready:{" "}
                       <strong className="font-semibold text-[#11131A]">
                         {service.title} ({service.duration}) with {provider.name} at {timeSlot}
                       </strong>
                     </div>
-                    <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#6D4AFF] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_10px_25px_-5px_rgba(109,74,255,0.25)] transition hover:bg-[#5B38F5] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]/50 focus-visible:ring-offset-1">Continue</span>
+                    <span className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[#6D4AFF] px-4 py-2.5 text-xs font-semibold text-white shadow-[0_10px_25px_-5px_rgba(109,74,255,0.25)] transition hover:bg-[#5B38F5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#6D4AFF]/50 focus-visible:ring-offset-1 active:scale-[0.99]">
+                      Continue
+                    </span>
                   </div>
                 </div>
               </div>
