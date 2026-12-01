@@ -282,7 +282,7 @@ export default function Eventtype() {
             <div className="max-w-xl">              
               <Heading
                 badge="Scheduling flexibility"
-                title="Event types &amp; meeting options"
+                title="Set Up Meeting Types That Fit Your Business"
                 description="Set what people can book, for how long, and where. Offer single appointments, personal sessions, group classes, or a recurring series."
               />
 

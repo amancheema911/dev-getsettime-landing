@@ -358,10 +358,10 @@ const BASE_SLOTS = [INDUSTRIES[1], INDUSTRIES[2], INDUSTRIES[0], INDUSTRIES[3]];
 const SLOT_ORDER = [0, 1, 3, 2] as const;
 
 const SLOT_FRAME: Record<(typeof SLOT_ORDER)[number], string> = {
-  0: "aspect-[4/4.3] w-[92%] self-end",
-  1: "aspect-[4/4.5] w-[88%] self-start sm:ml-2",
-  3: "aspect-[4/4.3] w-[92%] self-start",
-  2: "aspect-[4/4.5] w-[88%] self-end sm:mr-2",
+  0: "aspect-[4/3] w-[92%] self-end",
+  1: "aspect-[4/3] w-[88%] self-start sm:ml-2",
+  3: "aspect-[4/3] w-[92%] self-start",
+  2: "aspect-[4/3] w-[88%] self-end sm:mr-2",
 };
 
 function CollageCard({

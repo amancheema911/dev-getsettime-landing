@@ -12,6 +12,7 @@ import SigngoogleButton from "@/app/component/ui/button/SigngoogleButton";
 import Button from "@/app/component/ui/button/Button";
 import ScreenGate from "@/app/component/ScreenGate";
 import { REGISTER_URL } from "@/lib/config";
+import Card from "@/app/component/Card";
 
 const pageUrl = `${BASE_URL}/solutions`;
 
@@ -52,6 +53,29 @@ export const metadata: Metadata = {
     images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
   },
 };
+
+const features = [
+  {
+    title: "Qr code block",
+    description: "Let customers scan a QR code to open your booking page instantly.",
+    icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="text-indigo-600"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>,
+  },
+  {
+    title: "Waitlist software",
+    description: "Fill cancelled slots automatically by notifying customers on your waitlist.",
+    icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="text-indigo-600"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>,
+  },
+  {
+    title: "public booking short link",
+    description: "Share a simple, memorable link that takes customers directly to booking.",
+    icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="text-indigo-600"><path d="m11 6 1.5-1.5a5 5 0 018.415 3.51A5 5 0 0119.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 01-8.415-3.51A5 5 0 014.5 12.5L6 11"/><path d="m9 15 6-6"/></svg>,
+  },
+  {
+    title: "Automatic confirmation",
+    description: "Send customers an instant confirmation as soon as an appointment is booked.",
+    icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" className="text-indigo-600"><path d="M11 10v4h4"/><path d="m11 14 1.535-1.605a5 5 0 018 1.5"/><path d="M16 2v3"/><path d="m21 18-1.535 1.605a5 5 0 01-8-1.5"/><path d="M21 22v-4h-4"/><path d="M21 8.517V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h3.517"/><path d="M3 9h4"/><path d="M8 2v3"/></svg>,
+  },
+];
 
 export default function SolutionsPage() {
   const schemaData = {
@@ -244,8 +268,27 @@ export default function SolutionsPage() {
               </div>
             </div>
           </div>
-        </section>       
+        </section>  
 
+         {/* FEATURES SECTION */}
+        <section className="relative pb-14 sm:py-20 bg-gradient-to-b from-white to-indigo-50 overflow-hidden">      
+          <div className="container px-4 sm:px-6 lg:px-8 mx-auto relative z-10">
+            <Heading
+              badge="Smarter booking tools"
+              title="Make every appointment easier to find and book"
+              description="Share your booking page anywhere, capture demand with a waitlist, and keep every customer informed with automatic confirmations."
+              wrapperClassName="text-center max-w-4xl mx-auto mb-8 space-y-3"
+            />
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 justify-center gap-3">
+              {features.map((feature) => (
+                <Card key={feature.title} title={feature.title} description={feature.description} icon={feature.icon} />
+              ))}
+            </div>
+          </div>
+        </section>     
+        
+        {/* INDUSTRY SOLUTIONS SECTION */}
         <section className="relative overflow-hidden bg-slate-50 py-12 sm:py-16" aria-labelledby="industries-heading">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-200 to-transparent" aria-hidden />
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
@@ -254,8 +297,7 @@ export default function SolutionsPage() {
                   badge="Industry solutions"
                   title="Choose the solution for"
                   highlightText="your business"
-                  description="These scheduling pages on the same platform. Each one is written for a different way of booking."
-                  titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
+                  description="These scheduling pages on the same platform. Each one is written for a different way of booking."                  
                 />
             </div>
             <div className="mx-auto container px-4 sm:px-6 lg:px-8">
@@ -264,8 +306,10 @@ export default function SolutionsPage() {
           </div>
         </section>
 
+        {/* BOOKING TYPES SECTION */}
         <BookingTypesSection />
 
+        {/* PLATFORM BENEFITS SECTION */}
         <section className="bg-gradient-to-b from-white to-indigo-50 overflow-hidden py-14 sm:py-16 lg:py-20" aria-labelledby="platform-benefits-heading">
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             <Heading            
