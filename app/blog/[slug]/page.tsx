@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { APP_NAME, BASE_URL, contactInfo, LOGIN_URL } from "@/lib/config";
+import { APP_NAME, BASE_URL, LOGIN_URL } from "@/lib/config";
 import { blogPosts, getBlogBySlug, getRelatedPosts, getPrevNextPosts, getPostCategories } from "@/lib/blog-data";
 import { BlogSidebar } from "@/app/component/BlogSidebar";
 import { FaqSection } from "@/app/component/FaqSection";
 import { PostViews } from "@/app/component/PostViews";
-import Heading from "@/app/component/Heading";
 import CallToAction from "@/app/component/CallToAction";
 
 interface BlogDetailPageProps {
@@ -86,106 +84,9 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
     content: faq.answer,
   }));
 
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BlogPosting",
-        "@id": `${BASE_URL}/blog/${post.slug}/#BlogPosting`,
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "@id": `${BASE_URL}/blog/${post.slug}/#BlogPage`
-        },
-        "title": `${post.title} | Blog | ${APP_NAME}`,
-        "description": `${post.excerpt}`,
-        "image": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}/${post.coverImage}`,
-          "width": 1200,
-          "height": 630
-        },
-        "datePublished": `${post.publishedAt}`,
-        "author": {
-          "@type": "Person",
-          "name": `${post.author.name}`,
-          "jobTitle": `${post.author.role}`,
-          "image": `${BASE_URL}/${post.author.avatar}`
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": `${APP_NAME}`,
-          "logo": {
-            "@type": "ImageObject",
-            "url": `${BASE_URL}${contactInfo.logo}`
-          }
-        },
-        "articleSection": `${post.category}`,
-        "keywords": `${post.keywords}`,
-        "wordCount": `${post.content.split(/\s+/).length}`,
-        "inLanguage": "en"
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${BASE_URL}/blog/${post.slug}/#BlogPage`,
-        "url": `${BASE_URL}/blog/${post.slug}`,
-        "name": `${post.title} | Blog | ${APP_NAME}`,
-        "isPartOf": {
-          "@id": `${BASE_URL}/blog/#WebPage`  
-        },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}/${post.coverImage}`
-        },
-        "datePublished": `${post.publishedAt}`,
-        "dateModified": `${post.publishedAt}`,
-        "description": `${post.excerpt}`
-      },
-      {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": `${BASE_URL}`
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Blog",
-            "item": `${BASE_URL}/blog`
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": post.title,
-            "item": `${BASE_URL}/blog/${post.slug}`
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${BASE_URL}/blog/${post.slug}/#FAQPage`,
-        "mainEntity": [
-          ...faqItems.map((faq, i) => ({
-            "@type": "Question",
-            "name": `${faq.title}`,
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": `${faq.content}`
-            }
-          })),
-        ]
-      }
-    ]
-  };
-
   return (
     <>
-      {/* Structured Data */}
-      <Script id="blog-detail-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData, null,  2) }} />
-
-      <section className="relative overflow-hidden pt-10">
+<section className="relative overflow-hidden pt-10">
         <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
           {/* Title */}
           <h1 className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-neutral-900 sm:text-4xl lg:text-5xl">{post.title}</h1>

@@ -3,44 +3,24 @@ import type { ElementType, ReactNode } from "react";
 type CheckListItemProps = {
   text?: ReactNode;
   children?: ReactNode;
-  icon?: ReactNode;
-  /** When set, shows this number in the icon badge instead of the default checkmark */
   index?: number;
-  as?: "div" | "li";
   wrapperClassName?: string;
   innerClassName?: string;
-  iconClassName?: string;
   textClassName?: string;
 };
 
 export function CheckListItem({
-  text,
-  children,
-  icon,
-  index,
-  as: Tag = "div",
+  text,  
   wrapperClassName = "group p-2",
-  innerClassName = "flex items-start sm:items-center gap-2",
-  iconClassName = "flex h-6 w-6 min-h-6 min-w-6 rounded-lg text-xs sm:h-9 sm:w-9 sm:min-h-9 sm:min-w-9 items-center justify-center sm:rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 sm:text-sm font-bold text-white drop-shadow-lg drop-shadow-indigo-500/25",
+  innerClassName = "flex items-start gap-2",  
   textClassName = "",
 }: CheckListItemProps) {
-  const content = children ?? text;
-  const badge = icon ?? (index !== undefined ? index : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3 sm:h-4 sm:w-4"><path d="M20 6 9 17l-5-5"/></svg>);
-
-  if (Tag === "li") {
-    return (
-      <li className={`${innerClassName} ${wrapperClassName}`.trim()}>
-        <div className={iconClassName}>{badge}</div>
-        <div className={textClassName}>{content}</div>
-      </li>
-    );
-  }
 
   return (
     <div className={wrapperClassName}>
       <div className={innerClassName}>
-        <div className={iconClassName}>{badge}</div>
-        <div className={textClassName}>{content}</div>
+        <div><svg viewBox="-1.6 -1.6 19.2 19.2" fill="currentColor" className="w-5 h-5 text-indigo-600" transform="matrix(1, 0, 0, 1, 0, 0)rotate(0)"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zm-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"></path> </g></svg></div>
+        <div className={textClassName}>{text}</div>
       </div>
     </div>
   );
@@ -48,48 +28,30 @@ export function CheckListItem({
 
 type CheckListProps = {
   items: readonly string[];
-  as?: ElementType;
   gridClassName?: string;
-  itemAs?: "div" | "li";
-  icon?: ReactNode;
-  /** Show 1, 2, 3… instead of checkmarks */
-  numbered?: boolean;
-  /** First number when numbered (default 1) */
-  startIndex?: number;
   itemWrapperClassName?: string;
   itemInnerClassName?: string;
-  itemIconClassName?: string;
   itemTextClassName?: string;
 };
 
 export default function CheckList({
   items,
-  as: GridTag = "div",
   gridClassName = "grid gap-3 sm:grid-cols-2",
-  itemAs = "div",
-  icon,
-  numbered = false,
-  startIndex = 1,
   itemWrapperClassName,
   itemInnerClassName,
-  itemIconClassName,
   itemTextClassName,
 }: CheckListProps) {
   return (
-    <GridTag className={gridClassName}>
+    <div className={gridClassName}>
       {items.map((item, i) => (
         <CheckListItem
           key={String(item)}
           text={item}
-          as={itemAs}
-          icon={numbered ? undefined : icon}
-          index={numbered ? startIndex + i : undefined}
           wrapperClassName={itemWrapperClassName}
           innerClassName={itemInnerClassName}
-          iconClassName={itemIconClassName}
           textClassName={itemTextClassName}
         />
       ))}
-    </GridTag>
+    </div>
   );
 }

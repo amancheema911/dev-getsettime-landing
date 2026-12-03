@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Script from "next/script";
 import { Roboto } from "next/font/google";
 import { BASE_URL, APP_NAME, contactInfo } from "@/lib/config";
+import PageJsonLd from "./component/PageJsonLd";
 import "./globals.css";
 import Navbar from "./component/Navbar";
 import Footer from "./component/Footer";
@@ -53,7 +54,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({ children, }: Readonly<{ children: React.ReactNode; }>) {
+export default function RootLayout({ children, }: Readonly<{ children: React.ReactNode; }>) { 
+
   return (
     <html lang="en">
       <head>
@@ -68,7 +70,8 @@ export default function RootLayout({ children, }: Readonly<{ children: React.Rea
           `}
         </Script>
 
-        <Script src="//code.jivosite.com/widget/43NbnJgLyO" strategy="lazyOnload"></Script>
+        {/* <Script src="//code.jivosite.com/widget/43NbnJgLyO" strategy="lazyOnload"></Script>         */}
+        <PageJsonLd />
       </head>
 
       <body className={`${roboto.variable}`}>

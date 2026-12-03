@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Heading from "../component/Heading";
-import { CheckListItem } from "../component/CheckList";
 
 
 type MeetingType = "one-time" | "one-to-one" | "group-class" | "recurring";
@@ -94,14 +93,17 @@ const meetingPresets: Record<MeetingType, MeetingPreset> = {
 
 const meetingOrder = Object.keys(meetingPresets) as MeetingType[];
 
+type FeatureIconName = "calendar-clock" | "bell" | "refresh";
+type IconName = MeetingType | FeatureIconName | "check" | "clock" | "video" | "shield";
+
 function Icon({
   name,
   className = "h-4 w-4",
 }: {
-  name: MeetingType | "arrow" | "calendar" | "check" | "clock" | "video" | "shield";
+  name: IconName;
   className?: string;
 }) {
-  const paths: Record<typeof name, ReactNode> = {
+  const paths: Record<IconName, ReactNode> = {
     "one-time": (
       <>
         <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -128,16 +130,25 @@ function Icon({
         <path d="M3 12a9 9 0 0 0 15.74 6.26L21 16M16 16h5v5" />
       </>
     ),
-    arrow: (
+    "calendar-clock": (
       <>
-        <path d="M5 12h14" />
-        <path d="m12 5 7 7-7 7" />
+        <rect x="3" y="4" width="14" height="16" rx="2" />
+        <path d="M8 2v4M12 2v4M3 10h14" />
+        <circle cx="18" cy="17" r="4" />
+        <path d="M18 15.5v1.8l1.2.7" />
       </>
     ),
-    calendar: (
+    bell: (
       <>
-        <rect x="3" y="4" width="18" height="18" rx="2" />
-        <path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
+        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+        <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+        <path d="M18.5 4.5 20 3M20.5 7.5H22" />
+      </>
+    ),
+    refresh: (
+      <>
+        <path d="M21 12a9 9 0 0 0-15.74-6.26L3 8M3 3v5h5" />
+        <path d="M3 12a9 9 0 0 0 15.74 6.26L21 16M16 16h5v5" />
       </>
     ),
     check: <path d="m5 12 5 5L20 7" />,
@@ -173,20 +184,31 @@ function Icon({
   );
 }
 
-const FeaturePoint = [
-    {
-      title: "Custom durations & buffers",
-      description: "Prevent back-to-back fatigue with smart pre- and post-meeting padding.",
-    },
-    {
-      title: "Multi-location support",
-      description: "Generate Zoom, Google Meet, or Microsoft Teams links, or use a physical address.",
-    },
-    {
-      title: "Flexible booking formats",
-      description: "Choose one time, one-to-one, group/class, or recurring for each service.",
-    }
-]
+const FeaturePoint: {
+  title: string;
+  description: string;
+  icon: FeatureIconName;
+  iconWrap: string;
+}[] = [
+  {
+    title: "Custom durations & buffers",
+    description: "Prevent back-to-back fatigue with smart pre- and post-meeting padding.",
+    icon: "calendar-clock",
+    iconWrap: "bg-violet-100 text-slate-800",
+  },
+  {
+    title: "Multi-location support",
+    description: "Generate Zoom, Google Meet, or Microsoft Teams links, or use a physical address.",
+    icon: "bell",
+    iconWrap: "bg-emerald-100 text-slate-800",
+  },
+  {
+    title: "Flexible booking formats",
+    description: "Choose one time, one-to-one, group/class, or recurring for each service.",
+    icon: "refresh",
+    iconWrap: "bg-sky-100 text-slate-800",
+  },
+];
 
 export default function Eventtype() {
   const [selected, setSelected] = useState<MeetingType>("one-time");
@@ -195,7 +217,6 @@ export default function Eventtype() {
 
   function selectMeetingType(type: MeetingType, scroll = false) {
     setSelected(type);
-    const next = meetingPresets[type];
     if (scroll) showcaseRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
@@ -286,13 +307,19 @@ export default function Eventtype() {
                 description="Set what people can book, for how long, and where. Offer single appointments, personal sessions, group classes, or a recurring series."
               />
 
-              <ul className="mt-7 space-y-3.5">
+              <div className="mt-7 space-y-3.5">
                 {FeaturePoint.map((point) => (
-                  <CheckListItem key={point.title} as="li">
-                    <strong className="font-semibold text-slate-900">{point.title}:</strong> {point.description}
-                  </CheckListItem>
+                  <div key={point.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                    <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${point.iconWrap}`}>
+                      <Icon name={point.icon} className="h-6 w-6 sm:h-7 sm:w-7" />
+                    </div>                    
+                    <div className="min-w-0">
+                      <h5 className="text-md font-semibold text-slate-900">{point.title}</h5>
+                      <p>{point.description}</p>
+                    </div>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
           </div>
         </div>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { APP_NAME, BASE_URL, contactInfo } from "@/lib/config";
 import Heading from "@/app/component/Heading";
 import SolutionCtaSection from "@/app/component/SolutionCtaSection";
@@ -129,117 +128,9 @@ function BenefitIcon({ id }: { id: string }) {
 }
 
 export default function SolutionsPage() {
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${BASE_URL}/#organization`,
-        "name": APP_NAME,
-        "url": BASE_URL,
-        "image": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630,
-        },
-        "description": "GetSetTime is a smart appointment scheduling platform trusted by doctors, salon owners, and wellness professionals. Simple to set up, smart enough to run itself.",
-        "slogan": "Precision Scheduling for Modern Care",
-        "foundingDate": "2025",
-        "numberOfEmployees": {
-          "@type": "QuantitativeValue",
-          "value": "10",
-        },
-        "areaServed": "Worldwide",
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "contactType": "customer support",
-            "availableLanguage": ["English", "Hindi", "Punjabi"],
-            "areaServed": "Worldwide",
-          },
-          {
-            "@type": "ContactPoint",
-            "contactType": "sales",
-            "availableLanguage": ["English", "Hindi", "Punjabi"],
-            "areaServed": "Worldwide",
-          },
-        ],
-        "sameAs": [
-          "https://www.facebook.com/getsettime",
-          "https://x.com/getsettime",
-          "https://www.instagram.com/getsettime",
-          "https://www.youtube.com/@GetSetTime",
-        ],
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${BASE_URL}/#website`,
-        "url": `${BASE_URL}`,
-        "name": `${APP_NAME}`,
-        "alternateName": `${APP_NAME}`,
-        "publisher": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "description": "Smart appointment automation for doctors, clinics, salons, and service professionals. Set up fast, reduce no-shows, and start scheduling automatically.",
-        "inLanguage": "en",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": `${BASE_URL}/search?q={search_term_string}`,
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${pageUrl}/#webpage`,
-        "url": pageUrl,
-        "name": `All Business Types | ${APP_NAME}`,
-        "description": `${APP_NAME} is the one-stop appointment scheduling solution for service businesses — medical clinics, dentists, physiotherapists, salons, and more. Online booking, WhatsApp reminders, and smart calendars.`,
-        "inLanguage": "en",
-        "isPartOf": {
-          "@type": "WebSite",
-          "name": APP_NAME,
-          "url": BASE_URL,
-        },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630,
-        },
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}/#breadcrumb`,
-        "itemListElement": [
-          { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
-          { "@type": "ListItem", position: 2, name: "All Business Types", item: pageUrl },
-        ],
-      },
-      // {
-      //   "@type": "ItemList",
-      //   "@id": `${pageUrl}/#solutions`,
-      //   "name": `${APP_NAME} Industry Solutions`,
-      //   "numberOfItems": hubSolutions.length,
-      //   "itemListElement": hubSolutions.map((solution, index) => ({
-      //     "@type": "ListItem",
-      //     "position": index + 1,
-      //     "name": solution.title,
-      //     "url": `${BASE_URL}${solution.href}`,
-      //   })),
-      // },
-    ],
-  };
-
   return (
     <>
-      <Script
-        id="solutions-page-schema"
-        type="application/ld+json"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
-      />        
-         {/* HERO SECTION */}
+{/* HERO SECTION */}
         <section className="relative overflow-hidden py-14 sm:py-20">          
           <div className="absolute inset-0 hidden sm:block">
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
@@ -333,7 +224,7 @@ export default function SolutionsPage() {
                   description="These scheduling pages on the same platform. Each one is written for a different way of booking."                  
                 />
             </div>
-            <div className="mx-auto container px-4 sm:px-6 lg:px-8">
+            <div className="relative">
               <IndustryProfessionGrid />
             </div>
           </div>

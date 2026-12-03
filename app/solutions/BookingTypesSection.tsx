@@ -184,7 +184,7 @@ const iconProps = {
 
 function BoltIcon() {
   return (
-    <svg {...iconProps} className="h-5 w-5">
+    <svg {...iconProps} className="h-6 w-6 sm:h-7 sm:w-7">
       <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
     </svg>
   );
@@ -192,7 +192,7 @@ function BoltIcon() {
 
 function CalendarIcon() {
   return (
-    <svg {...iconProps} className="h-5 w-5">
+    <svg {...iconProps} className="h-6 w-6 sm:h-7 sm:w-7">
       <path d="M8 2v4" />
       <path d="M16 2v4" />
       <rect width="18" height="18" x="3" y="4" rx="2" />
@@ -203,7 +203,7 @@ function CalendarIcon() {
 
 function UsersIcon() {
   return (
-    <svg {...iconProps} className="h-5 w-5">
+    <svg {...iconProps} className="h-6 w-6 sm:h-7 sm:w-7">
       <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
       <circle cx="9" cy="7" r="4" />
       <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
@@ -212,21 +212,24 @@ function UsersIcon() {
   );
 }
 
-const benefits: { title: string; description: string; icon: ReactNode }[] = [
+const benefits: { title: string; description: string; icon: ReactNode; iconWrap: string }[] = [
   {
     title: "Save Time",
     description: "Let clients book anytime, anywhere",
     icon: <BoltIcon />,
+    iconWrap: "bg-violet-100 text-slate-800",
   },
   {
     title: "Stay Organized",
     description: "Manage your schedule effortlessly",
     icon: <CalendarIcon />,
+    iconWrap: "bg-emerald-100 text-slate-800",
   },
   {
     title: "Grow Your Business",
     description: "Focus on what matters most",
     icon: <UsersIcon />,
+    iconWrap: "bg-sky-100 text-slate-800",
   },
 ];
 
@@ -246,7 +249,7 @@ export default function BookingTypesSection() {
       <div className="pointer-events-none absolute -left-28 top-8 h-80 w-80 rounded-full bg-indigo-100/80 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-indigo-100/70 blur-3xl" aria-hidden />
 
-      <div className="relative mx-auto container grid items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+      <div className="relative mx-auto container grid grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
         {/* Left Column */}
         <div className="relative">
           <Heading
@@ -255,19 +258,19 @@ export default function BookingTypesSection() {
             description="Whether you need a quick appointment, a personal consultation, group session, or recurring bookings — GetSetTime makes it simple."            
           />                          
 
-          <ul className="mt-8 space-y-5">
+          <div className="mt-8 space-y-3.5">
             {benefits.map((benefit) => (
-              <li key={benefit.title} className="flex items-center gap-3.5">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600">
+              <div key={benefit.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${benefit.iconWrap}`}>
                   {benefit.icon}
                 </span>
-                <span>
-                  <span className="block text-sm font-semibold text-neutral-900">{benefit.title}</span>
-                  <span className="mt-0.5 block text-sm text-neutral-500">{benefit.description}</span>
+                <span className="min-w-0">
+                  <h5 className="text-md font-semibold text-slate-900">{benefit.title}</h5>
+                  <p>{benefit.description}</p>
                 </span>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
 
         {/* Right Column */}

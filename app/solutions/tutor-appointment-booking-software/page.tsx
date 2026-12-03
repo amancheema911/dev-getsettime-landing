@@ -9,7 +9,6 @@ import { CheckListItem } from "@/app/component/CheckList";
 import SolutionCtaSection from "@/app/component/SolutionCtaSection";
 import ScreenGate from "@/app/component/ScreenGate";
 import { Metadata } from "next";
-import Script from "next/script";
 import Button from "@/app/component/ui/button/Button";
 
 
@@ -51,6 +50,43 @@ export const metadata: Metadata = {
       images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
     },
 };
+
+const showcasePoints = [
+    {
+      title: "Set availability on your own booking rules.",
+      detail: "Create a single or a recurring session, add a sign-up form, assign an instructor or tutor, and your booking page is ready to go live.",
+      iconWrap: "bg-violet-100 text-slate-800",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M8 3v4M16 3v4M3 10h18" />
+        </svg>
+      ),
+    },
+    {
+      title: "Share your booking link",
+      detail: "The booking link can be added to your website or social profiles and shared with your students via email or text. Scheduling reminders with video-conferencing links directly allow students to join their online classes with a single click.",
+      iconWrap: "bg-emerald-100 text-slate-800",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+          <path d="M10 13a5 5 0 0 0 7.07 0l1.41-1.41a5 5 0 0 0-7.07-7.07L10 5.93" />
+          <path d="M14 11a5 5 0 0 0-7.07 0L5.52 12.4a5 5 0 0 0 7.07 7.07L14 18.07" />
+        </svg>
+      ),
+    },
+    {
+      title: "Collect bookings and registrations",
+      detail: "Students can find available slots and book, reschedule, or cancel on their own at any time. Every confirmed booking is added instantly to your calendar — no manual updates needed.",
+      iconWrap: "bg-sky-100 text-slate-800",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      ),
+    },
+]
 
 const whyChooseUs = [
   {
@@ -192,154 +228,13 @@ const tutorFaqs = [
   },
 ];
 
-const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "Organization",
-            "@id": `${BASE_URL}/#organization`,
-            "name": `${APP_NAME}`,
-            "url": `${BASE_URL}`,
-            "image": {
-              "@type": "ImageObject",
-              "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-              "width": 1200,
-              "height": 630
-            },
-            "description": schemaPageDescription,
-            "slogan": "Precision Scheduling for Modern Care",
-            "foundingDate": "2025",
-            "numberOfEmployees": {
-              "@type": "QuantitativeValue",
-              "value": "10"
-            },
-            "areaServed": "Worldwide",
-            "contactPoint": [
-              {
-                "@type": "ContactPoint",
-                "contactType": "customer support",
-                "availableLanguage": ["English", "Hindi", "Punjabi"],
-                "areaServed": "Worldwide",
-              },
-              {
-                "@type": "ContactPoint",
-                "contactType": "sales",
-                "availableLanguage": ["English", "Hindi", "Punjabi"],
-                "areaServed": "Worldwide"
-              }
-            ],
-            "sameAs": [
-              "https://www.facebook.com/getsettime",
-              "https://x.com/getsettime",
-              "https://www.instagram.com/getsettime",
-              "https://www.youtube.com/@GetSetTime"
-            ]
-        },
-        {
-            "@type": "WebPage",
-            "@id": `${pageUrl}/#webpage`,
-            "url": `${pageUrl}`,
-            "name": schemaPageName,
-            "description": schemaPageDescription,
-            "inLanguage": "en",
-            "isPartOf": {
-            "@type": "WebSite",
-            "name": `${APP_NAME}`,
-            "url": `${BASE_URL}`,
-            },
-            "primaryImageOfPage": {
-            "@type": "ImageObject",
-            "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-            "width": 1200,
-            "height": 630
-            },
-        },
-        {
-            "@type": "SoftwareApplication",
-            "@id": `${pageUrl}/#softwareapplication`,
-            "name": schemaPageName,
-            "alternateName": `${APP_NAME} Tutor Scheduling Software`,
-            "url": `${pageUrl}`,
-            "description": schemaPageDescription,
-            "inLanguage": "en",
-            "author": {
-              "@id": `${BASE_URL}/#organization`
-            },
-            "publisher": {
-              "@id": `${BASE_URL}/#organization`
-            },  
-            "applicationCategory": "BusinessApplication",
-            "applicationSubCategory": "Tutor Scheduling Software",
-            "operatingSystem": "All — Web-based, no installation required",
-            "availableOnDevice": ["Desktop", "Mobile", "Tablet"],
-            "featureList": [
-              "Online student self-booking",
-              "Daily, weekly, and monthly session series",
-              "Series lengths of 4, 8, 12, or a custom count",
-              "Book one date or the entire remaining series",
-              "Student rescheduling when the workspace allows it",
-              "Tutor cancellation, reschedule, completed, and no-show statuses",
-              "Email reminders, plus SMS and WhatsApp when enabled",
-              "Google Meet as a meeting option with the join link stored on the booking",
-              "Multiple tutors with role-based access",
-              "Group class seat limits that block extra bookings",
-              "Service and tutor availability booking",
-              "Contacts and a booking calendar",
-              "Google Calendar sync",
-              "Same-day duplicate booking prevention"
-            ],
-            "screenshot": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-            "installUrl": `${REGISTER_URL}`,
-            "releaseNotes": `${BASE_URL}/blog`,
-        },
-        {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}/#breadcrumb`,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": `${BASE_URL}`,
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Solutions",
-            "item": `${BASE_URL}/solutions`,
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": schemaPageName,
-            "item": `${pageUrl}`,
-          },
-        ],
-        },
-        {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}/#faq`,
-        "mainEntity": tutorFaqs.map((item) => ({
-          "@type": "Question",
-          "name": item.question,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faqAnswerText(item.answer)
-          }
-        }))
-        }
-    ],
-};
-
 export default function TutorAppointmentBookingSoftwarePage() {
   const faqItems = tutorFaqs.map((faq) => ({ title: faq.question, content: faq.answer }));
 
   return (
     <>
         {/* Add Structured Data for Tutor Appointment Booking Software Page */}
-        <Script id="tutor-appointment-booking-software-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData),}}/>
-        
-        {/* HERO SECTION */}
+{/* HERO SECTION */}
         <section className="relative overflow-hidden py-14 sm:py-20">
             <div className="absolute inset-0 hidden sm:block">
                 <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
@@ -647,35 +542,19 @@ export default function TutorAppointmentBookingSoftwarePage() {
                         description="Manage calendar, students, availability, and bookings from a single calm workspace built for tutors."
                     />
 
-                    <ul className="space-y-3">
-                        {[
-                            { 
-                              title: "Set availability on your own booking rules.", 
-                              detail: "Create a single or a recurring session, add a sign-up form, assign an instructor or tutor, and your booking page is ready to go live." 
-                            },
-                            { 
-                              title: "Share your booking link", 
-                              detail: "The booking link can be added to your website or social profiles and shared with your students via email or text. Scheduling reminders with video-conferencing links directly allow students to join their online classes with a single click."
-                            },
-                            { 
-                              title: "Collect bookings and registrations", 
-                              detail: "Students can find available slots and book, reschedule, or cancel on their own at any time. Every confirmed booking is added instantly to your calendar — no manual updates needed."
-                            },
-                          ].map((item, i) => (
-                            <li
-                                key={item.title}
-                                className="flex items-start gap-3 rounded-2xl border border-white bg-white/90 p-3 drop-shadow-md backdrop-blur transition hover:-translate-y-0.5 hover:drop-shadow-lg sm:p-4"
-                            >
-                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 text-sm font-bold text-white shadow-md shadow-indigo-500/25">
-                                    0{i + 1}
+                    <div className="space-y-3.5">
+                        {showcasePoints.map((item) => (
+                            <div key={item.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${item.iconWrap}`}>
+                                    {item.icon}
                                 </span>
-                                <div>
-                                    <p className="font-semibold text-neutral-900">{item.title}</p>
-                                    <p className="mt-0.5 text-sm leading-relaxed text-neutral-600">{item.detail}</p>
+                                <div className="min-w-0">
+                                    <h5 className="text-md font-semibold text-slate-900">{item.title}</h5>
+                                    <p>{item.detail}</p>
                                 </div>
-                            </li>
+                            </div>
                         ))}
-                    </ul>
+                    </div>
                 </div>
 
                 {/* RIGHT GRAPHICS — dashboard */}
@@ -816,7 +695,6 @@ export default function TutorAppointmentBookingSoftwarePage() {
                 <div className="absolute left-10 top-16 h-72 w-72 rounded-full bg-violet-300/20 blur-3xl" />
                 <div className="absolute bottom-10 right-10 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" />
             </div>
-
             <div className="relative z-10 container mx-auto min-w-0 px-4 sm:px-6 lg:px-8">
               <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
                 <div className="relative order-2 min-w-0 lg:order-1 lg:pb-2">
@@ -830,7 +708,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                       highlightText="Online Tutoring Management Software."
                       description="Highlight your course availability on your booking page and let students book in a few clicks — no back-and-forth required."
                   />
-                  <div className="space-y-3">
+                  <div className="relative">
                     {[
                       "Students visit your booking page and select the tutor",
                       "Choose the service they want to book",

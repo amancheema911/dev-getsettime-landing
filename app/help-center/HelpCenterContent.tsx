@@ -99,7 +99,7 @@ export default function HelpCenterContent() {
               Chat with our team or send us a message — we typically reply within 2 minutes.
             </p>
             <Link
-              href={`${BASE_URL}/contact-us`}
+              href={`${BASE_URL}/support`}
               className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-indigo-600 hover:text-indigo-700"
             >
               Contact support

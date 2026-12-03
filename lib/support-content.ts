@@ -36,11 +36,11 @@ export const supportContent = {
       href: "/help-center",
     },
     {
-      id: "contact-page",
-      title: "Contact page",
+      id: "support-page",
+      title: "Support page",
       description: "The same form is also available on its own page.",
-      actionLabel: "Open contact page",
-      href: "/contact-us",
+      actionLabel: "Open support page",
+      href: "/support",
     },
   ] satisfies SupportChannel[],
 };

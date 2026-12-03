@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import Script from "next/script";
 import { APP_NAME, BASE_URL, contactInfo, REGISTER_URL } from "@/lib/config";
+import { buildStandardPageSchema } from "@/lib/schema/page-graph";
 import ClaimFreeBookingButton from "../component/ClaimFreeBookingButton";
 import ClaimFreeBookingForm from "../component/ClaimFreeBookingForm";
 import FreeBookingPhoneMockup from "../component/FreeBookingPhoneMockup";
@@ -317,179 +317,64 @@ const testimonials = [
   },
 ];
 
-const schemaData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${BASE_URL}/#organization`,
-      "name": `${APP_NAME}`,
-      "url": `${BASE_URL}`,
-      "image": {
-        "@type": "ImageObject",
-        "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        "width": 1200,
-        "height": 630,
-      },
-      "description": "GetSetTime is a smart appointment scheduling platform trusted by doctors, salon owners, and service professionals. Simple to set up, smart enough to run itself.",
-      "slogan": "Precision Scheduling for Modern Care",
-      "foundingDate": "2025",
-      "areaServed": "Worldwide",
-      "contactPoint": [
-        {
-          "@type": "ContactPoint",
-          "contactType": "customer support",
-          "availableLanguage": ["English", "Hindi", "Punjabi"],
-          "areaServed": "Worldwide",
-        },
-        {
-          "@type": "ContactPoint",
-          "contactType": "sales",
-          "availableLanguage": ["English", "Hindi", "Punjabi"],
-          "areaServed": "Worldwide",
-        },
-      ],
-      "sameAs": [
-        "https://www.facebook.com/getsettime",
-        "https://x.com/getsettime",
-        "https://www.instagram.com/getsettime",
-        "https://www.youtube.com/@GetSetTime",
-      ],
+export function getClaimNowPageSchema() {
+  const path = "/claim-now-free-appointment-scheduling-software";
+  const description = `Join the ${APP_NAME} Free Booking Page Challenge. We'll set up a professional online booking page for your business in 24 hours — free. Limited to the first 100 businesses.`;
+
+  return buildStandardPageSchema({
+    path,
+    name: `Free Booking Page Setup in 24 Hours | ${APP_NAME}`,
+    description,
+    breadcrumbs: [
+      { name: "Home", url: "/" },
+      { name: "Claim Free Booking Page", url: path },
+    ],
+    faqs: faqItems.map((item) => ({
+      question: item.title,
+      answer: item.content.replace(/<[^>]+>/g, " "),
+    })),
+    webApplication: {
+      name: `${APP_NAME}`,
+      description:
+        "Claim a free professional booking page with GetSetTime. We set it up in 24 hours so customers can book appointments online 24/7.",
+      featureList: getFreeFeatures,
     },
-    {
-      "@type": "WebPage",
-      "@id": `${pageUrl}/#webpage`,
-      "url": pageUrl,
-      "name": `Free Booking Page Setup in 24 Hours | ${APP_NAME}`,
-      "description": `Join the ${APP_NAME} Free Booking Page Challenge. We'll set up a professional online booking page for your business in 24 hours — free. Limited to the first 100 businesses.`,
-      "inLanguage": "en",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": `${APP_NAME}`,
-        "url": `${BASE_URL}`,
-      },
-      "about": {
+    extra: [
+      {
+        "@type": "Offer",
         "@id": `${pageUrl}/#offer`,
-      },
-      "mainEntity": {
-        "@id": `${pageUrl}/#offer`,
-      },
-      "publisher": {
-        "@id": `${BASE_URL}/#organization`,
-      },
-      "primaryImageOfPage": {
-        "@type": "ImageObject",
-        "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        "width": 1200,
-        "height": 630,
-      },
-      "breadcrumb": {
-        "@id": `${pageUrl}/#breadcrumb`,
-      },
-    },
-    {
-      "@type": "Offer",
-      "@id": `${pageUrl}/#offer`,
-      "name": "Free Booking Page Setup",
-      "description":
-        "Get a professional branded booking page set up for your business in 24 hours — free. Includes service and staff setup, confirmation emails, Google Calendar guidance, and a mobile-friendly booking experience. Limited to the first 100 businesses.",
-      "url": pageUrl,
-      "price": "0",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/LimitedAvailability",
-      "eligibleQuantity": {
-        "@type": "QuantitativeValue",
-        "value": 100,
-      },
-      "seller": {
-        "@id": `${BASE_URL}/#organization`,
-      },
-      "itemOffered": {
-        "@type": "Service",
-        "name": "Free Booking Page Setup",
-        "provider": {
+        name: "Free Booking Page Setup",
+        description:
+          "Get a professional branded booking page set up for your business in 24 hours — free. Includes service and staff setup, confirmation emails, Google Calendar guidance, and a mobile-friendly booking experience. Limited to the first 100 businesses.",
+        url: pageUrl,
+        price: "0",
+        priceCurrency: "INR",
+        availability: "https://schema.org/LimitedAvailability",
+        eligibleQuantity: {
+          "@type": "QuantitativeValue",
+          value: 100,
+        },
+        seller: {
           "@id": `${BASE_URL}/#organization`,
         },
-        "serviceType": "Online booking page setup",
-        "areaServed": "Worldwide",
-      },
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${pageUrl}/#softwareapplication`,
-      "name": `${APP_NAME}`,
-      "alternateName": `${APP_NAME}`,
-      "description":
-        "Claim a free professional booking page with GetSetTime. We set it up in 24 hours so customers can book appointments online 24/7.",
-      "url": pageUrl,
-      "image": {
-        "@type": "ImageObject",
-        "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        "width": 1200,
-        "height": 630,
-      },
-      "inLanguage": "en",
-      "author": {
-        "@id": `${BASE_URL}/#organization`,
-      },
-      "publisher": {
-        "@id": `${BASE_URL}/#organization`,
-      },
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "Appointment Scheduling Software",
-      "operatingSystem": "All — Web-based, no installation required",
-      "availableOnDevice": ["Desktop", "Mobile", "Tablet"],
-      "featureList": getFreeFeatures,
-      "screenshot": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-      "installUrl": `${REGISTER_URL}`,
-      "offers": {
-        "@id": `${pageUrl}/#offer`,
-      },
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${pageUrl}/#breadcrumb`,
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": `${BASE_URL}`,
+        itemOffered: {
+          "@type": "Service",
+          name: "Free Booking Page Setup",
+          provider: {
+            "@id": `${BASE_URL}/#organization`,
+          },
+          serviceType: "Online booking page setup",
+          areaServed: "Worldwide",
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Claim Free Booking Page",
-          "item": pageUrl,
-        },
-      ],
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${pageUrl}/#faq`,
-      "mainEntity": faqItems.map((item) => ({
-        "@type": "Question",
-        "name": item.title,
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": item.content,
-        },
-      })),
-    },
-  ],
-};
+      },
+    ],
+  });
+}
 
 export default function FreeBookingPage() {
   return (
     <>
-        <Script
-          id="claim-free-booking-page-schema"
-          type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
-        />
-
-        {/* Hero Section */}
+{/* Hero Section */}
         <section className="sm:bg-gray-50 py-14 sm:py-20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
@@ -665,9 +550,8 @@ export default function FreeBookingPage() {
             />
             {/* Steps */}
             <div className="relative mt-8">
-              <div className="absolute left-[10%] right-[10%] top-10 border-t-2 border-dashed border-indigo-300 hidden lg:block"></div>
-              
-              <div className="grid gap-3 sm:gap-6 grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+              <div className="absolute left-[10%] right-[10%] top-10 border-t-2 border-dashed border-indigo-300 hidden lg:block"></div>              
+              <div className="grid gap-3 sm:gap-6 grid-cols-1 min-[400px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
                 {steps.map((item, index) => {
                   return (
                     <div key={index} className="group relative flex flex-col items-center rounded-2xl border border-indigo-100/60 bg-indigo-50/20 p-3 text-center sm:p-4 lg:border-transparent lg:bg-transparent lg:p-0">
@@ -686,7 +570,7 @@ export default function FreeBookingPage() {
         </section>
 
         {/* From Missed Calls to Confirmed Bookings Section */}
-        <section className=" bg-white relative">
+        <section className="bg-white relative pb-14 sm:pb-20">
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             {/* Heading */}
             <Heading 
@@ -774,17 +658,16 @@ export default function FreeBookingPage() {
                 />
                 
                 <ScreenGate minWidth={768}>
-                <div className="grid gap-4 sm:grid-cols-2 mt-6">
-                  <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                  <div className="grid gap-4 sm:grid-cols-2 mt-6">
+                    <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
 
-                  <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-8 w-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                  
-                  <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                  
-                  <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                </div>
+                    <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-8 w-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                    
+                    <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                    
+                    <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                  </div>
                 </ScreenGate>
-
             </div>
             {/* right: FAQ Section */}
             <div>

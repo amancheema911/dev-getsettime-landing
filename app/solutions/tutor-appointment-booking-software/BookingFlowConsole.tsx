@@ -80,7 +80,7 @@ export default function BookingFlowConsole({ steps }: { steps: BookingStep[] }) 
                       type="button"
                       onClick={() => setActive(index)}
                       aria-current={isActive ? "step" : undefined}
-                      className={`flex w-full items-center xl:items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
+                      className={`flex w-full items-center gap-2 rounded-xl px-2.5 py-2.5 text-left transition duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
                         isActive
                           ? "bg-indigo-600 text-white shadow-md"
                           : "text-neutral-600 hover:bg-white hover:shadow-sm"
@@ -98,10 +98,7 @@ export default function BookingFlowConsole({ steps }: { steps: BookingStep[] }) 
                       <span className="min-w-0 flex-1">
                         <span className={`block text-sm font-semibold leading-snug ${isActive ? "text-white" : "text-neutral-900"}`}>
                           {step.title}
-                        </span>
-                        <span className={`mt-0.5 hidden text-xs xl:block ${isActive ? "text-indigo-100" : "text-neutral-500"}`}>
-                          {step.description}
-                        </span>
+                        </span>                        
                       </span>
                     </button>
                   </li>
@@ -352,19 +349,7 @@ export default function BookingFlowConsole({ steps }: { steps: BookingStep[] }) 
             </div>
           </div>
         </div>
-      </div>
-
-      {/* <div className="mt-3 flex items-start gap-2.5 rounded-xl border border-emerald-100 bg-emerald-50/40 px-3 py-2.5 sm:mt-4 sm:px-4 sm:py-3">
-        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-xs font-semibold text-white">
-          <svg viewBox="0 0 20 20" fill="currentColor" className="h-6 w-6" aria-hidden="true">
-            <path fillRule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.2 7.2a1 1 0 01-1.415 0l-3-3a1 1 0 111.414-1.41l2.293 2.29 6.493-6.49a1 1 0 011.415 0z" clipRule="evenodd" />
-          </svg>
-        </span>
-        <div className="min-w-0">
-          <p className="text-xs font-bold uppercase tracking-wide text-emerald-800">No back-and-forth</p>
-          <div className="text-sm text-neutral-600">Students self-serve the full booking path</div>
-        </div>
-      </div> */}
+      </div>     
     </div>
   );
 }

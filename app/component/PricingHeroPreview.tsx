@@ -88,7 +88,7 @@ export default function PricingHeroPreview() {
           </div>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
+        {/* <div className="mt-5 flex flex-wrap items-center justify-end gap-3">
           <div className="w-auto flex items-center rounded-full bg-white p-1 text-[11px] shadow-sm">
             <button type="button" onClick={() => setIsAnnual(false)} aria-label="Monthly billing" role="tab" className={`rounded-full px-3 py-2 font-semibold transition ${!isAnnual ? "bg-indigo-600 text-white" : "text-neutral-500"}`}>
               Monthly
@@ -97,7 +97,7 @@ export default function PricingHeroPreview() {
               Yearly
             </button>
           </div>
-        </div>
+        </div> */}
 
         <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
           {tiers.map((tier) => {

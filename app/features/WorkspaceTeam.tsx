@@ -1,8 +1,8 @@
 "use client";
 import Heading from "@/app/component/Heading";
-import { CheckListItem } from "../component/CheckList";
 import { type ReactNode, type SVGProps, } from "react";
 import { LOGIN_URL } from "@/lib/config";
+import Button from "../component/ui/button/Button";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -124,16 +124,32 @@ const INITIAL_WORKSPACE: Workspace = {
     ],
 };
 
-const WORKSPACE_FEATURES = [
-    {
-        title: "Owner, admin & member roles",
-        description: "Control who can manage members, events, bookings and settings.",
-      },
-      {
-        title: "Managed event templates",
-        description: "Set event settings centrally and push updates to assigned members.",
-      },      
-]
+type FeatureIconName = "shield-check" | "settings";
+
+const FEATURE_ICONS: Record<FeatureIconName, typeof ShieldCheck> = {
+  "shield-check": ShieldCheck,
+  settings: Settings2,
+};
+
+const WORKSPACE_FEATURES: {
+  title: string;
+  description: string;
+  icon: FeatureIconName;
+  iconWrap: string;
+}[] = [
+  {
+    title: "Owner, admin & member roles",
+    description: "Control who can manage members, events, bookings and settings.",
+    icon: "shield-check",
+    iconWrap: "bg-violet-100 text-slate-800",
+  },
+  {
+    title: "Managed event templates",
+    description: "Set event settings centrally and push updates to assigned members.",
+    icon: "settings",
+    iconWrap: "bg-emerald-100 text-slate-800",
+  },
+];
 
 export default function WorkspaceTeam() {
   return (    
@@ -370,27 +386,27 @@ export default function WorkspaceTeam() {
                         description="Manage scheduling centrally and control what each member can see and change."
                     />                
 
-                    <ul className="my-5 space-y-3">
-                        {WORKSPACE_FEATURES.map((feature) => (
-                            <CheckListItem key={feature.title} as="li">
-                            <strong className="font-semibold text-slate-900">
-                                {feature.title}:
-                            </strong>{" "}
-                            {feature.description}
-                            </CheckListItem>
-                        ))}
-                    </ul>
+                    <div className="my-5 space-y-3.5">
+                        {WORKSPACE_FEATURES.map((feature) => {
+                            const Icon = FEATURE_ICONS[feature.icon];
+                            return (
+                              <div key={feature.title} className="relative z-[1] flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${feature.iconWrap}`}>
+                                  <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+                                </div>
+                                <div className="min-w-0">
+                                  <h5 className="text-md font-semibold text-slate-900">{feature.title}</h5>
+                                  <p>{feature.description}</p>
+                                </div>
+                              </div>
+                            );
+                        })}
+                    </div>
 
                     {/* Primary & Secondary Action Area */}
                     <div className="mt-9 flex flex-wrap items-center gap-4">
-                        <a href={`${LOGIN_URL}`} className="group inline-flex items-center gap-2.5 rounded-xl bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-slate-950/15 transition-all duration-200 hover:bg-indigo-600 hover:shadow-md hover:shadow-indigo-600/20 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
-                            <span>Explore teams &amp; workspaces</span>
-                            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-                        </a>
-
-                        <span className="text-xs font-medium text-slate-500">
-                            Instant setup · Zero per-workspace fees
-                        </span>
+                        <Button buttonLink={`${LOGIN_URL}`} buttonText="Explore teams &amp; workspaces" tone="primary" />
+                        <p>Instant setup · Zero per-workspace fees</p>
                     </div>
                 </div>
             </div>

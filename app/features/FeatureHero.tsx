@@ -371,11 +371,7 @@ export default function FeatureHero() {
         </div>
       </div>
 
-      <div
-        className={`pointer-events-none absolute right-3 bottom-3 z-30 transition-all duration-300 ${
-          toast ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-        }`}
-      >
+      <div className={`pointer-events-none absolute right-3 bottom-3 z-30 transition-all duration-300 ${ toast ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0" }`}>
         <div className="rounded-xl bg-slate-900 px-3 py-2 text-[11px] font-medium text-white shadow-xl">
           <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
           {toast ?? "Saved"}

@@ -3,7 +3,7 @@ import Card from "@/app/component/Card";
 import { CheckListItem } from "@/app/component/CheckList";
 import Link from "next/link";
 import Image from "next/image";
-import { REGISTER_GOOGLE_URL, REGISTER_URL } from "@/lib/config";
+import { APP_NAME, REGISTER_GOOGLE_URL, REGISTER_URL } from "@/lib/config";
 import { FaqSection } from "@/app/component/FaqSection";
 import SolutionCtaSection from "@/app/component/SolutionCtaSection";
 
@@ -114,7 +114,7 @@ const faqItems = [
   
   return (
     <>
-      {/* Hero Section */}
+{/* Hero Section */}
       <section className="relative overflow-hidden py-14 sm:py-20">
           <div className="absolute inset-0 hidden sm:block">
               <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { APP_NAME, BASE_URL, contactInfo, LOGIN_URL } from "@/lib/config";
 import { helpSections } from "@/lib/help-center-data";
 import HelpCenterContent from "./HelpCenterContent";
@@ -39,93 +38,8 @@ export const metadata: Metadata = {
 };
 
 export default function HelpCenterPage() {
-  
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${BASE_URL}/#organization`,
-        "name": `${APP_NAME}`,
-        "url": `${BASE_URL}`,
-        "image": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630
-        },
-        "slogan": "Precision Scheduling for Modern Care",
-        "foundingDate": "2025",
-        "numberOfEmployees": {
-          "@type": "QuantitativeValue",
-          "value": "10"
-        },
-        "areaServed": "Worldwide",
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "customer support",
-          "availableLanguage": ["English", "Hindi", "Punjabi"],
-          "areaServed": "Worldwide",
-          "sameAs": [
-            "https://www.facebook.com/getsettime",
-            "https://x.com/getsettime",
-            "https://www.instagram.com/getsettime",
-            "https://www.youtube.com/@GetSetTime"
-          ]
-        }
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${BASE_URL}/#website`,
-        "url": `${BASE_URL}`,
-        "name": `${APP_NAME}`,
-        "publisher": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "description": `GetSetTime is scheduling software designed for service-based professionals for whom appointment booking matters. Get a free demo.`,
-        "inLanguage": "en",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": `${BASE_URL}/search?q={search_term_string}`,
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${pageUrl}/#webpage`,
-        url: pageUrl,
-        name: `Help Center | ${APP_NAME}`,
-        description: `Guides, tutorials, and answers to help you get the most out of ${APP_NAME}.`,
-        isPartOf: { "@id": `${BASE_URL}/#website` },
-        breadcrumb: { "@id": `${pageUrl}/#breadcrumb` },
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}/#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
-          { "@type": "ListItem", position: 2, name: "Help Center", item: pageUrl },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}/#faq`,
-        mainEntity: helpSections.map((section) => ({
-          "@type": "Question",
-          name: section.title,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: section.steps.map((s) => `${s.title}: ${s.description}`).join(" "),
-          },
-        })),
-      },
-    ],
-  };
-
   return (
     <>
-      <Script id="help-center-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
-
       <section className="relative py-14 sm:py-20">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div className="absolute top-20 left-10 h-72 w-72 rounded-full bg-indigo-400/20 blur-3xl animate-pulse" />

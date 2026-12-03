@@ -1,5 +1,4 @@
 import Heading from "../component/Heading";
-import { CheckListItem } from "../component/CheckList";
 import { type ReactNode, type SVGProps } from "react";
 
 type IconProps = SVGProps<SVGSVGElement>;
@@ -88,18 +87,37 @@ const CUSTOM_TYPE_OPTIONS = [
   { value: "id", label: "ID", icon: Hash },
 ] as const;
 
-const INTAKE_FEATURES = [
+type FeatureIconName = "sliders" | "list-filter" | "file-text";
+
+const FEATURE_ICONS: Record<FeatureIconName, typeof SlidersHorizontal> = {
+  sliders: SlidersHorizontal,
+  "list-filter": ListFilter,
+  "file-text": FileText,
+};
+
+const INTAKE_FEATURES: {
+  title: string;
+  description: string;
+  icon: FeatureIconName;
+  iconWrap: string;
+}[] = [
   {
     title: "Flexible standard & custom intake fields",
     description: "Toggle built-in fields or add custom questions tailored to every appointment type.",
+    icon: "sliders",
+    iconWrap: "bg-violet-100 text-slate-800",
   },
   {
     title: "Instant answer-based lead routing",
     description: "Qualify visitors up front and match them directly to the right specialist's calendar.",
+    icon: "list-filter",
+    iconWrap: "bg-emerald-100 text-slate-800",
   },
   {
     title: "Frictionless customer booking view",
     description: "Deliver a clean, mobile-ready intake experience with built-in pre-booking verification.",
+    icon: "file-text",
+    iconWrap: "bg-sky-100 text-slate-800",
   },
 ];
 
@@ -134,16 +152,22 @@ export default function IntakeForm() {
                     title="Booking forms &amp; lead routing"
                     description="Collect custom details before appointments or automatically route visitors to the right specialist based on their answers."
                 />            
-                <ul className="mb-9 mt-7 space-y-3.5">
-                    {INTAKE_FEATURES.map((feature) => (
-                        <CheckListItem key={feature.title} as="li">
-                        <strong className="font-semibold text-slate-900">
-                            {feature.title}:
-                        </strong>{" "}
-                        {feature.description}
-                        </CheckListItem>
-                    ))}
-                </ul>            
+                <div className="mb-9 mt-7 space-y-3.5">
+                    {INTAKE_FEATURES.map((feature) => {
+                        const Icon = FEATURE_ICONS[feature.icon];
+                        return (
+                          <div key={feature.title} className="relative z-[1] flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${feature. iconWrap}`}>
+                              <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+                            </div>
+                            <div className="min-w-0">
+                              <h5 className="text-md font-semibold text-slate-900">{feature.title}</h5>
+                              <p>{feature.description}</p>
+                            </div>
+                          </div>
+                        );
+                    })}
+                </div>            
             </div>
 
             {/* Right Column */}

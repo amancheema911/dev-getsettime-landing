@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Script from "next/script";
-import Link from "next/link";
 import Card from "@/app/component/Card";
 import { APP_NAME, BASE_URL, contactInfo, REGISTER_URL } from "@/lib/config";
 import SigngoogleButton from "@/app/component/ui/button/SigngoogleButton";
@@ -140,170 +138,58 @@ export default function DoctorAppointmentSchedulingSoftware() {
     },
   ];
  
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${BASE_URL}/#organization`,
-        "name": `${APP_NAME}`,
-        "url": `${BASE_URL}`,
-        "image": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630
-        },
-        "description": "GetSetTime is a smart appointment scheduling platform trusted by doctors, salon owners, and wellness professionals. Simple to set up, smart enough to run itself.",
-        "slogan": "Precision Scheduling for Modern Care",
-        "foundingDate": "2025",
-        "numberOfEmployees": {
-          "@type": "QuantitativeValue",
-          "value": "10"
-        },
-        "areaServed": "Worldwide",
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "contactType": "customer support",
-            "availableLanguage": ["English", "Hindi", "Punjabi"],
-            "areaServed": "Worldwide",
-          },
-          {
-            "@type": "ContactPoint",
-            "contactType": "sales",
-            "availableLanguage": ["English", "Hindi", "Punjabi"],
-            "areaServed": "Worldwide"
-          }
-        ],
-        "sameAs": [
-          "https://www.facebook.com/getsettime",
-          "https://x.com/getsettime",
-          "https://www.instagram.com/getsettime",
-          "https://www.youtube.com/@GetSetTime"
-        ]
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${pageUrl}/#webpage`,
-        "url": `${pageUrl}`,
-        "name": `Doctor Appointment Scheduling Software | ${APP_NAME}`,
-        "description": "GetSetTime is an automated scheduling system that lets patients book online, sends automatic reminders, and keeps your day organized — no tech skills needed.",
-        "inLanguage": "en",
-        "isPartOf": {
-        "@type": "WebSite",
-        "name": `${APP_NAME}`,
-        "url": `${BASE_URL}`,
-        },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630
-        },
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": `${pageUrl}/#softwareapplication`,
-        "name": `${APP_NAME}`,
-        "alternateName": `${APP_NAME}`,
-        "url": `${pageUrl}`,
-        "inLanguage": "en",
-        "author": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "publisher": {
-          "@id": `${BASE_URL}/#organization`
-        },  
-        "applicationCategory": "BusinessApplication",
-        "applicationSubCategory": "Appointment Scheduling Software",
-        "operatingSystem": "All — Web-based, no installation required",
-        "availableOnDevice": ["Desktop", "Mobile", "Tablet"],
-        "featureList": [
-          "Online appointment booking for clients",
-          "WhatsApp booking confirmations and reminders",
-          "Automated email reminders and follow-ups",
-          "Two-way Google Calendar sync",
-          "Microsoft Teams and Zoom integration",
-          "Slack and Gmail integration",
-          "Custom branding and booking page",
-          "Staff and multi-resource management",
-          "Buffer time and availability configuration",
-          "Payment processing",
-          "Advanced analytics and reporting",
-          "API access",
-          "Multi-location support",
-          "SSO integration",
-          "No-show reduction automation"
-        ],
-        "screenshot": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        "installUrl": `${REGISTER_URL}`,
-        "releaseNotes": `${BASE_URL}/blog`,
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}/#breadcrumb`,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": `${BASE_URL}`,
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Solutions",
-            "item": `${BASE_URL}/solutions`,
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": "Doctor Appointment Scheduling Software",
-            "item": `${pageUrl}`,
-          },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}/#faq`,
-        "mainEntity": faqItems.map((item) => ({
-          "@type": "Question",
-          "name": item.title,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": item.content
-          }
-        }))
-      }
-    ],
-  };
-
   const DoctorAppointmentBookingAppPoints = [
     {
       title: "Personalised Dashboard",
       desc: "Where doctors can analyse, track, and control the routine tasks: set availability, check appointments, review no-shows, etc.",
+      iconWrap: "bg-violet-100 text-slate-800",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+          <rect x="3" y="3" width="7" height="9" rx="1" />
+          <rect x="14" y="3" width="7" height="5" rx="1" />
+          <rect x="14" y="12" width="7" height="9" rx="1" />
+          <rect x="3" y="16" width="7" height="5" rx="1" />
+        </svg>
+      ),
     },
     {
       title: "Alerts and Reminders Management",
       desc: "Make your own rules when the system notifies you, and send a reminder to your clients via email or WhatsApp.",
+      iconWrap: "bg-emerald-100 text-slate-800",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+          <path d="M10 21a2 2 0 0 0 4 0" />
+        </svg>
+      ),
     },
     {
       title: "Real-time Calendar Sync",
       desc: "Once you set your availability and create events, your calendar automatically organises and updates itself to reflect upcoming bookings.",
+      iconWrap: "bg-sky-100 text-slate-800",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+          <rect x="3" y="5" width="18" height="16" rx="2" />
+          <path d="M8 3v4M16 3v4M3 10h18" />
+        </svg>
+      ),
     },
     {
       title: "Cloud-Based Access",
       desc: "Easy-to-accessible. Anytime, anywhere, you can access it on your device",
+      iconWrap: "bg-amber-100 text-slate-800",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+          <path d="M17.5 19a4.5 4.5 0 0 0 .5-9 7 7 0 0 0-13.5 2A4 4 0 0 0 6 19Z" />
+        </svg>
+      ),
     },
   ];
 
   return (
     <>  
     {/* Add Structured Data for Doctor Appointment Scheduling App Page */}
-    <Script id="doctor-appointment-scheduling-software-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData, null, 2),}}/>
-
-    {/* HERO SECTION */}
+{/* HERO SECTION */}
     <section className="relative overflow-hidden py-14 sm:py-20">
       
       <div className="absolute inset-0 hidden sm:block">
@@ -524,10 +410,8 @@ export default function DoctorAppointmentSchedulingSoftware() {
 
     {/* Solution Section */}
     <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white via-indigo-50/40 to-white overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] hidden sm:block h-[500px] bg-indigo-200/30 blur-3xl rounded-full" />
-      
-      <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-        
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] hidden sm:block h-[500px] bg-indigo-200/30 blur-3xl rounded-full" />      
+      <div className="mx-auto container px-4 sm:px-6 lg:px-8">        
         <div className="grid gap-8 grid-cols-1 lg:grid-cols-2 items-center relative">
           {/* LEFT */}
           <div className="space-y-3">
@@ -537,12 +421,14 @@ export default function DoctorAppointmentSchedulingSoftware() {
               highlightText="Handle Routine Tasks Effortlessly"
               description="One centralised system where doctors can track real-time performance and set repetitive tasks for automation."
             />
-            <div className="space-y-3">
-              {DoctorAppointmentBookingAppPoints.map((point, i) => (
-                <div key={i} className="group flex gap-2 sm:gap-4 p-4 rounded-xl bg-white drop-shadow-sm transition-all duration-300 hover:-translate-y-1 hover:drop-shadow-xl">
-                  <div className="flex h-9 w-9 min-w-9 min-h-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 text-white drop-shadow-lg drop-shadow-indigo-500/25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M20 6 9 17l-5-5"/></svg></div>
-                  <div>
-                    <div className="font-medium text-neutral-900">{point.title}</div>
+            <div className="space-y-3.5">
+              {DoctorAppointmentBookingAppPoints.map((point) => (
+                <div key={point.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                  <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${point.iconWrap}`}>
+                    {point.icon}
+                  </div>
+                  <div className="min-w-0">
+                    <h5 className="text-md font-semibold text-slate-900">{point.title}</h5>
                     <p>{point.desc}</p>
                   </div>
                 </div>
@@ -777,7 +663,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
               description="A smooth booking engine eliminates the risk of missed appointments, and reminder automation reduces no-shows. Booking software also helps doctors attract new patients, retain follow-up cases, and run predictable clinic days." 
             />
 
-            <div className="space-y-3">
+            <div className="relative">
               {[
                 "Delayed patient responses reduce trust before the visit.",
                 "Uneven slot allocation causes long waits and idle hours.",
@@ -891,8 +777,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
     {/* DOCTOR BUSINESS GROWTH SECTION */}
     <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white to-indigo-50/40 overflow-hidden"> 
       <div className="absolute -left-10 top-10 h-52 w-52 hidden sm:block rounded-full bg-indigo-200/30 blur-3xl" />
-      <div className="absolute -right-10 bottom-10 h-56 w-56 hidden sm:block rounded-full bg-emerald-200/30 blur-3xl" />
-      
+      <div className="absolute -right-10 bottom-10 h-56 w-56 hidden sm:block rounded-full bg-emerald-200/30 blur-3xl" />      
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
         {/* left: Content */}
         <div className="space-y-3">
@@ -901,7 +786,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
             title="Doctors grow their own business faster with GetSetTime"
             description="Turn your booking link into a reliable growth engine. GetSetTime helps doctors attract new patients, retain follow-up cases, and run predictable clinic days without increasing front-desk stress."
           />
-          <div className="space-y-3">
+          <div className="relative">
             {[
               "Reach more patients through shareable booking links on Google and WhatsApp",
               "Convert first-time visitors with instant confirmations and clean booking flow",
@@ -912,6 +797,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
             ))}
           </div>
         </div>
+
         <ScreenGate minWidth={768}>
         {/* right: Image */}
         <div className="relative">
@@ -932,8 +818,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
           </div>
         </div>
         </ScreenGate>
-      </div>
-      
+      </div>      
     </section>
 
     {/* FREQUENTLY ASKED QUESTIONS SECTION */}

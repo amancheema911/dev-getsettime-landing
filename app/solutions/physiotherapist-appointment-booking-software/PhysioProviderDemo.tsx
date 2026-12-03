@@ -1,7 +1,7 @@
 "use client";
-
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import ScreenGate from "@/app/component/ScreenGate";
 
 type ServiceKey = "assessment" | "followup" | "backclass";
 
@@ -62,6 +62,7 @@ export default function PhysioProviderDemo() {
       <div aria-hidden className="absolute right-2 bottom-4 -z-10 hidden h-72 w-72 rounded-3xl bg-gradient-to-br from-indigo-100/80 to-fuchsia-100/60 sm:block" />
 
       <div className="relative pt-6 pb-8 sm:px-4">
+        <ScreenGate minWidth={640}>
         <div className="ppd-float-a relative z-30 mb-4 sm:absolute sm:top-0 sm:left-0 sm:mb-0">
           <div className="ppd-glass max-w-[235px] rounded-2xl p-3.5 sm:p-4">
             <div className="mb-1 flex items-center justify-between gap-2">
@@ -77,7 +78,7 @@ export default function PhysioProviderDemo() {
             <div className="mt-0.5 text-xs font-medium text-slate-500">{service.resource}</div>
           </div>
         </div>
-
+        
         <div className="ppd-float-b relative z-30 mb-4 sm:absolute sm:-top-3 sm:right-0 sm:mb-0">
           <div className="ppd-glass max-w-[230px] rounded-2xl p-3.5 sm:p-4">
             <div className="mb-1 flex items-center gap-2">
@@ -98,6 +99,7 @@ export default function PhysioProviderDemo() {
             <div className="mt-0.5 text-xs text-slate-500">While the clinic was shut</div>
           </div>
         </div>
+        </ScreenGate>
 
         <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border-4 border-white bg-slate-100 shadow-xl sm:mt-8 sm:mr-6 sm:ml-24 sm:aspect-[16/10]">
           <Image

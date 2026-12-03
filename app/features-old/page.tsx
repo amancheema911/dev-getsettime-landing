@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import { APP_NAME, BASE_URL, REGISTER_URL, REGISTER_GOOGLE_URL, contactInfo, LOGIN_URL } from "@/lib/config";
+import { buildStandardPageSchema } from "@/lib/schema/page-graph";
 import Heading from "../component/Heading";
 import Card from "../component/Card";
 import CheckList from "../component/CheckList";
@@ -10,7 +10,7 @@ import SigngoogleButton from "../component/ui/button/SigngoogleButton";
 import Button from "../component/ui/button/Button";
 import CallToAction from "../component/CallToAction";
 
-const pageUrl = `${BASE_URL}/features`;
+const pageUrl = `${BASE_URL}/features-old`;
 
 export const metadata: Metadata = {
   title: `Features | ${APP_NAME}`,
@@ -257,160 +257,52 @@ const analyticsMetrics = [
   },
 ];
 
-export default function FeaturesPage() {
-  
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${BASE_URL}/#organization`,
-        "name": `${APP_NAME}`,
-        "url": `${BASE_URL}`,
-        "image": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630
-        },
-        "description": "GetSetTime is a smart appointment scheduling platform trusted by doctors, salon owners, and wellness professionals. Simple to set up, smart enough to run itself.",
-        "slogan": "Precision Scheduling for Modern Care",
-        "foundingDate": "2025",
-        "numberOfEmployees": {
-          "@type": "QuantitativeValue",
-          "value": "10"
-        },
-        "areaServed": "Worldwide",
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "contactType": "customer support",
-            "availableLanguage": ["English", "Hindi", "Punjabi"],
-            "areaServed": "Worldwide",
-          },
-          {
-            "@type": "ContactPoint",
-            "contactType": "sales",
-            "availableLanguage": ["English", "Hindi", "Punjabi"],
-            "areaServed": "Worldwide"
-          }
-        ],
-        "sameAs": [
-          "https://www.facebook.com/getsettime",
-          "https://x.com/getsettime",
-          "https://www.instagram.com/getsettime",
-          "https://www.youtube.com/@GetSetTime"
-        ]
-  
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${BASE_URL}/#website`,
-        "url": `${BASE_URL}`,
-        "name": `${APP_NAME}`,
-        "alternateName": `${APP_NAME}`,
-        "publisher": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "description": "Smart appointment automation for doctors, clinics, salons, and service professionals. Set up fast, reduce no-shows, and start scheduling automatically.",
-        "inLanguage": "en",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": `${BASE_URL}/search?q={search_term_string}`,
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${pageUrl}/#webpage`,
-        "url": `${pageUrl}`,
-        "name": `Features | ${APP_NAME}`,
-        "description": `Explore ${APP_NAME} features: online booking, WhatsApp reminders, Google Calendar sync, staff scheduling, queue management, reporting, and more for clinics, salons, and service businesses.`,
-        "inLanguage": "en",
-        "isPartOf": { "@id": `${BASE_URL}/#website` },
-        "about": { "@id": `${pageUrl}/#softwareapplication` },
-        "mainEntity": { "@id": `${pageUrl}/#softwareapplication` },
-        "breadcrumb": { "@id": `${pageUrl}/#breadcrumb` },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630,
-        },
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}/#breadcrumb`,
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL },
-          { "@type": "ListItem", "position": 2, "name": "Features", "item": pageUrl },
-        ],
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": `${pageUrl}/#softwareapplication`,
-        "name": `${APP_NAME}`,
-        "alternateName": `${APP_NAME}`,
-        "description": `${APP_NAME} gives service businesses a unified system for online bookings, WhatsApp reminders, calendar sync, customer records, staff scheduling, and performance insights.`,
-        "applicationCategory": "BusinessApplication",
-        "applicationSubCategory": "Appointment Scheduling Software",
-        "operatingSystem": "All — Web-based, no installation required",
-        "availableOnDevice": ["Desktop", "Mobile", "Tablet"],
-        "url": `${pageUrl}`,
-        "image": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630,
-        },
-        "featureList": [
-          "Online appointment booking for clients",
-          "WhatsApp booking confirmations and reminders",
-          "Automated email reminders and follow-ups",
-          "Two-way Google Calendar sync",
-          "Microsoft Teams and Zoom integration",
-          "Slack and Gmail integration",
-          "Custom branding and booking page",
-          "Staff and multi-resource management",
-          "Buffer time and availability configuration",
-          "Payment processing",
-          "Advanced analytics and reporting",
-          "API access",
-          "Multi-location support",
-          "SSO integration",
-          "No-show reduction automation"
-        ],
-        "inLanguage": "en",
-        "author": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "publisher": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "softwareVersion": "1.0",
-        "screenshot": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        "installUrl": `${REGISTER_GOOGLE_URL}`,
-        "releaseNotes": `${BASE_URL}/blog`,
-      },
+export function getFeaturesOldPageSchema() {
+  const path = "/features-old";
+  const description = `Explore ${APP_NAME} features: online booking, WhatsApp reminders, Google Calendar sync, staff scheduling, queue management, reporting, and more for clinics, salons, and service businesses.`;
+
+  return buildStandardPageSchema({
+    path,
+    name: `Features | ${APP_NAME}`,
+    description,
+    breadcrumbs: [
+      { name: "Home", url: "/" },
+      { name: "Features", url: path },
+    ],
+    webApplication: {
+      name: `${APP_NAME}`,
+      description: `${APP_NAME} gives service businesses a unified system for online bookings, WhatsApp reminders, calendar sync, customer records, staff scheduling, and performance insights.`,
+      featureList: [
+        "Online appointment booking for clients",
+        "WhatsApp booking confirmations and reminders",
+        "Automated email reminders and follow-ups",
+        "Two-way Google Calendar sync",
+        "Custom branding and booking page",
+        "Staff and multi-resource management",
+        "Payment processing",
+        "Multi-location support",
+      ],
+    },
+    extra: [
       {
         "@type": "ItemList",
         "@id": `${pageUrl}/#features`,
-        "name": `${APP_NAME} Feature Suite`,
-        "numberOfItems": featureSuiteCards.length,
-        "itemListElement": featureSuiteCards.map((card, index) => ({
+        name: `${APP_NAME} Feature Suite`,
+        numberOfItems: featureSuiteCards.length,
+        itemListElement: featureSuiteCards.map((card, index) => ({
           "@type": "ListItem",
-          "position": index + 1,
-          "name": card.title,
-          "description": card.description,
+          position: index + 1,
+          name: card.title,
+          description: card.description,
         })),
       },
     ],
-  };
+  });
+}
 
+export default function FeaturesPage() {
   return (
     <>
-        <Script id="features-page-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
-
         {/* Hero */}
         <section className="relative overflow-hidden py-14 sm:py-20">
             

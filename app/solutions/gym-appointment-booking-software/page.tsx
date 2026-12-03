@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Script from "next/script";
 import Link from "next/link";
 import { APP_NAME, BASE_URL, contactInfo, REGISTER_GOOGLE_URL, REGISTER_URL } from "@/lib/config";
 import { FaqSection } from "@/app/component/FaqSection";
@@ -151,69 +150,9 @@ const faqItems = [
 ];
 
 export default function GymAppointmentBookingSoftwarePage() {
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${BASE_URL}/#organization`,
-        name: APP_NAME,
-        url: BASE_URL,
-        image: {
-          "@type": "ImageObject",
-          url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          width: 1200,
-          height: 630,
-        },
-        description: "GetSetTime is gym scheduling software trusted by fitness studios and gyms. Manage class timetables, trainer calendars, and member bookings — simple to set up, smart enough to run itself.",
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${pageUrl}/#webpage`,
-        url: pageUrl,
-        name: `Gym Scheduling Software | ${APP_NAME}`,
-        description:
-          "Gym scheduling software to manage class timetables, trainer availability, PT sessions, and member bookings with automated reminders and real-time calendar sync.",
-        inLanguage: "en",
-        isPartOf: { "@type": "WebSite", name: APP_NAME, url: BASE_URL },
-        primaryImageOfPage: {
-          "@type": "ImageObject",
-          url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          width: 1200,
-          height: 630,
-        },
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}/#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
-          { "@type": "ListItem", position: 2, name: "Solutions", item: `${BASE_URL}/solutions` },
-          { "@type": "ListItem", position: 3, name: `Gym Scheduling Software | ${APP_NAME}`, item: pageUrl },
-        ],
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}/#faq`,
-        mainEntity: faqItems.map((item) => ({
-          "@type": "Question",
-          name: item.title,
-          acceptedAnswer: { "@type": "Answer", text: item.content },
-        })),
-      },
-    ],
-  };
-
   return (
     <>
-      <Script
-        id="gym-appointment-booking-software-schema"
-        type="application/ld+json"
-        strategy="beforeInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData, null, 2) }}
-      />
-
-      {/* HERO */}
+{/* HERO */}
       <section className="relative overflow-hidden py-10 sm:py-14 lg:py-20">
         <div className="pointer-events-none absolute inset-0 hidden sm:block">
           <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-emerald-500/20 blur-3xl" />

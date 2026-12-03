@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import { APP_NAME, BASE_URL, REGISTER_URL, REGISTER_GOOGLE_URL, contactInfo, LOGIN_URL } from "@/lib/config";
-import { loadPublicPlans } from "@/lib/load-public-plans";
 import { toPricingTier } from "@/lib/public-plans";
 import Pricing from "../component/Pricing";
 import PricingComparison from "../component/PricingComparison";
@@ -171,181 +169,8 @@ const trustPoints = [
 ];
 
 export default async function PricingPage() {
-  const catalog = await loadPublicPlans("INR");
-
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${BASE_URL}/#organization`,
-        "name": `${APP_NAME}`,
-        "url": `${BASE_URL}`,
-        "image": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630
-        },
-        "description": "GetSetTime is a smart appointment scheduling platform trusted by doctors, salon owners, and wellness professionals. Simple to set up, smart enough to run itself.",
-        "slogan": "Precision Scheduling for Modern Care",
-        "foundingDate": "2025",
-        "numberOfEmployees": {
-          "@type": "QuantitativeValue",
-          "value": "10"
-        },
-        "areaServed": "Worldwide",
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "contactType": "customer support",
-            "availableLanguage": ["English", "Hindi", "Punjabi"],
-            "areaServed": "Worldwide",
-          },
-          {
-            "@type": "ContactPoint",
-            "contactType": "sales",
-            "availableLanguage": ["English", "Hindi", "Punjabi"],
-            "areaServed": "Worldwide"
-          }
-        ],
-        "sameAs": [
-          "https://www.facebook.com/getsettime",
-          "https://x.com/getsettime",
-          "https://www.instagram.com/getsettime",
-          "https://www.youtube.com/@GetSetTime"
-        ]
-  
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${BASE_URL}/#website`,
-        "url": `${BASE_URL}`,
-        "name": `${APP_NAME}`,
-        "alternateName": `${APP_NAME}`,
-        "publisher": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "description": "Smart appointment automation for doctors, clinics, salons, and service professionals. Set up fast, reduce no-shows, and start scheduling automatically.",
-        "inLanguage": "en",
-        "potentialAction": {
-          "@type": "SearchAction",
-          "target": `${BASE_URL}/search?q={search_term_string}`,
-          "query-input": "required name=search_term_string"
-        }
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${pageUrl}/#webpage`,
-        "url": `${pageUrl}`,
-        "name": `Pricing | ${APP_NAME}`,
-        "description": `Plans from ₹999/month. 250 bookings included on Starter. Scale with WhatsApp reminders, branding, and multi-location support.`,
-        "inLanguage": "en",
-        "isPartOf": { "@id": `${BASE_URL}/#website` },
-        "about": { "@id": `${pageUrl}/#softwareapplication` },
-        "mainEntity": { "@id": `${pageUrl}/#softwareapplication` },
-        "breadcrumb": { "@id": `${pageUrl}/#breadcrumb` },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630,
-        },
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}/#breadcrumb`,
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL },
-          { "@type": "ListItem", "position": 2, "name": "Pricing", "item": pageUrl },
-        ],
-      },
-      {
-        "@type": "SoftwareApplication",
-        "@id": `${pageUrl}/#softwareapplication`,
-        "name": `${APP_NAME}`,
-        "alternateName": `${APP_NAME}`,
-        "description": `${APP_NAME} gives service businesses a unified system for online bookings, WhatsApp reminders, calendar sync, customer records, staff scheduling, and performance insights.`,
-        "applicationCategory": "BusinessApplication",
-        "applicationSubCategory": "Appointment Scheduling Software",
-        "operatingSystem": "All — Web-based, no installation required",
-        "availableOnDevice": ["Desktop", "Mobile", "Tablet"],
-        "url": `${pageUrl}`,
-        "image": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630,
-        },
-        "featureList": [
-          "Online appointment booking for clients",
-          "WhatsApp booking confirmations and reminders",
-          "Automated email reminders and follow-ups",
-          "Two-way Google Calendar sync",
-          "Microsoft Teams and Zoom integration",
-          "Slack and Gmail integration",
-          "Custom branding and booking page",
-          "Staff and multi-resource management",
-          "Buffer time and availability configuration",
-          "Payment processing",
-          "Advanced analytics and reporting",
-          "API access",
-          "Multi-location support",
-          "SSO integration",
-          "No-show reduction automation"
-        ],
-        "inLanguage": "en",
-        "author": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "publisher": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "softwareVersion": "1.0",
-        "screenshot": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        "installUrl": `${REGISTER_GOOGLE_URL}`,
-        "releaseNotes": `${BASE_URL}/blog`,
-      },
-      {
-        "@type": "Product",
-        "@id": `${pageUrl}/#product`,
-        "name": `${APP_NAME}`,
-        "description": `Plans from ₹999/month. 250 bookings included on Starter. Scale with WhatsApp reminders, branding, and multi-location support.`,
-        "brand": { "@type": "Brand", "name": `${APP_NAME}` },
-        "offers": catalog?.plans.map((plan) => ({
-          "@type": "Offer",
-          "@id": `${pageUrl}/#offer-${plan.slug}`,
-          "name": `${APP_NAME} ${plan.name}`,
-          "price": String(plan.price),
-          "priceCurrency": catalog.priceCurrency,
-          "description": plan.description,
-          "url": `${pageUrl}`,
-        })),
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}/#faqpage`,
-        "mainEntity": pricingFaqItems.map((item) => ({
-          "@type": "Question",
-          "name": item.title,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text":
-              item.contentText ??
-              (typeof item.content === "string"
-                ? item.content.replace(/<[^>]+>/g, "")
-                : ""),
-          },
-        })),
-      },
-    ],
-  };
-
   return (
     <>
-        {/* Structured Data */}
-        <Script id="pricing-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }} />
-
         {/* Hero */}
         <section className="relative overflow-hidden py-14 sm:py-20">
           
@@ -368,7 +193,7 @@ export default async function PricingPage() {
 
               <div className="flex gap-2 max-[425px]:flex-col flex-row flex-wrap">
                 <SigngoogleButton signupSource="pricing" />
-                <Button buttonLink={`${BASE_URL}/contact-us`} buttonText="Talk to sales" ariaLabel="Talk to sales" source="pricing" tone="dark" />
+                <Button buttonLink={`${BASE_URL}/support`} buttonText="Talk to sales" ariaLabel="Talk to sales" source="pricing" tone="dark" />
               </div>
 
               <div className="flex flex-wrap gap-2 font-medium text-neutral-600">
@@ -542,7 +367,7 @@ export default async function PricingPage() {
                       ))}
                     </div>
 
-                    <Button buttonLink={`${BASE_URL}/contact-us`} buttonText="Talk to Sales" ariaLabel="Talk to Sales" source="pricing" tone="light" className="mt-6" />
+                    <Button buttonLink={`${BASE_URL}/support`} buttonText="Talk to Sales" ariaLabel="Talk to Sales" source="pricing" tone="light" className="mt-6" />
                   </div>
                 </div>
 
@@ -594,15 +419,15 @@ export default async function PricingPage() {
                   />
                   
                   <ScreenGate minWidth={768}>
-                  <div className="grid gap-4 sm:grid-cols-2 mt-6 grid">
-                  <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                    <div className="grid gap-4 sm:grid-cols-2 mt-6 grid">
+                    <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
 
-                  <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-8 w-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                  
-                  <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                  
-                  <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                  </div>
+                    <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-8 w-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                    
+                    <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                    
+                    <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                    </div>
                   </ScreenGate>
 
               </div>

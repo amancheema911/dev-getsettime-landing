@@ -13,7 +13,7 @@ import Card from "@/app/component/Card";
 import FeatureHero from "./FeatureHero";
 import AvailabilityFeature from "./availabilityFeature";
 
-const pageUrl = `${BASE_URL}/features-new`;
+const pageUrl = `${BASE_URL}/features`;
 const pageTitle = `Appointment Features | ${APP_NAME}`;
 const pageDescription = "Discover the scheduling tools that help your business manage online bookings, coordinate teams, control availability and keep customers informed.";
 
@@ -72,7 +72,7 @@ const features = [
 
 export default function FeaturesNewPage() {
   return (
-    <> 
+    <>
       <section className="relative overflow-hidden py-14 sm:py-20">          
         <div className="absolute inset-0 hidden sm:block">
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />

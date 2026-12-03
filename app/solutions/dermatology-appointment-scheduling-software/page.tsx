@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import Heading from "@/app/component/Heading";
 import Card from "@/app/component/Card";
 import Link from "next/link";
@@ -12,6 +11,7 @@ import SolutionCtaSection from "@/app/component/SolutionCtaSection";
 import ScreenGate from "@/app/component/ScreenGate";
 import Button from "@/app/component/ui/button/Button";
 import { TestimonialSlider } from "@/app/component/TestimonialSlider";
+import CheckList from "@/app/component/CheckList";
 
 const pageUrl = `${BASE_URL}/solutions/dermatology-appointment-scheduling-software`;
 const pageDescription = "All-in-one dermatology clinic scheduling software for online appointment booking based on different treatment procedures, durations, or room requirements.";
@@ -175,20 +175,6 @@ const featureCards: { title: string; description: string; icon: ReactNode }[] = 
   },
 ];
 
-function CheckIcon() {
-  return (
-    <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-white">
-      <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
-        <path
-          fillRule="evenodd"
-          d="M16.704 5.29a1 1 0 010 1.42l-7.2 7.2a1 1 0 01-1.415 0l-3-3a1 1 0 111.414-1.41l2.293 2.29 6.493-6.49a1 1 0 011.415 0z"
-          clipRule="evenodd"
-        />
-      </svg>
-    </span>
-  );
-}
-
 const testimonials = [
   {
     id: "amanda-williams",
@@ -233,142 +219,6 @@ const faqItems = [
   },
 ];
 
-const schemaData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${BASE_URL}/#organization`,
-      name: APP_NAME,
-      url: BASE_URL,
-      image: {
-        "@type": "ImageObject",
-        url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        width: 1200,
-        height: 630,
-      },
-      description: "GetSetTime is a smart appointment scheduling platform trusted by doctors, salon owners, and wellness professionals. Simple to set up, smart enough to run itself.",
-      slogan: "Precision Scheduling for Modern Care",
-      foundingDate: "2025",
-      numberOfEmployees: {
-        "@type": "QuantitativeValue",
-        value: "10",
-      },
-      areaServed: "Worldwide",
-      contactPoint: [
-        {
-          "@type": "ContactPoint",
-          contactType: "customer support",
-          availableLanguage: ["English", "Hindi", "Punjabi"],
-          areaServed: "Worldwide",
-        },
-        {
-          "@type": "ContactPoint",
-          contactType: "sales",
-          availableLanguage: ["English", "Hindi", "Punjabi"],
-          areaServed: "Worldwide",
-        },
-      ],
-      sameAs: [
-        "https://www.facebook.com/getsettime",
-        "https://x.com/getsettime",
-        "https://www.instagram.com/getsettime",
-        "https://www.youtube.com/@GetSetTime",
-      ],
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${pageUrl}/#webpage`,
-      url: pageUrl,
-      name: `Dermatology Appointment Booking Software | ${APP_NAME}`,
-      description: pageDescription,
-      inLanguage: "en",
-      isPartOf: {
-        "@type": "WebSite",
-        name: APP_NAME,
-        url: BASE_URL,
-      },
-      primaryImageOfPage: {
-        "@type": "ImageObject",
-        url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        width: 1200,
-        height: 630,
-      },
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${pageUrl}/#softwareapplication`,
-      name: APP_NAME,
-      alternateName: "Dermatology Appointment Booking Software",
-      url: pageUrl,
-      inLanguage: "en",
-      author: {
-        "@id": `${BASE_URL}/#organization`,
-      },
-      publisher: {
-        "@id": `${BASE_URL}/#organization`,
-      },
-      applicationCategory: "BusinessApplication",
-      applicationSubCategory: "Appointment Scheduling Software",
-      operatingSystem: "All — Web-based, no installation required",
-      availableOnDevice: ["Desktop", "Mobile", "Tablet"],
-      featureList: [
-        "Online appointment booking for dermatology patients",
-        "Provider-specific scheduling controls",
-        "Procedure-based duration and room requirements",
-        "WhatsApp booking confirmations and reminders",
-        "Automated email reminders and follow-ups",
-        "Two-way Google Calendar sync",
-        "Microsoft Teams and Zoom integration",
-        "Custom branding and booking page",
-        "Staff and multi-resource management",
-        "Buffer time and availability configuration",
-        "Multi-location support",
-        "No-show reduction automation",
-      ],
-      screenshot: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-      installUrl: REGISTER_URL,
-      releaseNotes: `${BASE_URL}/blog`,
-    },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${pageUrl}/#breadcrumb`,
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: BASE_URL,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Solutions",
-          item: `${BASE_URL}/solutions`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: `Dermatology Appointment Booking Software | ${APP_NAME}`,
-          item: pageUrl,
-        },
-      ],
-    },
-    {
-      "@type": "FAQPage",
-      "@id": `${pageUrl}/#faq`,
-      mainEntity: faqItems.map((item) => ({
-        "@type": "Question",
-        name: item.title,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: item.content.replace(/<br\s*\/?>/gi, " ").replace(/\s+/g, " ").trim(),
-        },
-      })),
-    },
-  ],
-};
-
 export default function DermatologyAppointmentSchedulingSoftware() {
   const today = new Date();
   const currentDay = today.getDate();
@@ -383,14 +233,7 @@ export default function DermatologyAppointmentSchedulingSoftware() {
 
   return (
     <>
-        <Script
-          id="dermatology-appointment-scheduling-software-schema"
-          type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
-        />
-
-        {/* Hero Section */}
+{/* Hero Section */}
         <section className="relative overflow-x-clip py-14 sm:py-20 lg:min-h-[min(90vh,720px)]">
             {/* Left content — stays within container */}
             <div className="relative z-20 mx-auto container px-4 sm:px-6 lg:px-8">
@@ -404,14 +247,12 @@ export default function DermatologyAppointmentSchedulingSoftware() {
                         titleClassName="text-3xl font-black capitalize text-neutral-900 md:text-4xl xl:text-[50px]"
                     />
 
-                    <div className="grid grid-cols-1 gap-x-6 gap-y-2 md:gap-y-5 min-[520px]:grid-cols-2">
-                        {heroFeatures.map((feature) => (
-                        <div key={feature} className="flex items-start gap-2">
-                            <CheckIcon />
-                            <span className="text-sm font-medium text-slate-700">{feature}</span>
-                        </div>
-                        ))}
-                    </div>
+                    <CheckList
+                      items={heroFeatures}
+                      gridClassName="grid grid-cols-1 gap-x-6 gap-y-2 md:gap-y-3 min-[520px]:grid-cols-2"
+                      itemWrapperClassName="p-0"
+                      itemTextClassName="text-sm font-medium text-slate-700"
+                    />
 
                     <div className="flex gap-2 max-[425px]:flex-col flex-row flex-wrap">
                         <SigngoogleButton signupSource="dermatology-appointment-scheduling-software" />
@@ -568,20 +409,18 @@ export default function DermatologyAppointmentSchedulingSoftware() {
                             highlightText="Dermatology Practices"
                             description="Its advanced dashboard is shaped around the routine dermatology scheduling requirements."
                         />
-                        <div className="space-y-3">
-                            {[
+                        <CheckList
+                          items={[
                             "Easy to set up, customise, and user-friendly dashboard",
                             "Access anywhere, anytime, on a role-based",
                             "Track and filter all your appointment statuses in one place",
                             "Custom rules to send reminders via text, email, and phone",
                             "Add and manage staff, assign roles to maintain privacy",
-                            ].map((item, index) => (
-                                <div key={index} className="flex items-start gap-2.5">
-                                    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-indigo-600 h-5 w-5"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span>
-                                    <span className="text-sm text-slate-700 sm:text-[15px]">{item}</span>
-                                </div>
-                            ))}
-                        </div>
+                          ]}
+                          gridClassName="grid gap-2"
+                          itemWrapperClassName="p-0"
+                          itemTextClassName="text-sm text-slate-700 sm:text-[15px]"
+                        />
                         <Button buttonLink={`${REGISTER_URL}`} buttonText="Sign Up for Free" ariaLabel="Sign Up for Free" source="dermatology-appointment-scheduling-software" tone="primary" />
                     </div>
                 </div>

@@ -1,7 +1,6 @@
 import { APP_NAME, BASE_URL, contactInfo, LOGIN_URL } from "@/lib/config";
 import type { Metadata } from "next";
 import Link from "next/link";
-import Script from "next/script";
 import CallToAction from "./component/CallToAction";
 import Card from "./component/Card";
 import { CheckListItem } from "./component/CheckList";
@@ -12,8 +11,8 @@ import HeroBanner from "./component/HeroBanner";
 import InteractiveCalendar from "./component/InteractiveCalendar";
 import ScreenGate from "./component/ScreenGate";
 import Pricing from "./component/Pricing";
-//import Support from "./component/Support";
 import TrustedCompanies from "./component/TrustedCompanies";
+import { homePageFaqs } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: `Appointment Scheduling Software for Online Booking`,
@@ -46,34 +45,10 @@ export const metadata: Metadata = {
   },
 };
 
-const faqItems = [
-  {
-    title: "What is GetSetTime?",
-    content: `GetSetTime is appointment scheduling software built for businesses and professionals seeking automation solutions to manage bookings and routine tasks and to optimize resources.
-    <br/><br/> The best part is its centralized dashboard, which lets you handle key tasks in one place: calendar sync, operational tool integrations, booking confirmations, reminder sending, and staff allocations.`,
-  },
-  {
-    title: "Can GetSetTime integrate with Google Calendar?",
-    content: `It integrates easily with Google Calendar and also supports real-time synchronisation of availability updates and every appointment booking across devices and platforms.`,
-  },
-  {
-    title: "Does GetSetTime reduce no-shows and manual scheduling work?",
-    content: `Yes. GetSetTime automates the entire booking process—from appointment booking to client visits. No phone calls, no chasing clients, no manual confirmations. It allows customers to book their own appointments on your terms. 
-    <br/>It allows reminders to be sent via email, WhatsApp, and SMS. For a reason, the client can reschedule or cancel their booking. Then, the empty slot becomes available for booking instantly. That leads to fewer no-shows.`,
-  },
-  {
-    title: "Does GetSetTime support customisation for different practices?",
-    content: `Yes. GetSetTime allows customisation of booking settings, availability slots, services, buffer times, notifications, and reminder preferences.`,
-  },
-  {
-    title: "Is GetSetTime affordable?",
-    content: `Whether you are an independent professional or run your business with multiple practitioners, you will find GetSetTime much more affordable compared to others. You can use its free plan to get started, then upgrade to the basic, professional, or enterprise plans as needed.`,
-  },
-  {
-    title: "Does GetSetTime offer a demo or trial?",
-    content: `Yes, A free demo and trial are available with 250 bookings per month, which is enough to understand how the appointment scheduling software works.`,
-  },
-]
+const faqItems = homePageFaqs.map((faq) => ({
+  title: faq.question,
+  content: faq.answer.replace(/\n\n/g, "<br/><br/>").replace(/\n/g, "<br/>"),
+}));
 
 export default function Home() {
 
@@ -131,164 +106,11 @@ export default function Home() {
     },
   ];
 
-  const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${BASE_URL}/#organization`,
-        "name": APP_NAME,
-        "alternateName": APP_NAME,
-        "url": `${BASE_URL}`,
-        "logo": {
-          "@type": "ImageObject",
-          "@id": `${BASE_URL}/#logo`,
-          "url": `${BASE_URL}${contactInfo.logo}`,
-          "contentUrl": `${BASE_URL}${contactInfo.logo}`
-        },
-        "image": {
-          "@id": `${BASE_URL}/#logo`
-        },
-        "description": "GetSetTime offers a scheduling software that meets the routine requirements of professionals and businesses for managing appointment booking.",
-        "slogan": "Your Time Matters",
-        "areaServed": "Worldwide",
-        "contactPoint": [
-          {
-            "@type": "ContactPoint",
-            "contactType": "customer support",
-            "availableLanguage": [
-              "English",
-              "Hindi",
-              "Punjabi"
-            ],
-            "areaServed": "Worldwide"
-          }
-        ],
-        "sameAs": [
-          "https://www.facebook.com/getsettime",
-          "https://x.com/getsettime",
-          "https://www.instagram.com/getsettime",
-          "https://www.youtube.com/@GetSetTime"
-        ]
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${BASE_URL}/#website`,
-        "url": `${BASE_URL}`,
-        "name": APP_NAME,
-        "alternateName": APP_NAME,
-        "description": "GetSetTime, a cloud-based appointment scheduling software, offers services to professionals and businesses, featuring online booking, calendar synchronization, automated reminders, staff scheduling, and appointment management.",
-        "inLanguage": "en",
-        "publisher": {
-          "@id": `${BASE_URL}/#organization`
-        }
-      },
-      {
-        "@type": "WebPage",
-        "@id": `${BASE_URL}/#webpage`,
-        "url": `${BASE_URL}`,
-        "name": `Appointment Scheduling Software for Online Booking | ${APP_NAME}`,
-        "description": "An easy-to-set-up and simple-to-use appointment scheduling software to manage online bookings, staff availability, calendar synchronization, and automated WhatsApp and email reminders for clinics, salons, consultants, and service businesses.",
-        "inLanguage": "en",
-        "isPartOf": {
-          "@id": `${BASE_URL}/#website`
-        },
-        "about": {
-          "@id": `${BASE_URL}/#software`
-        },
-        "mainEntity": {
-          "@id": `${BASE_URL}/#software`
-        },
-        "publisher": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "primaryImageOfPage": {
-          "@id": `${BASE_URL}/#logo`
-        },
-        "breadcrumb": {
-          "@id": `${BASE_URL}/#breadcrumb`
-        },
-        "hasPart": {
-          "@id": `${BASE_URL}/#faq`
-        }
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${BASE_URL}/#breadcrumb`,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": `${BASE_URL}`
-          }
-        ]
-      },
-      {
-        "@type": "WebApplication",
-        "@id": `${BASE_URL}/#software`,
-        "name": APP_NAME,
-        "alternateName": APP_NAME,
-        "url": `${BASE_URL}`,
-        "description": `${APP_NAME} is scheduling software that meets the routine requirements of professionals and businesses for managing appointment booking.`,
-        "applicationCategory": "BusinessApplication",
-        "applicationSubCategory": "Appointment Scheduling Software",
-        "operatingSystem": "Web",
-        "browserRequirements": "Requires a modern web browser with JavaScript enabled.",
-        "availableOnDevice": [
-          "Desktop",
-          "Mobile",
-          "Tablet"
-        ],
-        "isAccessibleForFree": true,
-        "inLanguage": "en",
-        "image": {
-          "@id": `${BASE_URL}/#logo`
-        },
-        "author": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "publisher": {
-          "@id": `${BASE_URL}/#organization`
-        },
-        "featureList": [
-          "Easy to set up with email or Google sign-up",
-          "Complete access to the dashboard to customise booking link, branding, set availability",
-          "Support Google Calendar with automate Sync and management",
-          "Allow adding staff/service providers with their own calendar",
-          "Make your own booking rules/terms e.g. duration, date, time, payment options, etc.",
-          "Allow self-booking to customers 24/7 from your own booking link",
-          "Confirmations and reminders via email, text, and WhatsApp",
-          "Support appointment rescheduling and cancellation for customers",
-          "WhatsApp booking confirmations and reminders",
-          "Booking analytics and reporting: completed, rescheduled, canceled, and no-shows",
-          "Custom booking forms to your needs",
-           "Multi-location support",
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "@id": `${BASE_URL}/#faqpage`,
-        "mainEntity": faqItems.map((item) => ({
-          "@type": "Question",
-          "name": item.title,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": item.content
-          }
-        }))
-      }
-    ]
-  };
-  
   return (
     <>
-      {/* Add Structured Data for Home Page */}
-      <Script id="homepage-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData),}}/>
-
       <HeroBanner />
 
-      <section className="relative overflow-hidden bg-slate-50 pt-12 sm:pt-20" aria-labelledby="industries-heading">
+      <section className="relative overflow-hidden bg-slate-50 pt-12 sm:pt-20">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-200 to-transparent" aria-hidden />
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-8 max-w-2xl text-center">
@@ -329,14 +151,12 @@ export default function Home() {
       </ScreenGate>
       
 
-      <section className="relative overflow-hidden bg-[#f5f7ff] py-14 sm:py-20">
-        
+      <section className="relative overflow-hidden bg-[#f5f7ff] py-14 sm:py-20">        
         <div className="absolute inset-0 hidden sm:block">
           <div className="absolute left-[-120px] top-[-120px] h-80 w-80 rounded-full bg-indigo-200/40 blur-3xl" />
           <div className="absolute right-[-80px] top-20 h-72 w-72 rounded-full bg-violet-200/40 blur-3xl" />
           <div className="absolute bottom-[-120px] left-1/3 h-80 w-80 rounded-full bg-emerald-300/20 blur-3xl" />
         </div>
-
         <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-6 lg:gap-10 lg:grid-cols-2">
               {/* left: Content */}
@@ -351,9 +171,9 @@ export default function Home() {
                     </>
                   }
                 />
-                <div className="grid sm:grid-cols-2 gap-3">
+                <div className="grid sm:grid-cols-2">
                   {whatsappFeatures.map((item) => (
-                    <CheckListItem key={item} text={item} wrapperClassName="shadow-md rounded-xl bg-white/80 p-2 hover:-translate-y-1 transition-all duration-300" />
+                    <CheckListItem key={item} text={item} />
                   ))}
                 </div>
               </div>
@@ -444,9 +264,9 @@ export default function Home() {
                 headingTag="h3"
               />
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2">
                 {bookingFeatures.map((feature, index) => (
-                  <CheckListItem key={feature} text={feature} index={index + 1} wrapperClassName="shadow-md rounded-xl bg-white/80 p-2 hover:-translate-y-1 transition-all duration-300"/>
+                  <CheckListItem key={feature} text={feature} index={index + 1} />
                 ))}
               </div>
               

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Script from "next/script";
 import { BASE_URL, APP_NAME, contactInfo, REGISTER_URL } from "@/lib/config";
 import SigngoogleButton from "@/app/component/ui/button/SigngoogleButton";
 import Link from "next/link";
@@ -75,145 +74,6 @@ const faqItems = [
     },
 ];
 
-const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "Organization",
-            "@id": `${BASE_URL}/#organization`,
-            "name": `${APP_NAME}`,
-            "url": `${BASE_URL}`,
-            "image": {
-              "@type": "ImageObject",
-              "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-              "width": 1200,
-              "height": 630
-            },
-            "description": "GetSetTime is a smart appointment scheduling platform trusted by doctors, salon owners, and wellness professionals. Simple to set up, smart enough to run itself.",
-            "slogan": "Precision Scheduling for Modern Care",
-            "foundingDate": "2025",
-            "numberOfEmployees": {
-              "@type": "QuantitativeValue",
-              "value": "10"
-            },
-            "areaServed": "Worldwide",
-            "contactPoint": [
-              {
-                "@type": "ContactPoint",
-                "contactType": "customer support",
-                "availableLanguage": ["English", "Hindi", "Punjabi"],
-                "areaServed": "Worldwide",
-              },
-              {
-                "@type": "ContactPoint",
-                "contactType": "sales",
-                "availableLanguage": ["English", "Hindi", "Punjabi"],
-                "areaServed": "Worldwide"
-              }
-            ],
-            "sameAs": [
-              "https://www.facebook.com/getsettime",
-              "https://x.com/getsettime",
-              "https://www.instagram.com/getsettime",
-              "https://www.youtube.com/@GetSetTime"
-            ]
-        },
-        {
-        "@type": "WebPage",
-        "@id": `${pageUrl}/#webpage`,
-        "url": `${pageUrl}`,
-        "name": `Dental Clinic Appointment Booking Software | ${APP_NAME}`,
-        "description": "The easiest dentist scheduling software - Book clients online 24/7, send auto WhatsApp reminders & reduce no-shows — no tech skills needed. Try free today.",
-        "inLanguage": "en",
-        "isPartOf": {
-        "@type": "WebSite",
-        "name": `${APP_NAME}`,
-        "url": `${BASE_URL}`,
-        },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630
-        },
-        },
-        {
-            "@type": "SoftwareApplication",
-            "@id": `${pageUrl}/#softwareapplication`,
-            "name": `${APP_NAME}`,
-            "alternateName": `${APP_NAME}`,
-            "url": `${pageUrl}`,
-            "inLanguage": "en",
-            "author": {
-              "@id": `${BASE_URL}/#organization`
-            },
-            "publisher": {
-              "@id": `${BASE_URL}/#organization`
-            },  
-            "applicationCategory": "BusinessApplication",
-            "applicationSubCategory": "Appointment Scheduling Software",
-            "operatingSystem": "All — Web-based, no installation required",
-            "availableOnDevice": ["Desktop", "Mobile", "Tablet"],
-            "featureList": [
-              "Online appointment booking for clients",
-              "WhatsApp booking confirmations and reminders",
-              "Automated email reminders and follow-ups",
-              "Two-way Google Calendar sync",
-              "Microsoft Teams and Zoom integration",
-              "Slack and Gmail integration",
-              "Custom branding and booking page",
-              "Staff and multi-resource management",
-              "Buffer time and availability configuration",
-              "Payment processing",
-              "Advanced analytics and reporting",
-              "API access",
-              "Multi-location support",
-              "SSO integration",
-              "No-show reduction automation"
-            ],
-            "screenshot": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-            "installUrl": `${REGISTER_URL}`,
-            "releaseNotes": `${BASE_URL}/blog`,
-        },
-        {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}/#breadcrumb`,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": `${BASE_URL}`,
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Solutions",
-            "item": `${BASE_URL}/solutions`,
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": `Dental Clinic Appointment Booking Software | ${APP_NAME}`,
-            "item": `${pageUrl}`,
-          },
-        ],
-        },
-        {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}/#faq`,
-        "mainEntity": faqItems.map((item) => ({
-          "@type": "Question",
-          "name": item.title,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": item.content
-          }
-        }))
-        }
-    ],
-};
-
 const features = [
     {
     title: "Online Appointment Booking",
@@ -241,23 +101,41 @@ const growthRoadmap = [
     {
         title: "Quick Account Setup",
         detail: "Create your account, enter your clinic details, and set your working hours. The system automatically generates your booking page. There is nothing to install and no technical configuration needed.",
+        iconWrap: "bg-violet-100 text-slate-800",
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+                <path d="M12 5v14M5 12h14" />
+            </svg>
+        ),
     },
     {
         title: "Automation With the Setup Completion",
-        detail: "Only with your preferences, reminders, confirmations, and calendar updates all work automatically. The system follows only the rules you set up—no manual inputs after that.", 
+        detail: "Only with your preferences, reminders, confirmations, and calendar updates all work automatically. The system follows only the rules you set up—no manual inputs after that.",
+        iconWrap: "bg-emerald-100 text-slate-800",
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+                <path d="M21 12a9 9 0 1 1-6.2-8.6" />
+                <path d="M21 3v6h-6" />
+            </svg>
+        ),
     },
     {
         title: "Minimal Training Needed",
         detail: "The interface is built to be straightforward for clinical staff, not software teams. Most users are comfortable with the full feature set within a day or two of regular use.",
+        iconWrap: "bg-sky-100 text-slate-800",
+        icon: (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+        ),
     },
 ];
   
 return (
     <>
     {/* Add Structured Data for Dentist Appointment Scheduling App Page */}
-    <Script id="dentist-appointment-scheduling-software-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData, null, 2),}}/>
-
-    {/* HERO SECTION */}
+{/* HERO SECTION */}
     <section className="relative overflow-hidden py-14 sm:py-20">
         <div className="absolute inset-0 hidden sm:block">
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
@@ -475,7 +353,6 @@ return (
             <div className="absolute left-10 top-16 h-72 w-72 rounded-full bg-violet-300/20 blur-3xl" />
             <div className="absolute bottom-10 right-10 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" />
         </div>
-
         <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-10 lg:grid-cols-2">
                 {/* Left column - Content */}
@@ -487,7 +364,7 @@ return (
                       description="Now, managing phone calls and booking appointments manually is more expensive than using scheduling software for a dental clinic. Software like GetSetTime does so much more than you expect - from saving time to how your clinic runs from the ground up in day-to-day."
                     />
 
-                    <div className="mt-6 space-y-3">
+                    <div className="mt-6 relative">
                         {[
                         "Saving time that is spent on manual scheduling and phone calls every day.",
                         "Automatic reminders reduce no-shows, and slots become available when patients reschedule or cancel their bookings.",
@@ -602,7 +479,7 @@ return (
         </div>
     </section>
 
-    {/* WHY DENTAL CLINIC CHOOSE US SECTION */}
+    {/* Day-to-Day Use SECTION */}
     <section className="relative py-14 sm:py-20 overflow-hidden">
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             <div className="grid gap-6 lg:grid-cols-2">
@@ -618,7 +495,7 @@ return (
                       highlightText="Acts as Your Team"
                       description="Truly, the strength of the best appointment software is its ability to run the clinic smoothly with minimal effort or to support your routine Practice automatically."
                     />
-                    <div className="mt-6 space-y-3">
+                    <div className="mt-6 relative">
                         {[
                         "Patient Booking Online, Any Time (Anytime booking Via link)",
                         "Instant Notification",
@@ -635,9 +512,8 @@ return (
         </div>
     </section>
 
-    {/* DENTAL CLINIC SCHEDULING CHALLENGES SECTION */}
-    <section className="relative overflow-hidden py-14 sm:py-20 bg-[linear-gradient(180deg,#eef2ff_0%,#e0f2fe_55%,#f8fafc_100%)]">
-      
+    {/* Why Manual Scheduling SECTION */}
+    <section className="relative overflow-hidden py-14 sm:py-20 bg-[linear-gradient(180deg,#eef2ff_0%,#e0f2fe_55%,#f8fafc_100%)]">      
       <div className="absolute inset-0 hidden sm:block bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.22),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(56,189,248,0.24),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.18),transparent_35%)]" />
       <div className="absolute -left-16 top-20 hidden sm:block h-48 w-48 rounded-full bg-emrald-400/25 blur-3xl" />
       <div className="absolute -right-14 bottom-16 hidden sm:block h-56 w-56 rounded-full bg-indigo-500/25 blur-3xl" />
@@ -652,7 +528,7 @@ return (
               title="One System for Every Stage of Appointment"
               description="As patient demand grows, manual scheduling creates delays, front-desk strain, and inconsistent follow-up. A dedicated dentist booking system keeps every appointment organized — from the first request to the final follow-up."
             />
-            <div className="space-y-3">
+            <div className="relative">
               {[
                 "Delayed responses weaken trust; patients look to move on.",
                 "Uneven appointment scheduling leads to idle slots and long wait times",
@@ -748,14 +624,12 @@ return (
       </div>
     </section>
 
-    {/* DENTAL CLINIC GROWTH ROADMAP SECTION */}
-    <section className="relative overflow-hidden md:bg-gradient-to-br from-indigo-50 via-white to-violet-100 py-14 sm:py-20">
-        
+    {/* Getting Started SECTION */}
+    <section className="relative overflow-hidden md:bg-gradient-to-br from-indigo-50 via-white to-violet-100 py-14 sm:py-20">        
         <div className="pointer-events-none hidden lg:block absolute inset-0">
             <div className="absolute -left-16 top-8 h-72 w-72 rounded-full bg-indigo-400/25 blur-3xl" />
             <div className="absolute right-8 bottom-16 h-44 w-44 rounded-full bg-violet-400/25 blur-3xl" />
-        </div>
-        
+        </div>        
         <div className="container px-4 sm:px-6 lg:px-8 mx-auto grid lg:grid-cols-2 gap-12">
             {/* LEFT CONTENT */}
             <div className="relative z-10 space-y-4">
@@ -764,19 +638,19 @@ return (
                   title="Simple to Set Up, Easier to Run Every Day"
                   description="No long onboarding process. No IT knowledge required. Most clinics are taking bookings within a single afternoon."
                 />
-                {growthRoadmap.map((point, i) => (
-                    <div key={i} className="relative overflow-hidden rounded-xl bg-white p-4 drop-shadow-md transition-all duration-300 hover:-translate-y-1 hover:drop-shadow-xl">
-                        <div className="flex flex-col sm:flex-row items-start gap-2">
-                            <div className="flex h-12 w-12 min-w-12 min-h-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white drop-shadow-lg drop-shadow-indigo-500/25">
-                                <div className="font-bold">0{i + 1}</div>
+                <div className="relative space-y-3.5">
+                    {growthRoadmap.map((point) => (
+                        <div key={point.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${point.iconWrap}`}>
+                                {point.icon}
                             </div>
-                            <div className="relative">
-                                <div className="font-semibold text-neutral-900">{point.title}</div>
-                                <p className="text-neutral-600">{point.detail}</p>
+                            <div className="min-w-0">
+                                <h5 className="text-md font-semibold text-slate-900">{point.title}</h5>
+                                <p>{point.detail}</p>
                             </div>
                         </div>
-                    </div>
-                ))}
+                    ))}
+                </div>
             </div>
             <ScreenGate minWidth={768}>
             {/* RIGHT FEATURES GRID */}

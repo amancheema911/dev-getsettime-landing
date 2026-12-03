@@ -1,11 +1,11 @@
 "use client";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode, type SVGProps } from "react";
 import Heading from "../component/Heading";
-import { CheckListItem } from "../component/CheckList";
 
 type ServiceId = "health-consultation" | "follow-up-review";
 type ProviderId = "maya" | "liam" | "priya" | "noah";
 type SchedulingMode = "team" | "round-robin" | "collective" | "locations";
+type ModeIconName = "users" | "shuffle" | "calendar" | "map-pin";
 
 type Service = {
   id: ServiceId;
@@ -29,6 +29,64 @@ type Mode = {
   helper: string;
   title: string;
   description: string;
+  icon: ModeIconName;
+  iconWrap: string;
+};
+
+type IconProps = SVGProps<SVGSVGElement>;
+
+const createIcon = (children: ReactNode) =>
+  function Icon({ className, ...props }: IconProps) {
+    return (
+      <svg
+        aria-hidden="true"
+        className={className}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        {...props}
+      >
+        {children}
+      </svg>
+    );
+  };
+
+const UsersIcon = createIcon(
+  <>
+    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+    <circle cx="9" cy="7" r="4" />
+    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+  </>,
+);
+const ShuffleIcon = createIcon(
+  <>
+    <path d="m16 3 4 4-4 4" />
+    <path d="M20 7H4" />
+    <path d="m8 21-4-4 4-4" />
+    <path d="M4 17h16" />
+  </>,
+);
+const CalendarIcon = createIcon(
+  <>
+    <rect x="3" y="5" width="18" height="16" rx="2" />
+    <path d="M8 3v4M16 3v4M3 10h18" />
+  </>,
+);
+const MapPinIcon = createIcon(
+  <>
+    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+    <circle cx="12" cy="10" r="3" />
+  </>,
+);
+
+const MODE_ICONS: Record<ModeIconName, typeof UsersIcon> = {
+  users: UsersIcon,
+  shuffle: ShuffleIcon,
+  calendar: CalendarIcon,
+  "map-pin": MapPinIcon,
 };
 
 const services: readonly Service[] = [
@@ -97,36 +155,44 @@ const modes: Record<SchedulingMode, Mode> = {
     badge: "Team Scheduling",
     location: "Downtown Clinic",
     helper: "Share one booking flow while each member keeps separate availability.",
-    title: "Team scheduling active in preview",
+    title: "Team scheduling",
     description:
-      "Clients choose a specific specialist while every team member keeps individual working hours, services, and calendar availability.",
+      "Clients choose a specialist while each member keeps individual hours, services, and calendar availability.",
+    icon: "users",
+    iconWrap: "bg-violet-100 text-slate-800",
   },
   "round-robin": {
     label: "Round robin",
     badge: "Round Robin",
     location: "Auto-assigned",
     helper: "Distribute incoming sessions evenly across available team members.",
-    title: "Round-robin distribution enabled",
+    title: "Round-robin distribution",
     description:
-      "The next eligible provider with an open slot receives the booking, helping the team maintain a balanced workload.",
+      "The next eligible provider with an open slot receives the booking to keep workloads balanced.",
+    icon: "shuffle",
+    iconWrap: "bg-emerald-100 text-slate-800",
   },
   collective: {
     label: "Collective scheduling",
     badge: "Collective Scheduling",
     location: "Panel Session",
     helper: "Find times when several team members are simultaneously free.",
-    title: "Collective availability mode",
+    title: "Collective availability",
     description:
-      "The booking page offers only the times when every required provider is available for a joint appointment.",
+      "Offer only the times when every required provider is free for a joint appointment.",
+    icon: "calendar",
+    iconWrap: "bg-sky-100 text-slate-800",
   },
   locations: {
     label: "Multiple locations",
     badge: "Multiple Locations",
     location: "4 clinics & studios",
     helper: "Route bookings to the correct branch, room, or regional team.",
-    title: "Multi-location routing previewed",
+    title: "Multi-location routing",
     description:
-      "Map services and providers to specific branches, rooms, capacities, and local working hours from one workspace.",
+      "Map services and providers to branches, rooms, capacities, and local hours from one workspace.",
+    icon: "map-pin",
+    iconWrap: "bg-amber-100 text-slate-800",
   },
 };
 
@@ -171,9 +237,9 @@ export default function TeamsServices() {
 
   return (
     <section className="relative w-full overflow-hidden bg-white py-14 sm:py-20">
-      <div className="pointer-events-none absolute inset-0 w-full bg-gradient-to-br from-transparent via-indigo-400/20 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 z-0 w-full bg-gradient-to-br from-transparent via-indigo-400/20 to-transparent" />
 
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative z-[1] container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="w-full lg:col-span-6">
             <Heading
@@ -182,13 +248,22 @@ export default function TeamsServices() {
               description="Share one booking flow while each member keeps separate availability, service assignments, and locations."
             />
 
-            <ul className="mt-7 space-y-3.5">
-              {Object.values(modes).map((item) => (
-                <CheckListItem key={item.title} as="li">
-                  <strong className="font-semibold text-slate-900">{item.title}:</strong> {item.description}
-                </CheckListItem>
-              ))}
-            </ul>
+            <div className="mt-4 space-y-4">
+              {Object.values(modes).map((item) => {
+                const Icon = MODE_ICONS[item.icon];
+                return (
+                  <div key={item.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                    <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${item.iconWrap}`}>
+                      <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+                    </div>
+                    <div className="min-w-0">
+                      <h5 className="text-md font-semibold text-slate-900">{item.title}</h5>
+                      <p>{item.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
 
           <div className="w-full lg:col-span-6">

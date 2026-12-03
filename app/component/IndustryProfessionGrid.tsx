@@ -195,17 +195,17 @@ type ProfessionDetails = {
  */
 const professionCards: Record<string, ProfessionDetails> = {
   Artist: {
-    href: "/contact-us",
+    href: "/support",
     description: "Book studio sessions, commissions, and client reviews online.",
     icon: <PaletteIcon />,
   },
   Automotive: {
-    href: "/contact-us",
+    href: "/support",
     description: "Schedule service bays, inspections, and vehicle handovers.",
     icon: <CarIcon />,
   },
   Consultant: {
-    href: "/contact-us",
+    href: "/support",
     description: "Offer discovery calls and paid advisory sessions 24/7.",
     icon: <UserIcon />,
   },
@@ -230,37 +230,37 @@ const professionCards: Record<string, ProfessionDetails> = {
     icon: <BookIcon />,
   },
   Events: {
-    href: "/contact-us",
+    href: "/support",
     description: "Coordinate venue tours, planning calls, and walkthroughs.",
     icon: <CalendarIcon />,
   },
   Finance: {
-    href: "/contact-us",
+    href: "/support",
     description: "Book advisory meetings and client reviews with clear availability.",
     icon: <BanknoteIcon />,
   },
   Fitness: {
-    href: "/contact-us",
+    href: "/support",
     description: "Fill personal training and class slots with easy online booking.",
     icon: <DumbbellIcon />,
   },
   "IT Services": {
-    href: "/contact-us",
+    href: "/support",
     description: "Schedule support calls, demos, and on-site service visits.",
     icon: <MonitorIcon />,
   },
   "Legal & Immigration Services": {
-    href: "/contact-us",
+    href: "/support",
     description: "Organize client consultations and case follow-up appointments.",
     icon: <ScaleIcon />,
   },
   "Real Estate": {
-    href: "/contact-us",
+    href: "/support",
     description: "Book property viewings, valuations, and agent meetings.",
     icon: <HouseIcon />,
   },
   Recruitment: {
-    href: "/contact-us",
+    href: "/support",
     description: "Coordinate candidate interviews and hiring team availability.",
     icon: <UsersIcon />,
   },
@@ -270,7 +270,7 @@ const professionCards: Record<string, ProfessionDetails> = {
     icon: <ScissorsIcon />,
   },
   "Sports & Fitness": {
-    href: "/contact-us",
+    href: "/support",
     description: "Manage coaching sessions, classes, and facility bookings.",
     icon: <DumbbellIcon />,
   },
@@ -289,7 +289,7 @@ function professionDetails(name: string) {
 
 function hasDedicatedHref(name: string) {
   const href = professionDetails(name)?.href?.trim();
-  return Boolean(href && href !== "/contact-us");
+  return Boolean(href && href !== "/support");
 }
 
 function sortProfessionsByHref<T extends { name: string }>(items: readonly T[]) {
@@ -310,7 +310,7 @@ const tones = [
   "bg-violet-50 text-violet-600",
 ];
 
-const gridClassName = "mx-auto grid w-full grid-cols-2 justify-items-center items-center gap-4 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5";
+const gridClassName = "grid w-full grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5";
 
 export default function IndustryProfessionGrid() {
   const { professions, status } = useProfessions();
@@ -344,7 +344,7 @@ export default function IndustryProfessionGrid() {
     <ul className={gridClassName}>
       {sortedProfessions.map((profession, index) => {
         const details = professionDetails(profession.name);
-        const href = details?.href ?? "/contact-us";
+        const href = details?.href ?? "/support";
         const description = details?.description.trim() ?? "";
         const initial = profession.name.trim().charAt(0).toUpperCase();
         return (

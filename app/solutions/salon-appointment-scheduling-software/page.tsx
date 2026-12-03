@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Script from "next/script";
 import { BASE_URL, APP_NAME, contactInfo, REGISTER_URL } from "@/lib/config";
 import SigngoogleButton from "@/app/component/ui/button/SigngoogleButton";
 import Link from "next/link";
@@ -66,145 +65,6 @@ const faqItems = [
     },
 ];
 
-const schemaData = {
-    "@context": "https://schema.org",
-    "@graph": [
-        {
-            "@type": "Organization",
-            "@id": `${BASE_URL}/#organization`,
-            "name": `${APP_NAME}`,
-            "url": `${BASE_URL}`,
-            "image": {
-              "@type": "ImageObject",
-              "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-              "width": 1200,
-              "height": 630
-            },
-            "description": "GetSetTime is a smart appointment scheduling platform trusted by doctors, salon owners, and wellness professionals. Simple to set up, smart enough to run itself.",
-            "slogan": "Precision Scheduling for Modern Care",
-            "foundingDate": "2025",
-            "numberOfEmployees": {
-              "@type": "QuantitativeValue",
-              "value": "10"
-            },
-            "areaServed": "Worldwide",
-            "contactPoint": [
-              {
-                "@type": "ContactPoint",
-                "contactType": "customer support",
-                "availableLanguage": ["English", "Hindi", "Punjabi"],
-                "areaServed": "Worldwide",
-              },
-              {
-                "@type": "ContactPoint",
-                "contactType": "sales",
-                "availableLanguage": ["English", "Hindi", "Punjabi"],
-                "areaServed": "Worldwide"
-              }
-            ],
-            "sameAs": [
-              "https://www.facebook.com/getsettime",
-              "https://x.com/getsettime",
-              "https://www.instagram.com/getsettime",
-              "https://www.youtube.com/@GetSetTime"
-            ]
-        },
-        {
-            "@type": "WebPage",
-            "@id": `${pageUrl}/#webpage`,
-            "url": `${pageUrl}`,
-            "name": `Salon Appointment Booking Software | ${APP_NAME}`,
-            "description": `${APP_NAME} - an advanced salon scheduling software. Allow clients to book clients online 24/7, send auto WhatsApp reminders & reduce no-shows — no tech skills needed. Try free today.`,
-            "inLanguage": "en",
-            "isPartOf": {
-            "@type": "WebSite",
-            "name": `${APP_NAME}`,
-            "url": `${BASE_URL}`,
-            },
-            "primaryImageOfPage": {
-            "@type": "ImageObject",
-            "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-            "width": 1200,
-            "height": 630
-            },
-        },
-        {
-            "@type": "SoftwareApplication",
-            "@id": `${pageUrl}/#softwareapplication`,
-            "name": `${APP_NAME}`,
-            "alternateName": `${APP_NAME}`,
-            "url": `${pageUrl}`,
-            "inLanguage": "en",
-            "author": {
-              "@id": `${BASE_URL}/#organization`
-            },
-            "publisher": {
-              "@id": `${BASE_URL}/#organization`
-            },  
-            "applicationCategory": "BusinessApplication",
-            "applicationSubCategory": "Appointment Scheduling Software",
-            "operatingSystem": "All — Web-based, no installation required",
-            "availableOnDevice": ["Desktop", "Mobile", "Tablet"],
-            "featureList": [
-              "Online appointment booking for clients",
-              "WhatsApp booking confirmations and reminders",
-              "Automated email reminders and follow-ups",
-              "Two-way Google Calendar sync",
-              "Microsoft Teams and Zoom integration",
-              "Slack and Gmail integration",
-              "Custom branding and booking page",
-              "Staff and multi-resource management",
-              "Buffer time and availability configuration",
-              "Payment processing",
-              "Advanced analytics and reporting",
-              "API access",
-              "Multi-location support",
-              "SSO integration",
-              "No-show reduction automation"
-            ],
-            "screenshot": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-            "installUrl": `${REGISTER_URL}`,
-            "releaseNotes": `${BASE_URL}/blog`,
-        },
-        {
-        "@type": "BreadcrumbList",
-        "@id": `${pageUrl}/#breadcrumb`,
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Home",
-            "item": `${BASE_URL}`,
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "Solutions",
-            "item": `${BASE_URL}/solutions`,
-          },
-          {
-            "@type": "ListItem",
-            "position": 3,
-            "name": `Salon Appointment Booking Software | ${APP_NAME}`,
-            "item": `${pageUrl}`,
-          },
-        ],
-        },
-        {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}/#faq`,
-        "mainEntity": faqItems.map((item) => ({
-          "@type": "Question",
-          "name": item.title,
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": item.content
-          }
-        }))
-        }
-    ],
-};
-
 const features = [
     {
     title: "Online Booking — 24/7",
@@ -232,35 +92,75 @@ const steps = [
     {
     title: "Set up your profile & services:",
     description: "Signup, add your salon name, working hours, services (haircut, color, keratin, spa), and assign each service to your stylists — all in under 10 minutes.",
+    iconWrap: "bg-violet-100 text-slate-800",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+        <circle cx="12" cy="8" r="4" />
+        <path d="M4 21a8 8 0 0 1 16 0" />
+      </svg>
+    ),
     },
     {
     title: "Set availability & share your booking link",
     description: "Configure each stylist's available slots. Then get a unique booking link and share on WhatsApp, Instagram, Google Business Profile, or your website — one link, everywhere.",
+    iconWrap: "bg-emerald-100 text-slate-800",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+        <path d="M10 13a5 5 0 0 0 7.07 0l1.41-1.41a5 5 0 0 0-7.07-7.07L10 5.93" />
+        <path d="M14 11a5 5 0 0 0-7.07 0L5.52 12.4a5 5 0 0 0 7.07 7.07L14 18.07" />
+      </svg>
+    ),
     },
     {
     title: "Clients Visit, Confirm booking & get auto-reminders",
     description: "Via the booking link, clients choose their service, preferred stylist, and an open slot — then confirm. Also, GetSetTime automatically sends a WhatsApp or SMS reminder before their appointment. You just show up.",
+    iconWrap: "bg-sky-100 text-slate-800",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+        <path d="M10 21a2 2 0 0 0 4 0" />
+      </svg>
+    ),
     },
 ];
 
 const growthRoadmap = [
-    {
-    phase: "Week 1",
+    {    
     title: "Move bookings online",
     detail: "Launch your branded booking page, add top services, and share links on WhatsApp and Instagram.",
     metric: "2x faster confirmations",
+    iconWrap: "bg-violet-100 text-slate-800",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+        <path d="M10 13a5 5 0 0 0 7.07 0l1.41-1.41a5 5 0 0 0-7.07-7.07L10 5.93" />
+        <path d="M14 11a5 5 0 0 0-7.07 0L5.52 12.4a5 5 0 0 0 7.07 7.07L14 18.07" />
+      </svg>
+    ),
     },
     {
-    phase: "Week 2",
     title: "Reduce no-shows",
     detail: "Enable auto reminders and deposits for premium services to lock high-value appointments.",
     metric: "Up to 60% fewer no-shows",
+    iconWrap: "bg-emerald-100 text-slate-800",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+        <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+        <path d="M10 21a2 2 0 0 0 4 0" />
+      </svg>
+    ),
     },
     {
-    phase: "Week 3+",
     title: "Increase repeat clients",
     detail: "Use visit history and notes to personalize follow-ups, offers, and staff recommendations.",
     metric: "Higher repeat bookings",
+    iconWrap: "bg-sky-100 text-slate-800",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+      </svg>
+    ),
     },
 ];
 
@@ -305,9 +205,7 @@ const salonDemoAppointments = [
 return (
     <>
     {/* Add Structured Data for Salon Appointment Booking App Page */}
-    <Script id="salon-appointment-scheduling-software-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData),}}/>
-
-    {/* HERO SECTION */}
+{/* HERO SECTION */}
     <section className="relative overflow-hidden py-14 sm:py-20">
         <div className="absolute inset-0 hidden sm:block">
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
@@ -507,7 +405,6 @@ return (
             <div className="absolute left-10 top-16 h-72 w-72 rounded-full bg-violet-300/20 blur-3xl" />
             <div className="absolute bottom-10 right-10 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" />
         </div>
-
         <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-10 lg:grid-cols-2">
                 {/* Left column - Content */}
@@ -517,16 +414,18 @@ return (
                       title="Launch Personalized Salon booking system in"
                       highlightText="simple Steps"
                     />
-                    <div className="mt-6 space-y-3">
-                    {steps.map((step) => (
-                        <div key={step.title} className="flex gap-4 rounded-xl bg-white p-5 drop-shadow-md hover:drop-shadow-xl hover:-translate-y-1 transition-all duration-300">
-                            <div className="flex h-9 w-9 min-w-9 min-h-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 text-white drop-shadow-lg drop-shadow-indigo-500/25"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M20 6 9 17l-5-5"/></svg></div>
-                            <div>
-                                <div className="font-medium text-neutral-900">{step.title}</div>
-                                <p>{step.description}</p>
+                    <div className="mt-6 space-y-3.5">
+                        {steps.map((step) => (
+                            <div key={step.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${step.iconWrap}`}>
+                                {step.icon}
+                                </div>
+                                <div className="min-w-0">
+                                    <h5 className="text-md font-semibold text-slate-900">{step.title}</h5>
+                                    <p>{step.description}</p>
+                                </div>
                             </div>
-                        </div>
-                    ))}
+                        ))}
                     </div>
                 </div>
 
@@ -661,7 +560,7 @@ return (
                       badge="Why Salons Choose GetSetTime"
                       title="Personalized Branding, Smooth Operations, Pleasing Client Experience"
                     />
-                    <div className="z-10 relative mt-8 grid gap-3 md:grid-cols-2 lg:grid-cols-1">
+                    <div className="relative">
                         {[
                         "Get Your Own Dashboard",
                         "Branding: Name, Logo, Tagline",
@@ -681,7 +580,7 @@ return (
                       title="Without A Salon Scheduling Software"
                       description="It is more costly than investing in an appointment booking app when you spend time managing bookings on paper, in WhatsApp groups, or by memory."
                     />
-                    <div className="mt-6 space-y-3">
+                    <div className="mt-6 relative">
                         {[
                         "Missed Calls, Clients lost, Empty Chairs",
                         "Double Booking Errors, Clients wait, Upset",
@@ -697,8 +596,7 @@ return (
     </section>
 
     {/* SALON SCHEDULING CHALLENGES SECTION */}
-    <section className="relative overflow-hidden py-14 sm:py-20 bg-[linear-gradient(180deg,#eef2ff_0%,#e0f2fe_55%,#f8fafc_100%)]">
-      
+    <section className="relative overflow-hidden py-14 sm:py-20 bg-[linear-gradient(180deg,#eef2ff_0%,#e0f2fe_55%,#f8fafc_100%)]">      
       <div className="absolute inset-0 hidden sm:block bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.22),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(56,189,248,0.24),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.18),transparent_35%)]" />
       <div className="absolute -left-16 top-20 hidden sm:block h-48 w-48 rounded-full bg-emrald-400/25 blur-3xl" />
       <div className="absolute -right-14 bottom-16 hidden sm:block h-56 w-56 rounded-full bg-indigo-500/25 blur-3xl" />
@@ -714,7 +612,7 @@ return (
                 highlightText="And After Every Appointment"
                 description="As client demand increases, manual booking creates delays, front-desk overload, and inconsistent follow-up. A structured digital system helps your salon deliver faster and more predictable service."
                 />
-                <div className="space-y-3">
+                <div className="relative">
                 {[
                     "Delayed client responses reduce trust before the visit.",
                     "Uneven service allocation causes long waits and idle hours.",
@@ -858,19 +756,14 @@ return (
                   title="A Practical Plan To Grow Your Salon In 30 Days"
                 />
                 <div className="space-y-3">
-                    {growthRoadmap.map((point, i) => (
-                    <div key={i} className="relative overflow-hidden rounded-xl bg-white p-4 drop-shadow-md transition-all duration-300 hover:-translate-y-1 hover:drop-shadow-xl">
-                        <div className="flex flex-col min-[425px]:flex-row items-start gap-2">
-                            <div className="flex h-12 w-12 min-w-12 min-h-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white drop-shadow-lg drop-shadow-indigo-500/25">
-                                <span className="font-bold">0{i + 1}</span>
-                            </div>
-                            <div className="relative">
-                                <div className="rounded-md bg-indigo-100/70 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-700 w-fit mb-1">
-                                    {point.phase}
-                                </div>
-                                <div className="font-semibold text-neutral-900">{point.title}</div>
-                                <p>{point.detail}</p>
-                            </div>
+                    {growthRoadmap.map((point) => (
+                    <div key={point.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                        <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${point.iconWrap}`}>
+                          {point.icon}
+                        </div>
+                        <div className="min-w-0">                            
+                            <h5 className="text-md font-semibold text-slate-900">{point.title}</h5>
+                            <p>{point.detail}</p>
                         </div>
                     </div>
                     ))}

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Script from "next/script";
 import Link from "next/link";
 import { BASE_URL, APP_NAME, contactInfo, REGISTER_URL } from "@/lib/config";
 import SigngoogleButton from "@/app/component/ui/button/SigngoogleButton";
@@ -81,145 +80,6 @@ const faqItems = [
   },
 ];
   
-const schemaData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${BASE_URL}/#organization`,
-      "name": `${APP_NAME}`,
-      "url": `${BASE_URL}`,
-      "image": {
-        "@type": "ImageObject",
-        "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-        "width": 1200,
-        "height": 630
-      },
-      "description": "GetSetTime is a smart appointment scheduling platform trusted by doctors, salon owners, and wellness professionals. Simple to set up, smart enough to run itself.",
-      "slogan": "Precision Scheduling for Modern Care",
-      "foundingDate": "2025",
-      "numberOfEmployees": {
-        "@type": "QuantitativeValue",
-        "value": "10"
-      },
-      "areaServed": "Worldwide",
-      "contactPoint": [
-        {
-          "@type": "ContactPoint",
-          "contactType": "customer support",
-          "availableLanguage": ["English", "Hindi", "Punjabi"],
-          "areaServed": "Worldwide",
-        },
-        {
-          "@type": "ContactPoint",
-          "contactType": "sales",
-          "availableLanguage": ["English", "Hindi", "Punjabi"],
-          "areaServed": "Worldwide"
-        }
-      ],
-      "sameAs": [
-        "https://www.facebook.com/getsettime",
-        "https://x.com/getsettime",
-        "https://www.instagram.com/getsettime",
-        "https://www.youtube.com/@GetSetTime"
-      ]
-    },
-    {
-      "@type": "WebPage",
-      "@id": `${pageUrl}/#webpage`,
-      "url": `${pageUrl}`,
-      "name": `Physio Online Booking and Scheduling Software | ${APP_NAME}`,
-      "description": "Automated physiotherapy appointment booking app for physiotherapists with online booking, WhatsApp reminders, smart calendar management, and no-show reduction.",
-      "inLanguage": "en",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": `${APP_NAME}`,
-        "url": `${BASE_URL}`,
-        },
-        "primaryImageOfPage": {
-          "@type": "ImageObject",
-          "url": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-          "width": 1200,
-          "height": 630
-        },
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${pageUrl}/#softwareapplication`,
-      "name": `${APP_NAME}`,
-      "alternateName": `${APP_NAME}`,
-      "url": `${pageUrl}`,
-      "inLanguage": "en",
-      "author": {
-        "@id": `${BASE_URL}/#organization`
-      },
-      "publisher": {
-        "@id": `${BASE_URL}/#organization`
-      },  
-      "applicationCategory": "BusinessApplication",
-      "applicationSubCategory": "Appointment Scheduling Software",
-      "operatingSystem": "All — Web-based, no installation required",
-      "availableOnDevice": ["Desktop", "Mobile", "Tablet"],
-      "featureList": [
-        "Online appointment booking for clients",
-        "WhatsApp booking confirmations and reminders",
-        "Automated email reminders and follow-ups",
-        "Two-way Google Calendar sync",
-        "Microsoft Teams and Zoom integration",
-        "Slack and Gmail integration",
-        "Custom branding and booking page",
-        "Staff and multi-resource management",
-        "Buffer time and availability configuration",
-        "Payment processing",
-        "Advanced analytics and reporting",
-        "API access",
-        "Multi-location support",
-        "SSO integration",
-        "No-show reduction automation"
-      ],
-      "screenshot": `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
-      "installUrl": `${REGISTER_URL}`,
-      "releaseNotes": `${BASE_URL}/blog`,
-    },
-    {
-    "@type": "BreadcrumbList",
-    "@id": `${pageUrl}/#breadcrumb`,
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": `${BASE_URL}`,
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Solutions",
-        "item": `${BASE_URL}/solutions`,
-      },
-      {
-        "@type": "ListItem",
-        "position": 3,
-        "name": `Physio Online Booking and Scheduling Software | ${APP_NAME}`,
-        "item": `${pageUrl}`,
-      },
-    ],
-    },
-    {
-    "@type": "FAQPage",
-    "@id": `${pageUrl}/#faq`,
-    "mainEntity": faqItems.map((item) => ({
-      "@type": "Question",
-      "name": item.title,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": item.content
-      }
-    }))
-    }
-  ],
-};
-
 const features = [
   {
     title: "Online Appointment Booking",
@@ -262,23 +122,41 @@ const growthRoadmap = [
   {
     title: "Quick Account Setup",
     detail: "Create your account, enter your clinic details, and set your working hours. The system generates your booking page automatically. There is nothing to install and no technical configuration needed.",
+    iconWrap: "bg-violet-100 text-slate-800",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+        <path d="M12 5v14M5 12h14" />
+      </svg>
+    ),
   },
   {
     title: "Automation With the Setup Completion",
     detail: "Only with your preferences, reminders, confirmations, and calendar updates all work automatically. The system follows only the rules you set up. No manual inputs after that.",
+    iconWrap: "bg-emerald-100 text-slate-800",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+        <path d="M21 12a9 9 0 1 1-6.2-8.6" />
+        <path d="M21 3v6h-6" />
+      </svg>
+    ),
   },
   {
     title: "Minimal Training Needed",
     detail: "The interface is built to be straightforward for clinical staff, not software teams. Most users are comfortable with the full feature set within a day or two of regular use.",
+    iconWrap: "bg-sky-100 text-slate-800",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6 sm:h-7 sm:w-7" aria-hidden>
+        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+      </svg>
+    ),
   },
 ];
 
   return (
     <>
       {/* Add Structured Data for Physiotherapy Appointment Booking App Page */}
-      <Script id="physiotherapist-appointment-booking-software-schema" type="application/ld+json" strategy="beforeInteractive" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData, null, 2),}}/>
-     
-      {/* HERO SECTION */}
+{/* HERO SECTION */}
       <section className="relative overflow-hidden py-14 sm:py-20">
         <div className="absolute inset-0 hidden sm:block">
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
@@ -361,6 +239,7 @@ const growthRoadmap = [
         </div>
       </section>
       
+      {/* Recurring sessions */}
       <section className="relative bg-slate-50 py-14 sm:py-20">
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
@@ -371,7 +250,7 @@ const growthRoadmap = [
                 description="Choose a 4, 8, or 12 session package. Sessions repeat daily, weekly, or monthly from the start date, with the physiotherapist you select on every visit."
                 wrapperClassName="space-y-3"
               />
-              <ul className="grid gap-3">
+              <div className="relative">
                 {[
                   "Packages are 4, 8, or 12 sessions.",
                   "Repeat daily, weekly, or monthly. Weekly follows the weekday you choose.",
@@ -379,20 +258,18 @@ const growthRoadmap = [
                   "A short month uses the last valid day, and later monthly sessions keep that day.",
                   "A time that is already full is not offered as an open slot.",
                   "Each session is its own appointment, with the same reminders and calendar update as a single booking.",
-                ].map((item) => (
-                  <li key={item}>
-                    <CheckListItem text={item} wrapperClassName="rounded-xl bg-white p-2 shadow-sm" />
-                  </li>
+                ].map((item) => (                  
+                  <CheckListItem key={item} text={item} />
                 ))}
-              </ul>
+              </div>
             </div>
             <PhysioRecurringDemo />
           </div>
         </div>
       </section>
 
-      {/* HOW IT WORKS SECTION */}
-      <section className="relative pb-14 sm:py-20 bg-gradient-to-b from-white to-indigo-50 overflow-hidden">
+      {/* Features SECTION */}
+      <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white to-indigo-50 overflow-hidden">
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             <Heading
               badge="Features"
@@ -408,10 +285,9 @@ const growthRoadmap = [
         </div>
       </section>
 
-      {/* WHY IT FEELS MORE PREMIUM SECTION */}
+      {/* Why It Matters for Physiotherapists SECTION */}
       <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white via-indigo-50/40 to-white overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 hidden sm:block w-[500px] h-[500px] bg-indigo-200/30 blur-3xl rounded-full"></div>
-        
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 hidden sm:block w-[500px] h-[500px] bg-indigo-200/30 blur-3xl rounded-full"></div>        
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
           <div className="relative grid gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
             {/* Left column - Content */}
@@ -423,7 +299,7 @@ const growthRoadmap = [
                 description="You or your team struggles all day to manage calls, book manually, and handle the queue, resulting in a massive workload during peak hours, poor resource allocation, and wasted time and money. Shifting to dedicated physio online booking software like GetSetTime, it does so much more than you expect - from saving time to adjusting for how your clinic runs from the ground up."
               />
 
-              <div className="mt-6 grid gap-4">
+              <div className="mt-3 relative">
                 {benefits.map((point) => (
                   <CheckListItem key={point} text={point} />
                 ))}
@@ -674,9 +550,8 @@ const growthRoadmap = [
         </div>
       </section>
 
-      {/* PHYSIO THERAPY SCHEDULING CHALLENGES SECTION */}
-      <section className="relative overflow-hidden py-14 sm:py-20 bg-[linear-gradient(180deg,#eef2ff_0%,#e0f2fe_55%,#f8fafc_100%)]">
-        
+      {/* Why Manual Scheduling SECTION */}
+      <section className="relative overflow-hidden py-14 sm:py-20 bg-[linear-gradient(180deg,#eef2ff_0%,#e0f2fe_55%,#f8fafc_100%)]">        
         <div className="absolute inset-0 hidden sm:block bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.22),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(56,189,248,0.24),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.18),transparent_35%)]" />
         <div className="absolute -left-16 top-20 hidden sm:block h-48 w-48 rounded-full bg-emrald-400/25 blur-3xl" />
         <div className="absolute -right-14 bottom-16 hidden sm:block h-56 w-56 rounded-full bg-indigo-500/25 blur-3xl" />
@@ -691,7 +566,7 @@ const growthRoadmap = [
                 title="One System for Every Stage of Appointment"
                 description="As patient demand grows, manual scheduling creates delays, front-desk strain, and inconsistent follow-up. A dedicated physiotherapy booking system keeps every appointment organized — from the first request to the final follow-up."
               />
-              <div className="space-y-3">
+              <div className="relative">
                 {[
                   "Delayed responses weaken trust; patients look to move on.",
                   "Uneven appointment scheduling leads to idle slots and long wait times",
@@ -791,7 +666,7 @@ const growthRoadmap = [
         </div>
       </section>
 
-      {/* PHYSIO THERAPY GROWTH ROADMAP SECTION */}
+      {/* Getting Started SECTION */}
       <section className="relative overflow-hidden md:bg-gradient-to-br from-indigo-50 via-white to-violet-100 py-14 sm:py-20">
           <div className="pointer-events-none absolute hidden sm:block inset-0">
               <div className="absolute -left-16 top-8 h-72 w-72 rounded-full bg-indigo-400/25 blur-3xl" />
@@ -806,17 +681,15 @@ const growthRoadmap = [
                     description="No long onboarding process. No IT knowledge required. Most clinics are taking bookings within a single afternoon."
                   />
                   
-                  {growthRoadmap.map((point, i) => (
-                    <div key={i} className="relative overflow-hidden rounded-xl bg-white p-4 drop-shadow-md transition-all duration-300 hover:-translate-y-1 hover:drop-shadow-xl">
-                        <div className="flex flex-col sm:flex-row items-start gap-2">
-                            <div className="flex h-12 w-12 min-w-12 min-h-12 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white drop-shadow-lg drop-shadow-indigo-500/25">
-                                <span className="text-sm font-bold">0{i + 1}</span>
-                            </div>
-                            <div className="relative">
-                                <div className="font-semibold text-neutral-900">{point.title}</div>
-                                <p className="text-neutral-600">{point.detail}</p>
-                            </div>
-                        </div>
+                  {growthRoadmap.map((point) => (
+                    <div key={point.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                      <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${point.iconWrap}`}>
+                        {point.icon}
+                      </div>
+                      <div className="min-w-0">
+                        <h5 className="text-md font-semibold text-slate-900">{point.title}</h5>
+                        <p>{point.detail}</p>
+                      </div>
                     </div>
                   ))}
               </div>
