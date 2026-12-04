@@ -16,23 +16,23 @@ import Button from "../component/ui/button/Button";
 import CallToAction from "../component/CallToAction";
 
 const heroHighlights = [
-  { key: "plans", node: <RegionalPrice plan="starter" prefix="Plans from " suffix="/month" /> },
-  { key: "bookings", node: "250 bookings/month on Starter" },
-  { key: "seats", node: <RegionalPrice plan="extraSeat" prefix="Extra seats " suffix="/month + GST" /> },
+  { key: "free", node: "Free To Sign up" },
+  { key: "plans", node: <RegionalPrice plan="starter" prefix="Plans from " suffix="/month" /> },  
+  { key: "easy", node: "Easy To Upgrade" },
 ];
 
 const pageUrl = `${BASE_URL}/pricing`;
 
 export const metadata: Metadata = {
-  title: `Pricing | ${APP_NAME}`,
-  description: `Plans from ₹999/month. 250 bookings included on Starter. Scale with WhatsApp reminders, branding, and multi-location support.`,
+  title: `Appointment Scheduling Software Pricing | ${APP_NAME}`,
+  description: `Compare GetSetTime plans. Review booking limits, included seats and features to choose the right plan for your team.`,
   keywords: ["GetSetTime pricing", "appointment scheduling pricing India", "clinic booking software cost", "salon scheduling plans", "online booking subscription"],
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
-    title: `Pricing | ${APP_NAME}`,
-    description: `Plans from ₹999/month. 250 bookings included on Starter. Scale with WhatsApp reminders, branding, and multi-location support.`,
+    title: `Appointment Scheduling Software Pricing | ${APP_NAME}`,
+    description: `Compare GetSetTime plans. Review booking limits, included seats and features to choose the right plan for your team.`,
     url: pageUrl,
     type: "website",
     siteName: APP_NAME,
@@ -42,14 +42,14 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
         width: 1200,
         height: 630,
-        alt: `Pricing | ${APP_NAME}`,
+        alt: `online booking subscription`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Pricing | ${APP_NAME}`,
-    description: `Plans from ₹999/month. 250 bookings included on Starter. Scale with WhatsApp reminders, branding, and multi-location support.`,
+    title: `Appointment Scheduling Software Pricing | ${APP_NAME}`,
+    description: `Compare GetSetTime plans. Review booking limits, included seats and features to choose the right plan for your team.`,
     images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
   },
 };
@@ -184,8 +184,8 @@ export default async function PricingPage() {
             <div className="space-y-6">
               <Heading
                 badge="Pricing"
-                title="Affordable and Transparent Plans for Solo"
-                highlightText="Providers to Multi-Location Teams."
+                title="Affordable and Transparent, Choose The Best"
+                highlightText="Appointment for Your Business and Team"
                 description="Start scheduling by claiming the free plan. Collaboration features are available on Starter, Professional, and Enterprise—choose based on team size."
                 headingTag="h1"
                 titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"

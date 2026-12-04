@@ -5,34 +5,28 @@ import type { SchemaGraph } from "./types";
 import { buildStandardPageSchema } from "./page-graph";
 
 const PATH = "/pricing";
-const DESCRIPTION =
-  "Plans from ₹999/month. 250 bookings included on Starter. Scale with WhatsApp reminders, branding, and multi-location support.";
+const DESCRIPTION = "Compare GetSetTime plans. Review booking limits, included seats and features to choose the right plan for your team.";
 
 const pricingFaqs = [
   {
     question: "Which plan is best for me?",
-    answer:
-      "Our price plans are tailored to meet everyone's requirements. Solo practitioners can start for free for the first 250 bookings and upgrade at any time. For handling appointments across 2 providers sheets with automated scheduling, the Professional plan is perfect. For a team of more than two service providers across multiple locations with full automation, the Enterprise plan is best.",
+    answer: "Our price plans are tailored to meet everyone's requirements. Solo practitioners can start for free for the first 250 bookings and upgrade at any time. For handling appointments across 2 providers sheets with automated scheduling, the Professional plan is perfect. For a team of more than two service providers across multiple locations with full automation, the Enterprise plan is best.",
   },
   {
     question: "What happens when I hit my booking limit?",
-    answer:
-      "In the free plan, your first 250 bookings are included at no fee for a single Provider sheet. Either you hit the limit before the month ends, or you complete three months of subscription; then you have to choose a paid plan to keep scheduling appointments.",
+    answer: "In the free plan, your first 250 bookings are included at no fee for a single Provider sheet. Either you hit the limit before the month ends, or you complete three months of subscription; then you have to choose a paid plan to keep scheduling appointments.",
   },
   {
     question: "Can I try GetSetTime before committing to a paid plan?",
-    answer:
-      "Yes — the Free plan requires no card and gives you a live booking page to test with real clients. You can also book a demo or start Professional for free and decide once you've seen the automation and branding in action",
+    answer: "Yes — the Free plan requires no card and gives you a live booking page to test with real clients. You can also book a demo or start Professional for free and decide once you've seen the automation and branding in action",
   },
   {
     question: "What if I need to add more providers than my plan's seat limit?",
-    answer:
-      "You're not locked into a tier by team size. You can add extra seats at any time for an additional per-seat monthly fee (plus taxes). You don't need to upgrade your plan.",
+    answer: "You're not locked into a tier by team size. You can add extra seats at any time for an additional per-seat monthly fee (plus taxes). You don't need to upgrade your plan.",
   },
   {
     question: "Which payment method can I use to pay?",
-    answer:
-      "We accept payments from MasterCard, Visa, Visa Debit, American Express, and PayPal. Remember, you don't need to provide card details to start your free trial.",
+    answer: "We accept payments from MasterCard, Visa, Visa Debit, American Express, and PayPal. Remember, you don't need to provide card details to start your free trial.",
   },
 ];
 
@@ -59,7 +53,7 @@ export async function getPricingPageSchema(): Promise<SchemaGraph> {
 
   return buildStandardPageSchema({
     path: PATH,
-    name: `Pricing | ${APP_NAME || "GetSetTime"}`,
+    name: `Appointment Scheduling Software Pricing | ${APP_NAME || "GetSetTime"}`,
     description: DESCRIPTION,
     breadcrumbs: [
       { name: "Home", url: "/" },

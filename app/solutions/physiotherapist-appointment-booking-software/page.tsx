@@ -16,15 +16,15 @@ import Button from "@/app/component/ui/button/Button";
 const pageUrl = `${BASE_URL}/solutions/physiotherapist-appointment-booking-software`;
 
 export const metadata: Metadata = {
-  title: `Physio Online Booking and Scheduling Software | ${APP_NAME}`,
-  description: `Automated physiotherapy appointment booking app for physiotherapists with online booking, WhatsApp reminders, smart calendar management, and no-show reduction.`,
-  keywords: [ "physiotherapy appointment booking app", "physiotherapy booking app", "online appointment booking", "calendar management system", " scheduling tool", "appointment management app"],
+  title: `Physiotherapy Appointment Booking Software | ${APP_NAME}`,
+  description: `Let your patients book a physio appointment online.  Manage practitioner availability and organise your clinic’s appointment schedule with GetSetTime.`,
+  keywords: [ "physiotherapy appointment booking software", "physiotherapy booking software", "online appointment booking", "calendar management system", " scheduling tool", "appointment management app"],
   alternates: {
     canonical: `${pageUrl}`,
   },
   openGraph: {
-    title: `Physio Online Booking and Scheduling Software | ${APP_NAME}`,
-    description: `Automated physiotherapy appointment booking app for physiotherapists with online booking, WhatsApp reminders, smart calendar management, and no-show reduction.`,
+    title: `Physiotherapy Appointment Booking Software | ${APP_NAME}`,
+    description: `Let your patients book a physio appointment online.  Manage practitioner availability and organise your clinic’s appointment schedule with GetSetTime.`,
     url: `${pageUrl}`,
     type: "website",
     siteName: `${APP_NAME}`,
@@ -34,15 +34,15 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
         width: 1200,
         height: 630,
-        alt: `Physio Online Booking and Scheduling Software | ${APP_NAME}`,
+        alt: `physiotherapy booking software`,
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: `Physio Online Booking and Scheduling Software | ${APP_NAME}`,
-    description: `Automated physiotherapy appointment booking app for physiotherapists with online booking, WhatsApp reminders, smart calendar management, and no-show reduction.`,
+    title: `Physiotherapy Appointment Booking Software | ${APP_NAME}`,
+    description: `Let your patients book a physio appointment online.  Manage practitioner availability and organise your clinic’s appointment schedule with GetSetTime.`,
     images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
   },
 };
@@ -154,9 +154,8 @@ const growthRoadmap = [
 ];
 
   return (
-    <>
-      {/* Add Structured Data for Physiotherapy Appointment Booking App Page */}
-{/* HERO SECTION */}
+    <>    
+      {/* Hero Section */}
       <section className="relative overflow-hidden py-14 sm:py-20">
         <div className="absolute inset-0 hidden sm:block">
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
@@ -169,8 +168,8 @@ const growthRoadmap = [
             <div className="space-y-6">
               <Heading
                 badge="Built for Physiotherapists"
-                title="Scheduling Software Made for"
-                highlightText="Physio Clinics"
+                title="Appointment Booking Software for"
+                highlightText="Physiotherapy Clinics"
                 description="Stay on your role, forget the admin workload. GetSetTime - your patients book online appointments, receive automatic reminders, and your schedule stays organized."
                 headingTag="h1"
                 titleClassName="text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"

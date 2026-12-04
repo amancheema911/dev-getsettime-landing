@@ -14,8 +14,8 @@ import FeatureHero from "./FeatureHero";
 import AvailabilityFeature from "./availabilityFeature";
 
 const pageUrl = `${BASE_URL}/features`;
-const pageTitle = `Appointment Features | ${APP_NAME}`;
-const pageDescription = "Discover the scheduling tools that help your business manage online bookings, coordinate teams, control availability and keep customers informed.";
+const pageTitle = `Appointment Scheduling Software Features | ${APP_NAME}`;
+const pageDescription = "How GetSetTime’s online booking pages, availability controls, booking forms and team scheduling tools support appointment-based businesses and service";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
         width: 1200,
         height: 630,
-        alt: "GetSetTime workspace dashboard showing bookings, the public booking preview, and connected calendar and reminder status.",
+        alt: "scheduling management software",
       },
     ],
   },
@@ -85,8 +85,8 @@ export default function FeaturesNewPage() {
             <div className="space-y-6">
               <Heading
                 badge="Appointment tools for service businesses"
-                title="Make It Easy to Book."
-                highlightText="Keep Your Day in Order."
+                title="Scheduling Features That Make"
+                highlightText="Your Day in Order"
                 description="Give clients a simple way to book and pay online. Whether you run a salon, wellness studio, fitness business, or consultancy, you can manage appointments and payments in Getsettime and spend more time with clients."
                 headingTag="h1"
                 titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"

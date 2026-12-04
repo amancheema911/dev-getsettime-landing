@@ -84,7 +84,7 @@ export default function HeroBanner() {
           <div className="space-y-5">
             
             <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize">
-            Online Booking Made {" "} <span className="bg-gradient-to-r from-indigo-700 to-violet-600 bg-clip-text text-transparent">Simple and Schedule </span>Appointments Effortlessly</h1>
+            Scheduling Software To Manage{" "} <span className="bg-gradient-to-r from-indigo-700 to-violet-600 bg-clip-text text-transparent">Appointments, Availability and Team</span></h1>
 
             <p>GetSetTime is a smart, fully automated scheduling software designed for service-based professionals and individuals tired of managing appointments.</p>
 

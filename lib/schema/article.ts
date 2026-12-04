@@ -10,8 +10,8 @@ import { buildStandardPageSchema } from "./page-graph";
 const BLOG_PATH = "/blog";
 
 export function getBlogIndexSchema(posts: BlogPost[]): SchemaGraph {
-  const name = `Blog | Scheduling Tips, Best Practices & Industry Insights`;
-  const description = `Explore the ${APP_NAME || "GetSetTime"} blog for expert scheduling tips, industry best practices, product updates, and insights to help you manage appointments more efficiently.`;
+  const name = `Appointment Scheduling Tips & Guides | ${APP_NAME}`;
+  const description = `Read practical guides to appointment booking, operations and choosing scheduling software for your service business.`;
   const itemList = getItemListSchema({
     name: "Blog Articles",
     path: BLOG_PATH,
@@ -42,7 +42,7 @@ export function getBlogIndexSchema(posts: BlogPost[]): SchemaGraph {
 
   return buildStandardPageSchema({
     path: BLOG_PATH,
-    name: `Blog | ${APP_NAME || "GetSetTime"}`,
+    name: `Appointment Scheduling Tips & Guides | ${APP_NAME}`,
     description,
     webPageType: "CollectionPage",
     breadcrumbs: [
@@ -50,7 +50,7 @@ export function getBlogIndexSchema(posts: BlogPost[]): SchemaGraph {
       { name: "Blog", url: BLOG_PATH },
     ],
     webApplication: {
-      name: APP_NAME || "GetSetTime",
+      name: APP_NAME,
       description,
     },
     extra: [blog, itemList],
@@ -70,7 +70,7 @@ export function getArticleSchema({ post }: ArticleSchemaInput): SchemaGraph {
   const pageUrl = absoluteUrl(path);
   const imageUrl = absoluteUrl(`/${post.coverImage}`);
   const logoUrl = absoluteUrl(contactInfo.logo);
-  const publisherName = APP_NAME || "GetSetTime";
+  const publisherName = APP_NAME;
   const description = post.excerpt || post.metaDescription;
 
   const article: JsonLdData = {

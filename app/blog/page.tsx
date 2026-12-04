@@ -33,15 +33,15 @@ function BlogListSkeleton() {
 const pageUrl = `${BASE_URL}/blog`;
 
 export const metadata: Metadata = {
-  title: `Blog | Scheduling Tips, Best Practices & Industry Insights`,
-  description: `Explore the ${APP_NAME} blog for expert scheduling tips, industry best practices, product updates, and insights to help you manage appointments more efficiently.`,
+  title: `Appointment Scheduling Tips & Guides | ${APP_NAME}`,
+  description: `Read practical guides to appointment booking, operations and choosing scheduling software for your service business.`,
   keywords: [ "appointment scheduling blog", "scheduling tips", "booking best practices", "calendar management", "business scheduling", "no-show reduction", "team scheduling", "healthcare scheduling"],
   alternates: {
     canonical: pageUrl,
   },
   openGraph: {
-    title: `Blog | Scheduling Tips, Best Practices & Industry Insights`,
-    description: `Explore the ${APP_NAME} blog for expert scheduling tips, industry best practices, product updates, and insights to help you manage appointments more efficiently.`,
+    title: `Appointment Scheduling Tips & Guides | ${APP_NAME}`,
+    description: `Read practical guides to appointment booking, operations and choosing scheduling software for your service business.`,
     url: pageUrl,
     type: "website",
     siteName: `${APP_NAME}`,
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
         width: 1200,
         height: 630,
-        alt: `Blog | Scheduling Tips, Best Practices & Industry Insights`,
+        alt: `booking best practices`,
       },
     ],
   },
@@ -59,8 +59,8 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: pageUrl,
     creator: `${BASE_URL}`,
-    title: `Blog | Scheduling Tips, Best Practices & Industry Insights`,
-    description: `Explore the ${APP_NAME} blog for expert scheduling tips, industry best practices, product updates, and insights to help you manage appointments more efficiently.`,
+    title: `Appointment Scheduling Tips & Guides | ${APP_NAME}`,
+    description: `Read practical guides to appointment booking, operations and choosing scheduling software for your service business.`,
     images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
   },
 };
@@ -68,7 +68,8 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <>
-<section className="relative py-12">
+      {/* HERO SECTION */}
+      <section className="relative py-12">
         <div className="absolute inset-0 hidden sm:block">
           <div className="absolute top-20 left-10 w-72 h-72 bg-indigo-400/20 rounded-full blur-3xl animate-pulse" />
           <div className="absolute bottom-10 right-10 w-96 h-96 bg-emerald-300/15 rounded-full blur-3xl animate-pulse [animation-delay:2s]" />
@@ -78,8 +79,8 @@ export default function BlogPage() {
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <Heading
               badge="Articles"
-              title="Insights & Resources for"
-              highlightText="Smarter Scheduling"
+              title="Appointment Scheduling Tips for"
+              highlightText="Services and Businesses"
               description="Discover expert tips, industry best practices, and the latest insights to help you streamline your appointment management and grow your business."
               headingTag="h1"
               titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"

@@ -23,8 +23,8 @@ export type SolutionPageInput = {
 
 export function getSolutionsIndexSchema(): SchemaGraph {
   const path = "/solutions";
-  const name = `All Business Types | ${APP_NAME || "GetSetTime"}`;
-  const description = "All-in-one appointment scheduling software for clinics, dentists, therapists, and salons—featuring online booking, WhatsApp reminders, and sync.";
+  const name = `Appointment Scheduling Software by Industry and Profession | ${APP_NAME}`;
+  const description = "Find appointment scheduling software for doctors, dentists, salons, physiotherapy clinics, dermatologists and tutors. Explore GetSetTime.";
 
   return buildStandardPageSchema({
     path,
@@ -35,7 +35,7 @@ export function getSolutionsIndexSchema(): SchemaGraph {
       { name: "Solutions", url: path },
     ],
     webApplication: {
-      name: `${APP_NAME || "GetSetTime"} for every business type`,
+      name: `${APP_NAME}`,
       description,
       featureList: [
         "Industry-ready online booking pages",
@@ -65,7 +65,7 @@ function getServiceSchema(
       "@id": getOrganizationId(),
     },
     areaServed: "Worldwide",
-    serviceType: "Appointment scheduling software",
+    serviceType: "Appointment Scheduling Software",
   };
 }
 
@@ -97,8 +97,8 @@ export function getSolutionPageSchema(input: SolutionPageInput): SchemaGraph {
 export const SOLUTION_PAGES: SolutionPageInput[] = [
   {
     path: "/solutions/doctor-appointment-scheduling-software",
-    name: `Doctor Appointment Scheduling Software | ${APP_NAME || "GetSetTime"}`,
-    description: "GetSetTime is an automated scheduling system that lets patients book online, sends automatic reminders, and keeps your day organized — no tech skills needed.",
+    name: `Doctor Appointment Scheduling Software | ${APP_NAME}`,
+    description: "Let patients book appointments online with GetSetTime. Manage doctor availability and clinic schedules with appointment software for medical practices.",
     featureList: [
       "Simple patient booking flow by department and doctor",
       "WhatsApp and SMS appointment reminders",
@@ -108,14 +108,14 @@ export const SOLUTION_PAGES: SolutionPageInput[] = [
       "Cross-device access for doctors and reception staff",
     ],
     service: {
-      name: "Doctor appointment scheduling software",
+      name: "Doctor Appointment Scheduling Software",
       description: "Online booking, reminders, and calendar tools for doctors and clinics.",
     },
   },
   {
     path: "/solutions/tutor-appointment-booking-software",
-    name: `Tutor Appointment Booking Software | ${APP_NAME || "GetSetTime"}`,
-    description: "Appointment booking software for tutors and educators — online scheduling, reminders, and calendar sync.",
+    name: `Tutor Appointment Booking Software | ${APP_NAME}`,
+    description: "Let students and parents book sessions online. Use tutoring center scheduling software to manage tutor availability and organise lesson appointments.",
     featureList: [
       "Student self-booking with live tutor availability",
       "Recurring class and course series scheduling",
@@ -131,8 +131,8 @@ export const SOLUTION_PAGES: SolutionPageInput[] = [
   },
   {
     path: "/solutions/dentist-appointment-scheduling-software",
-    name: `Dental Clinic Appointment Booking Software | ${APP_NAME || "GetSetTime"}`,
-    description: "The easiest dentist scheduling software - Book clients online 24/7, send auto WhatsApp reminders & reduce no-shows — no tech skills needed. Try free today.",
+    name: `Dental Clinic Appointment Booking Software | ${APP_NAME}`,
+    description: "Let patients book dental appointments online with GetSetTime. Organise dentist availability and keep your clinic’s appointment schedule in one place. Get started today.",
     featureList: [
       "24/7 dental appointment booking for patients",
       "Automatic WhatsApp reminders to cut no-shows",
@@ -142,14 +142,14 @@ export const SOLUTION_PAGES: SolutionPageInput[] = [
       "Shareable booking link for website and Google profile",
     ],
     service: {
-      name: "Dentist appointment scheduling software",
+      name: "Dental Clinic Appointment Booking Software",
       description: "Online booking and reminder tools for dental practices.",
     },
   },
   {
     path: "/solutions/salon-appointment-scheduling-software",
-    name: `Salon Appointment Booking Software | ${APP_NAME || "GetSetTime"}`,
-    description: "Advanced salon scheduling software. Let clients book online 24/7, send automated WhatsApp reminders, and reduce no-shows easily. Start free today.",
+    name: `Salon Appointment Booking Software | ${APP_NAME}`,
+    description: "Let clients book salon appointments online. Use GetSetTime to organise services, stylist availability and your salon’s daily appointment schedule. Start free today.",
     featureList: [
       "24/7 online salon appointment booking",
       "Automated WhatsApp reminders for clients",
@@ -159,14 +159,14 @@ export const SOLUTION_PAGES: SolutionPageInput[] = [
       "Break times and availability rules per stylist",
     ],
     service: {
-      name: "Salon appointment scheduling software",
+      name: "Salon Appointment Booking Software",
       description: "Booking and scheduling tools for salons and beauty businesses.",
     },
   },
   {
     path: "/solutions/physiotherapist-appointment-booking-software",
-    name: `Physiotherapist Appointment Booking Software | ${APP_NAME || "GetSetTime"}`,
-    description: "Physiotherapy appointment booking software — online scheduling, reminders, and calendar management.",
+    name: `Physiotherapy Appointment Booking Software | ${APP_NAME || "GetSetTime"}`,
+    description: "Let your patients book a physio appointment online.  Manage practitioner availability and organise your clinic’s appointment schedule with GetSetTime.",
     featureList: [
       "Online physio appointment booking",
       "Automated session scheduling and follow-ups",
@@ -176,14 +176,14 @@ export const SOLUTION_PAGES: SolutionPageInput[] = [
       "Works for solo therapists and multi-therapist clinics",
     ],
     service: {
-      name: "Physiotherapist appointment booking software",
+      name: "Physiotherapy Appointment Booking Software",
       description: "Scheduling tools for physiotherapy clinics and therapists.",
     },
   },
   {
     path: "/solutions/dermatology-appointment-scheduling-software",
-    name: `Dermatology Appointment Scheduling Software | ${APP_NAME || "GetSetTime"}`,
-    description: "Dermatology appointment scheduling software for clinics — online booking and patient reminders.",
+    name: `Dermatology Appointment Booking Software | ${APP_NAME}`,
+    description: "Schedule dermatology appointments with GetSetTime. Let patients book online and set availability around your clinic’s consultations and treatments.",
     featureList: [
       "Procedure-aware dermatology appointment booking",
       "Provider-specific scheduling by treatment type",
@@ -193,7 +193,7 @@ export const SOLUTION_PAGES: SolutionPageInput[] = [
       "Duration and room-aware availability controls",
     ],
     service: {
-      name: "Dermatology appointment scheduling software",
+      name: "Dermatology Appointment Booking Software",
       description: "Online booking tools for dermatology clinics and practices.",
     },
   },

@@ -17,8 +17,8 @@ import { TestimonialSlider } from "@/app/component/TestimonialSlider";
 const pageUrl = `${BASE_URL}/claim-now-free-appointment-scheduling-software`;
 
 export const metadata: Metadata = {
-  title: `Free Booking Page Setup in 24 Hours | ${APP_NAME}`,
-  description: `Join the ${APP_NAME} Free Booking Page Challenge. We'll set up a professional online booking page for your business in 24 hours — free. Limited to the first 100 businesses.`,
+  title: `Free Online Booking Page Setup | ${APP_NAME}`,
+  description: `Apply for a free GetSetTime booking page for your service business. See what setup includes, check eligibility and learn how customers can book online.`,
   keywords: [
     "free booking page",
     "free online booking page",
@@ -32,8 +32,8 @@ export const metadata: Metadata = {
     canonical: pageUrl,
   },
   openGraph: {
-    title: `Free Booking Page Setup in 24 Hours | ${APP_NAME}`,
-    description: `Join the ${APP_NAME} Free Booking Page Challenge. We'll set up a professional online booking page for your business in 24 hours — free. Limited to the first 100 businesses.`,
+    title: `Free Online Booking Page Setup | ${APP_NAME}`,
+    description: `Apply for a free GetSetTime booking page for your service business. See what setup includes, check eligibility and learn how customers can book online.`,
     url: pageUrl,
     type: "website",
     siteName: `${APP_NAME}`,
@@ -43,14 +43,14 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
         width: 1200,
         height: 630,
-        alt: `Free Booking Page Setup in 24 Hours | ${APP_NAME}`,
+        alt: ``,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Free Booking Page Setup in 24 Hours | ${APP_NAME}`,
-    description: `Join the ${APP_NAME} Free Booking Page Challenge. We'll set up a professional online booking page for your business in 24 hours — free. Limited to the first 100 businesses.`,
+    title: `Free Online Booking Page Setup | ${APP_NAME}`,
+    description: `Apply for a free GetSetTime booking page for your service business. See what setup includes, check eligibility and learn how customers can book online.`,
     images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
   },
 };
@@ -319,11 +319,11 @@ const testimonials = [
 
 export function getClaimNowPageSchema() {
   const path = "/claim-now-free-appointment-scheduling-software";
-  const description = `Join the ${APP_NAME} Free Booking Page Challenge. We'll set up a professional online booking page for your business in 24 hours — free. Limited to the first 100 businesses.`;
+  const description = `Apply for a free GetSetTime booking page for your service business. See what setup includes, check eligibility and learn how customers can book online.`;
 
   return buildStandardPageSchema({
     path,
-    name: `Free Booking Page Setup in 24 Hours | ${APP_NAME}`,
+    name: `Free Online Booking Page Setup | ${APP_NAME}`,
     description,
     breadcrumbs: [
       { name: "Home", url: "/" },
@@ -335,8 +335,7 @@ export function getClaimNowPageSchema() {
     })),
     webApplication: {
       name: `${APP_NAME}`,
-      description:
-        "Claim a free professional booking page with GetSetTime. We set it up in 24 hours so customers can book appointments online 24/7.",
+      description: "Claim a free professional booking page with GetSetTime. We set it up in 24 hours so customers can book appointments online 24/7.",
       featureList: getFreeFeatures,
     },
     extra: [
@@ -344,8 +343,7 @@ export function getClaimNowPageSchema() {
         "@type": "Offer",
         "@id": `${pageUrl}/#offer`,
         name: "Free Booking Page Setup",
-        description:
-          "Get a professional branded booking page set up for your business in 24 hours — free. Includes service and staff setup, confirmation emails, Google Calendar guidance, and a mobile-friendly booking experience. Limited to the first 100 businesses.",
+        description: "Get a professional branded booking page set up for your business in 24 hours — free. Includes service and staff setup, confirmation emails, Google Calendar guidance, and a mobile-friendly booking experience. Limited to the first 100 businesses.",
         url: pageUrl,
         price: "0",
         priceCurrency: "INR",
@@ -374,7 +372,7 @@ export function getClaimNowPageSchema() {
 export default function FreeBookingPage() {
   return (
     <>
-{/* Hero Section */}
+        {/* Hero Section */}
         <section className="sm:bg-gray-50 py-14 sm:py-20">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
@@ -384,8 +382,8 @@ export default function FreeBookingPage() {
                         <div className="lg:col-span-7 space-y-5">
                           <Heading
                               badge="Free Booking Page Challenge"
-                              title="Free Booking Page Setup in 24 Hours"
-                              highlightText="for Service Businesses"
+                              title="Get a Free Booking Page for Your"
+                              highlightText="Service Business"
                               description={
                                 <>Join the GetSetTime Free Booking Page Challenge. <br/> We are helping 100 service businesses get a professional booking page live in 24 hours.</>
                               }
@@ -429,7 +427,6 @@ export default function FreeBookingPage() {
                               </span>
                               ))}
                           </div>
-
                         </div>
 
                         {/* Phone mockup */}
@@ -466,7 +463,6 @@ export default function FreeBookingPage() {
                       </div>
                     </div>
                     </ScreenGate>
-
                   </div>
 
                   {/* Right — Form */}

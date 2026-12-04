@@ -1,28 +1,35 @@
 import type { Metadata } from "next";
 import ContactForm from "../component/ContactForm";
-import { APP_NAME, BASE_URL, LOGIN_URL } from "@/lib/config";
+import { APP_NAME, BASE_URL, LOGIN_URL, contactInfo } from "@/lib/config";
 import Heading from "../component/Heading";
 import Button from "../component/ui/button/Button";
 
 export const metadata: Metadata = {
-  title: `Support Page | ${APP_NAME}`,
-  description: `Book a quick discussion with ${APP_NAME}. Speak with a product specialist about scheduling, bookings, setup, and integrations. We usually reply within 24 hours.`,
+  title: `Contact & Support | ${APP_NAME}`,
+  description: `Book a quick discussion with GetSetTime for help in appointment bookings and setup, or ask about scheduling software for your business`,
   keywords: [ "contact GetSetTime", "schedule a demo", "appointment scheduling support", "booking software contact", "get in touch"],
   alternates: {
     canonical: `${BASE_URL}/support`,
   },
   openGraph: {
-    title: `Support Page | ${APP_NAME}`,
-    description: `Book a quick discussion or send a message. Speak with a product specialist about scheduling, bookings, and next steps. We reply within 24 hours.`,
+    title: `Contact & Support | ${APP_NAME}`,
+    description: `Book a quick discussion with GetSetTime for help in appointment bookings and setup, or ask about scheduling software for your business`,
     url: `${BASE_URL}/support`,
     type: "website",
     siteName: `${APP_NAME}`,
     locale: "en",
+    images: [
+      {
+        url: `${BASE_URL}${contactInfo.logo}`,
+        width: 1200,
+        height: 630,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Support Page | ${APP_NAME}`,
-    description: `Book a quick discussion or send a message. Speak with a product specialist about scheduling, bookings, and next steps. We reply within 24 hours.`,
+    title: `Contact & Support | ${APP_NAME}`,
+    description: `Book a quick discussion with GetSetTime for help in appointment bookings and setup, or ask about scheduling software for your business`,
   },
 };
 
@@ -39,9 +46,7 @@ function InfoItem({
 }) {
   return (
     <div className="flex items-center gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
-      <div
-        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${iconWrap}`}
-      >
+      <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${iconWrap}`}>
         {icon}
       </div>
       <div className="min-w-0">
@@ -55,7 +60,8 @@ function InfoItem({
 export default function ContactUs() {
   return (
     <>
-<section className="relative py-14 sm:py-20">
+      {/* HERO SECTION */}
+      <section className="relative py-14 sm:py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
             {/* left: Content */}
@@ -64,7 +70,7 @@ export default function ContactUs() {
                 <div className="space-y-6">
                   <Heading
                     badge="Support"
-                    title="Let’s make booking easier for your business"
+                    title="Contact the GetSetTime Team"
                     description="Speak with a product specialist to explore your requirements and get started with GetSetTime."
                     headingTag="h1"
                     titleClassName="text-2xl sm:text-3xl md:text-4xl font-black text-neutral-900 capitalize"

@@ -16,14 +16,14 @@ const pageUrl = `${BASE_URL}/solutions/dentist-appointment-scheduling-software`;
 
 export const metadata: Metadata = {
     title: `Dental Clinic Appointment Booking Software | ${APP_NAME}`,
-    description: `The easiest dentist scheduling software - Book clients online 24/7, send auto WhatsApp reminders & reduce no-shows — no tech skills needed. Try free today.`,
+    description: `Let patients book dental appointments online with GetSetTime. Organise dentist availability and keep your clinic’s appointment schedule in one place. Get started today.`,
     keywords: [ "dental appointment booking software", "best dental clinic management software", "dentist software", "scheduling software for dentists", "software for dental clinic management", "software for dental clinic", "dental practice management software", "dental appointment app"],
     alternates: {
       canonical: `${pageUrl}`,
     },
     openGraph: {
       title: `Dental Clinic Appointment Booking Software | ${APP_NAME}`,
-      description: `The easiest dentist scheduling software - Book clients online 24/7, send auto WhatsApp reminders & reduce no-shows — no tech skills needed. Try free today.`,
+      description: `Let patients book dental appointments online with GetSetTime. Organise dentist availability and keep your clinic’s appointment schedule in one place. Get started today.`,
       url: `${pageUrl}`,
       type: "website",
       siteName: `${APP_NAME}`,
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
           url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
           width: 1200,
           height: 630,
-          alt: `Dental Clinic Appointment Booking Software | ${APP_NAME}`,
+          alt: `dental appointment booking software`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title: `Dental Clinic Appointment Booking Software | ${APP_NAME}`,
-      description: `The easiest dentist scheduling software - Book clients online 24/7, send auto WhatsApp reminders & reduce no-shows — no tech skills needed. Try free today.`,
+      description: `Let patients book dental appointments online with GetSetTime. Organise dentist availability and keep your clinic’s appointment schedule in one place. Get started today.`,
       images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
     },
 };
@@ -133,9 +133,8 @@ const growthRoadmap = [
 ];
   
 return (
-    <>
-    {/* Add Structured Data for Dentist Appointment Scheduling App Page */}
-{/* HERO SECTION */}
+    <>    
+    {/* HERO SECTION */}
     <section className="relative overflow-hidden py-14 sm:py-20">
         <div className="absolute inset-0 hidden sm:block">
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
@@ -148,8 +147,8 @@ return (
                 <div className="space-y-6">
                     <Heading
                         badge="Expand Your Practise"
-                        title="Let's Manage Your Appointments Booking With the"
-                        highlightText="Best Dentist Scheduling Software"
+                        title="Let Dentist Scheduling Software"
+                        highlightText="Manage Your Appointments."
                         description="GetSetTime helps dentists automate bookings, reduce no-shows, and free up front-desk time — so your team can focus on patients, not phone calls."
                         headingTag="h1"
                         titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
@@ -312,16 +311,7 @@ return (
                                             ))}
                                         </div>
                                     </div>
-                                </div>
-
-                                <div className="relative mt-4 flex items-center gap-3 rounded-xl border border-indigo-100 bg-indigo-50 px-3 py-3 sm:items-center sm:px-4">
-                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                                        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
-                                    </span>
-                                    <div className="font-medium text-indigo-700 text-sm">
-                                        WhatsApp reminders sent to <span className="font-bold">12 patients</span> for tomorrow&apos;s visits.
-                                    </div>
-                                </div>
+                                </div>                               
                             </div>
                         </div>
                     </div>

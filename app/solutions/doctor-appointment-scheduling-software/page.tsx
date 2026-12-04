@@ -14,14 +14,14 @@ const pageUrl = `${BASE_URL}/solutions/doctor-appointment-scheduling-software`;
 
 export const metadata: Metadata = {
   title: `Doctor Appointment Scheduling Software | ${APP_NAME}`,
-  description: `GetSetTime is an automated scheduling system that lets patients book online, sends automatic reminders, and keeps your day organized — no tech skills needed.`,
+  description: `Let patients book appointments online with GetSetTime. Manage doctor availability and clinic schedules with appointment software for medical practices.`,
   keywords: [ "doctor appointment booking app", "clinic appointment booking app", "online appointment booking", "calendar management system", " scheduling tool", "appointment management app"],
   alternates: {
     canonical: `${pageUrl}`,
   },
   openGraph: {
     title: `Doctor Appointment Scheduling Software | ${APP_NAME}`,
-    description: `GetSetTime is an automated scheduling system that lets patients book online, sends automatic reminders, and keeps your day organized — no tech skills needed.`,
+    description: `Let patients book appointments online with GetSetTime. Manage doctor availability and clinic schedules with appointment software for medical practices.`,
     url: `${pageUrl}`,
     type: "website",
     siteName: `${APP_NAME}`,
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
         width: 1200,
         height: 630,
-        alt: `Doctor Appointment Scheduling Software | ${APP_NAME}`,
+        alt: `Doctor appointment booking app`,
       },
     ],
   },
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `Doctor Appointment Scheduling Software | ${APP_NAME}`,
-    description: `GetSetTime is an automated scheduling system that lets patients book online, sends automatic reminders, and keeps your day organized — no tech skills needed.`,
+    description: `Let patients book appointments online with GetSetTime. Manage doctor availability and clinic schedules with appointment software for medical practices.`,
     images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
   },
 };
@@ -188,8 +188,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
 
   return (
     <>  
-    {/* Add Structured Data for Doctor Appointment Scheduling App Page */}
-{/* HERO SECTION */}
+    {/* HERO SECTION */}
     <section className="relative overflow-hidden py-14 sm:py-20">
       
       <div className="absolute inset-0 hidden sm:block">
@@ -202,9 +201,9 @@ export default function DoctorAppointmentSchedulingSoftware() {
           {/* Left column - Content */}
           <div className="space-y-6">
             <Heading
-              badge="Built for Doctors &amp; Clinics"
-              title="The Automated Doctor Appointment Scheduling System"
-              highlightText="That Works While You Treat Patients"
+              badge="Doctors &amp; Clinics"
+              title="Appointment Scheduling Software for"
+              highlightText="Doctors and Clinics"
               description="Stop managing bookings over phone calls. GetSetTime lets patients book online, sends automatic reminders, and keeps your day organised — no tech skills needed."
               headingTag="h1"
               titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"

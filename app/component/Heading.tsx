@@ -37,7 +37,7 @@ export default function Heading({
           <span className="min-w-0">{badge}</span>
         </div>
       )}
-      <HeadingTag className={`text-balance ${titleClassName}`}>
+      <HeadingTag className={`${titleClassName}`}>
         {title} {highlightText && <span className={highlightClassName}>{highlightText}</span>}
       </HeadingTag>
       {description && (

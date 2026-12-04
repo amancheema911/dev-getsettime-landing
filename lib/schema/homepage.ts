@@ -4,8 +4,8 @@ import { buildStandardPageSchema } from "./page-graph";
 import type { FaqItem } from "./faqs";
 
 const PATH = "/";
-const NAME = "Appointment Scheduling Software for Online Booking";
-const DESCRIPTION = "GetSetTime is scheduling software designed for service-based professionals for whom appointment booking matters. Claim to Start Free Now.";
+const NAME = `Appointment Scheduling Software for Professional and Businesses - ${APP_NAME}`;
+const DESCRIPTION = "Let customers book online with GetSetTime. Manage appointments, availability and team schedules for your salon, clinic or service business.";
 
 /** Homepage FAQs — shared by page UI and FAQPage schema. */
 export const homePageFaqs: FaqItem[] = [
@@ -50,13 +50,13 @@ It allows reminders to be sent via email, WhatsApp, and SMS. For a reason, the c
 export function getHomePageSchema(): SchemaGraph {
   return buildStandardPageSchema({
     path: PATH,
-    name: `${NAME} | ${APP_NAME || "GetSetTime"}`,
+    name: NAME,
     description: DESCRIPTION,
     breadcrumbs: [{ name: "Home", url: PATH }],
     faqs: homePageFaqs,
     webApplication: {
-      name: APP_NAME || "GetSetTime",
-      description: `${APP_NAME || "GetSetTime"} is scheduling software that meets the routine requirements of professionals and businesses for managing appointment booking.`,
+      name: APP_NAME,
+      description: DESCRIPTION,
       featureList: [
         "Easy to set up with email or Google sign-up",
         "Complete access to the dashboard to customise booking link, branding, set availability",

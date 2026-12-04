@@ -14,16 +14,13 @@ import Button from "@/app/component/ui/button/Button";
 
 const pageUrl = `${BASE_URL}/solutions/tutor-appointment-booking-software`;
 const schemaPageName = `Tutor Appointment Booking Software | ${APP_NAME}`
-const schemaPageDescription = "Switch your manual operations to unified tutoring center scheduling software to meet modern needs like online booking, reminders, and more.";
+const schemaPageDescription = "Let students and parents book sessions online. Use tutoring center scheduling software to manage tutor availability and organise lesson appointments.";
 
-function faqAnswerText(html: string) {
-  return html.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").trim();
-}
 
 export const metadata: Metadata = {
     title: schemaPageName,
     description: schemaPageDescription,
-    keywords: [],
+    keywords: [ "tutor appointment booking software", "tutor booking software", "online appointment booking", "calendar management system", " scheduling tool", "appointment management app"],
     alternates: {
       canonical: `${pageUrl}`,
     },
@@ -39,7 +36,7 @@ export const metadata: Metadata = {
           url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
           width: 1200,
           height: 630,
-          alt: schemaPageName,
+          alt: 'Tutor booking software',
         },
       ],
     },
@@ -232,9 +229,8 @@ export default function TutorAppointmentBookingSoftwarePage() {
   const faqItems = tutorFaqs.map((faq) => ({ title: faq.question, content: faq.answer }));
 
   return (
-    <>
-        {/* Add Structured Data for Tutor Appointment Booking Software Page */}
-{/* HERO SECTION */}
+    <>        
+        {/* HERO SECTION */}
         <section className="relative overflow-hidden py-14 sm:py-20">
             <div className="absolute inset-0 hidden sm:block">
                 <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
@@ -248,7 +244,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                         <Heading
                             badge="Easy to Set Up, Simple To Use"
                             title="Scheduling Software for"
-                            highlightText="Tutors & Educators"
+                            highlightText="Tutors and Educators"
                             description="Run your entire teaching schedule from one place. GetSetTime is tutoring scheduling software that automates online booking 24x7, manages your student roster, handles payments, and keeps every session organised — so your classes stay easy to book and easy to attend."
                             headingTag="h1"
                             titleClassName="text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"

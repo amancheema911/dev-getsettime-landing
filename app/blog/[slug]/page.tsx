@@ -86,7 +86,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
 
   return (
     <>
-<section className="relative overflow-hidden pt-10">
+      <section className="relative overflow-hidden pt-10">
         <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
           {/* Title */}
           <h1 className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-neutral-900 sm:text-4xl lg:text-5xl">{post.title}</h1>
@@ -120,8 +120,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       <section className="relative py-12 lg:py-16">
         <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <article className="min-w-0 lg:col-span-8">
-              
+            <article className="min-w-0 lg:col-span-8">              
               <div className="relative space-y-4">
                 {/* Cover image */}
                 <div className="relative">
@@ -129,7 +128,6 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     <Image src={`/${post.coverImage}`} alt={post.title} width={1000} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="h-auto w-full object-cover" />
                   </div>
                 </div>
-
                 <div className="blog-content space-y-4" dangerouslySetInnerHTML={{ __html: post.content }} />
               </div>
 
@@ -192,9 +190,9 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   <h2 className="text-2xl font-bold text-neutral-900 mb-4">Frequently Asked Questions</h2>
                   <FaqSection items={faqItems} />
                 </div>
-              )}
-              
+              )}              
             </article>
+
             <div className="min-w-0 lg:col-span-4">
               <div className="lg:sticky lg:top-20">
                 <BlogSidebar currentPostSlug={post.slug} relatedPosts={relatedPosts} />

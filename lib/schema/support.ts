@@ -3,8 +3,8 @@ import type { SchemaGraph } from "./types";
 import { buildStandardPageSchema } from "./page-graph";
 
 const PATH = "/support";
-const NAME = `Support Page | ${APP_NAME || "GetSetTime"}`;
-const DESCRIPTION = `Book a quick discussion with ${APP_NAME || "GetSetTime"}. Speak with a product specialist about scheduling, bookings, setup, and integrations. We usually reply within 24 hours.`;
+const NAME = `Contact & Support | ${APP_NAME}`;
+const DESCRIPTION = `Book a quick discussion with GetSetTime for help in appointment bookings and setup, or ask about scheduling software for your business`;
 
 export function getSupportPageSchema(): SchemaGraph {
   return buildStandardPageSchema({
@@ -17,7 +17,7 @@ export function getSupportPageSchema(): SchemaGraph {
       { name: "Support", url: PATH },
     ],
     webApplication: {
-      name: APP_NAME || "GetSetTime",
+      name: APP_NAME,
       description: DESCRIPTION,
     },
   });

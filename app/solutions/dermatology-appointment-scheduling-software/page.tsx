@@ -14,7 +14,7 @@ import { TestimonialSlider } from "@/app/component/TestimonialSlider";
 import CheckList from "@/app/component/CheckList";
 
 const pageUrl = `${BASE_URL}/solutions/dermatology-appointment-scheduling-software`;
-const pageDescription = "All-in-one dermatology clinic scheduling software for online appointment booking based on different treatment procedures, durations, or room requirements.";
+const pageDescription = "Schedule dermatology appointments with GetSetTime. Let patients book online and set availability around your clinic’s consultations and treatments.";
 
 export const metadata: Metadata = {
   title: `Dermatology Appointment Booking Software | ${APP_NAME}`,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
         width: 1200,
         height: 630,
-        alt: `Dermatology Appointment Booking Software | ${APP_NAME}`,
+        alt: `appointment software for dermatologists`,
       },
     ],
   },
@@ -233,7 +233,7 @@ export default function DermatologyAppointmentSchedulingSoftware() {
 
   return (
     <>
-{/* Hero Section */}
+        {/* Hero Section */}  
         <section className="relative overflow-x-clip py-14 sm:py-20 lg:min-h-[min(90vh,720px)]">
             {/* Left content — stays within container */}
             <div className="relative z-20 mx-auto container px-4 sm:px-6 lg:px-8">

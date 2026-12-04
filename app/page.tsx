@@ -15,15 +15,15 @@ import TrustedCompanies from "./component/TrustedCompanies";
 import { homePageFaqs } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: `Appointment Scheduling Software for Online Booking`,
-  description: `GetSetTime is scheduling software designed for service-based professionals for whom appointment booking matters. Claim to Start Free Now.`,
+  title: `Appointment Scheduling Software for Professional and Businesses - ${APP_NAME}`,
+  description: `Let customers book online with GetSetTime. Manage appointments, availability and team schedules for your salon, clinic or service business.`,
   keywords: ["appointment scheduling app", "scheduling management software", "online appointment booking", "calendar management system", " scheduling tool", "appointment management app",],
   alternates: {
     canonical: `${BASE_URL}`,
   },
   openGraph: {
-    title: `Appointment Scheduling Software for Online Booking`,
-    description: `GetSetTime is scheduling software designed for service-based professionals for whom appointment booking matters. Claim to Start Free Now.`,
+    title: `Appointment Scheduling Software for Professional and Businesses - ${APP_NAME}`,
+    description: `Let customers book online with GetSetTime. Manage appointments, availability and team schedules for your salon, clinic or service business.`,
     url: `${BASE_URL}`,
     type: "website",
     siteName: `${APP_NAME}`,
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
         width: 1200,
         height: 630,
-        alt: `Appointment Scheduling Software for Online Booking`,
+        alt: `scheduling management software`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Appointment Scheduling Software for Online Booking`,
-    description: `GetSetTime is scheduling software designed for service-based professionals for whom appointment booking matters. Claim to Start Free Now.`,
+    title: `Appointment Scheduling Software for Professional and Businesses - ${APP_NAME}`,
+    description: `Let customers book online with GetSetTime. Manage appointments, availability and team schedules for your salon, clinic or service business.`,
     images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
   },
 };

@@ -74,7 +74,7 @@ export default function PhysioProviderDemo() {
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
               </span>
             </div>
-            <div className="text-base leading-tight font-bold text-slate-900">Both free</div>
+            <div className="text-base leading-tight font-bold text-slate-900">Both</div>
             <div className="mt-0.5 text-xs font-medium text-slate-500">{service.resource}</div>
           </div>
         </div>
@@ -162,7 +162,7 @@ export default function PhysioProviderDemo() {
 
             <div className="mt-3.5 border-t border-slate-100 pt-3">
               <div className="mb-2 flex items-center justify-between text-[11px]">
-                <span className="font-medium text-slate-400">Next free</span>
+                <span className="font-medium text-slate-400">Next</span>
                 <span className="font-semibold text-slate-700">{selectedSlot} · Plinth 2</span>
               </div>
               <div className="grid grid-cols-3 gap-1.5">

@@ -14,8 +14,8 @@ import Card from "../component/Card";
 const pageUrl = `${BASE_URL}/solutions`;
 
 export const metadata: Metadata = {
-  title: `All Business Types | ${APP_NAME}`,
-  description: `All-in-one appointment scheduling software for clinics, dentists, therapists, and salons—featuring online booking, WhatsApp reminders, and sync.`,
+  title: `Appointment Scheduling Software by Industry and Profession | ${APP_NAME}`,
+  description: `Find appointment scheduling software for doctors, dentists, salons, physiotherapy clinics, dermatologists and tutors. Explore GetSetTime.`,
   keywords: [
     "appointment scheduling software",
     "business types",
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
     canonical: pageUrl,
   },
   openGraph: {
-    title: `All Business Types | ${APP_NAME}`,
-    description: `All-in-one appointment scheduling software for clinics, dentists, therapists, and salons—featuring online booking, WhatsApp reminders, and sync.`,
+    title: `Appointment Scheduling Software by Industry and Profession | ${APP_NAME}`,
+    description: `Find appointment scheduling software for doctors, dentists, salons, physiotherapy clinics, dermatologists and tutors. Explore GetSetTime.`,
     url: pageUrl,
     type: "website",
     siteName: APP_NAME,
@@ -39,14 +39,14 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
         width: 1200,
         height: 630,
-        alt: `All Business Types | ${APP_NAME}`,
+        alt: `appointment scheduling software`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `All Business Types | ${APP_NAME}`,
-    description: `All-in-one appointment scheduling software for clinics, dentists, therapists, and salons—featuring online booking, WhatsApp reminders, and sync.`,
+    title: `Appointment Scheduling Software by Industry and Profession | ${APP_NAME}`,
+    description: `Find appointment scheduling software for doctors, dentists, salons, physiotherapy clinics, dermatologists and tutors. Explore GetSetTime.`,
     images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
   },
 };
@@ -130,7 +130,7 @@ function BenefitIcon({ id }: { id: string }) {
 export default function SolutionsPage() {
   return (
     <>
-{/* HERO SECTION */}
+        {/* HERO SECTION */}
         <section className="relative overflow-hidden py-14 sm:py-20">          
           <div className="absolute inset-0 hidden sm:block">
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />

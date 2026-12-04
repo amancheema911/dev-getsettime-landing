@@ -15,14 +15,14 @@ const pageUrl = `${BASE_URL}/solutions/salon-appointment-scheduling-software`;
 
 export const metadata: Metadata = {
     title: `Salon Appointment Booking Software | ${APP_NAME}`,
-    description: `Advanced salon scheduling software. Let clients book online 24/7, send automated WhatsApp reminders, and reduce no-shows easily. Start free today.`,
+    description: `Let clients book salon appointments online. Use GetSetTime to organise services, stylist availability and your salon’s daily appointment schedule. Start free today.`,
     keywords: [ "appointment scheduling software for salon", "software for salons", "salon booking systems", "salon scheduling software", "salon booking software", "salon appointment software", "salon management system",],
     alternates: {
       canonical: `${pageUrl}`,
     },
     openGraph: {
       title: `Salon Appointment Booking Software | ${APP_NAME}`,
-      description: `Advanced salon scheduling software. Let clients book online 24/7, send automated WhatsApp reminders, and reduce no-shows easily. Start free today.`,
+      description: `Let clients book salon appointments online. Use GetSetTime to organise services, stylist availability and your salon’s daily appointment schedule. Start free today.`,
       url: `${pageUrl}`,
       type: "website",
       siteName: `${APP_NAME}`,
@@ -32,14 +32,14 @@ export const metadata: Metadata = {
           url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
           width: 1200,
           height: 630,
-          alt: `Salon Appointment Booking Software | ${APP_NAME}`,
+          alt: `appointment scheduling software for salon`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `Salon Appointment Booking Software | ${APP_NAME}`,
-      description: `Advanced salon scheduling software. Let clients book online 24/7, send automated WhatsApp reminders, and reduce no-shows easily. Start free today.`,
+      title: `Salon Appointment Booking Software ${APP_NAME}`,
+      description: `Let clients book salon appointments online. Use GetSetTime to organise services, stylist availability and your salon’s daily appointment schedule. Start free today.`,
       images: [`${BASE_URL}${contactInfo.DEFAULT_IMAGE}`],
     },
 };
@@ -218,8 +218,8 @@ return (
                 <div className="space-y-6">
                     <Heading
                         badge="Built to grow modern salons"
-                        title="Salon Booking Software That"
-                        highlightText="Fills Every Chair"
+                        title="Salon Booking Software for"
+                        highlightText="Clients, Staff and Services"
                         description="GetSetTime is an easy-to-use appointment booking system built for every salon — no tech skills needed. Automate bookings, send reminders, and never lose a client to a missed appointment again."
                         headingTag="h1"
                         titleClassName="text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
