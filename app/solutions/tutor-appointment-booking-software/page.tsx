@@ -257,58 +257,54 @@ export default function TutorAppointmentBookingSoftwarePage() {
 
                         <ScreenGate minWidth={768}>
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                          <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
-                              <div className="flex items-center gap-2">
-                                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
-                                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4 0m4 0a4 4 0 014 4" />
-                                      </svg>
-                                  </span>
-                                  <div>
-                                      <div className="text-lg font-bold text-neutral-900">Book online</div>
-                                      <div className="text-xs font-semibold text-neutral-800">Public page</div>
-                                  </div>
-                              </div>
-                              <div className="text-xs text-neutral-500">Students book a tutor, service, and open time</div>
-                          </div>
+                            <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
+                                <div className="flex items-center gap-2">
+                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                                        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4 0m4 0a4 4 0 014 4" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <div className="text-sm font-bold text-neutral-900">Self-Scheduling</div>
+                                    </div>
+                                </div>
+                                <div className="text-xs text-neutral-500">Student books a session; the system manages itself</div>
+                            </div>
 
-                          <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
-                              <div className="flex items-center gap-2">
-                                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-                                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                      </svg>
-                                  </span>
-                                  <div>
-                                      <div className="text-lg font-bold text-neutral-900">Reminders</div>
-                                      <div className="text-xs font-semibold text-neutral-800">Email, SMS, WhatsApp</div>
-                                  </div>
-                              </div>
-                              <div className="text-xs text-neutral-500">Each channel sends only when you enable it</div>
-                          </div>
+                            <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
+                                <div className="flex items-center gap-2">
+                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                                        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <div className="text-sm font-bold text-neutral-900">Session Management</div>
+                                    </div>
+                                </div>
+                                <div className="text-xs text-neutral-500">Create sessions, make booking rules</div>
+                            </div>
 
-                          <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
-                              <div className="flex items-center gap-2">
-                                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
-                                      <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                                      </svg>
-                                  </span>
-                                  <div>
-                                      <div className="text-lg font-bold text-neutral-900">Calendar</div>
-                                      <div className="text-xs font-semibold text-neutral-800">Google sync</div>
-                                  </div>
-                              </div>
-                              <div className="text-xs text-neutral-500">Connect Google Calendar to keep availability aligned</div>
-                          </div>
+                            <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
+                                <div className="flex items-center gap-2">
+                                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+                                        <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <div className="text-sm font-bold text-neutral-900">Great Experience</div>
+                                    </div>
+                                </div>
+                                <div className="text-xs text-neutral-500">Minimum admin tasks, getting more time for tutoring</div>
+                            </div>
                         </div>
                         </ScreenGate>
                     </div>
 
                     {/* RIGHT SIDE — modern tutor scheduling dashboard */}
                     <div className="relative min-w-0">
-                        <div className="relative overflow-hidden rounded-2xl border border-neutral-200/80 bg-white drop-shadow-xl animate-fade-in-scale">
-                            
+                        <div className="relative overflow-hidden rounded-2xl border border-neutral-200/80 bg-white drop-shadow-xl animate-fade-in-scale">                            
                             <ScreenGate minWidth={768}>
                             {/* Window chrome */}
                             <div className="relative z-10 flex items-center justify-between border-b border-neutral-200 px-3 py-3 sm:py-4">
@@ -327,32 +323,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                             </div>
                             </ScreenGate>
 
-                            <div className="relative flex min-h-0 sm:min-h-[380px]">
-                                <ScreenGate minWidth={768}>
-                                {/* Icon rail */}
-                                <aside className="w-12 shrink-0 flex-col items-center gap-2 border-r border-neutral-100/80 bg-gradient-to-b from-slate-50/90 to-white py-4 flex">
-                                    <div className="relative mb-1 flex h-9 w-9 items-center justify-center overflow-hidden rounded-md bg-gradient-to-br from-indigo-600 to-sky-600 text-[10px] font-bold text-white shadow-md shadow-indigo-500/25">
-                                        GS
-                                    </div>
-                                    {[
-                                        { label: "Calendar", active: true, d: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" },
-                                        { label: "Students", active: false, d: "M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4 0m4 0a4 4 0 014 4" },
-                                        { label: "Bookings", active: false, d: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" },
-                                        { label: "Alerts", active: false, d: "M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3C7.7 6.2 6 8.4 6 11v3.2c0 .5-.2 1-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" },
-                                    ].map((item) => (
-                                        <button
-                                            key={item.label}
-                                            type="button"
-                                            tabIndex={-1}
-                                            aria-label={item.label}
-                                            className={`flex h-7 w-7 items-center justify-center transition text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600`}
-                                        >
-                                            <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d={item.d} /></svg>
-                                        </button>
-                                    ))}
-                                </aside>
-                                </ScreenGate>
-
+                            <div className="relative flex min-h-0 sm:min-h-[380px]">                               
                                 <div className="min-w-0 flex-1 space-y-3.5 p-3 sm:p-4">
                                     {/* Header */}
                                     <div className="flex items-start justify-between gap-3">
@@ -410,20 +381,14 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                         <ScreenGate minWidth={640}>
                                         {/* Schedule column */}
                                         <div className="space-y-3">
-                                            <div className="relative">
-                                                <div className="mb-2 flex items-center justify-between">
-                                                    <div className="text-sm font-bold text-neutral-900">Schedule</div>
-                                                    <span className="rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">4 today</span>
-                                                </div>
-                                                <div className="relative pl-1">
-                                                    <div className="absolute bottom-1 left-[8px] top-1 w-px bg-gradient-to-b from-indigo-300 via-sky-300 to-transparent" aria-hidden />
+                                            <div className="relative">                                                
+                                                <div className="relative">                                                    
                                                     {[
                                                         { time: "09:00", title: "SAT Math · Ava", meta: "Google Meet", gradient: "from-indigo-500 to-violet-600", active: true },
                                                         { time: "11:30", title: "IELTS · Ethan", meta: "Reminder on", gradient: "from-sky-500 to-cyan-600", active: false },
                                                         { time: "15:00", title: "Python · Maya", meta: "Trial", gradient: "from-emerald-500 to-teal-600", active: false },
                                                     ].map((item) => (
-                                                        <div key={item.time} className="relative flex gap-2.5 py-1.5">
-                                                            <span className={`relative z-10 mt-3 flex h-2.5 w-2.5 shrink-0 rounded-full ring-4 ring-white ${item.active ? "bg-indigo-600" : "bg-neutral-300"}`} />
+                                                        <div key={item.time} className="relative flex gap-2.5 py-1.5">                                                            
                                                             <div className={`min-w-0 flex-1 overflow-hidden rounded-xl border px-2.5 py-2 ${item.active ? "border-indigo-200 bg-gradient-to-br from-indigo-50/80 to-sky-50/50" : "border-neutral-200 bg-neutral-50"}`}>
                                                                 <div className="flex items-center justify-between gap-2">
                                                                     <span className={`rounded-md bg-gradient-to-r ${item.gradient} px-2 py-1 text-xs font-semibold tabular-nums text-white`}>{item.time}</span>
@@ -463,26 +428,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
-
-                                    {/* Bottom bento stats */}
-                                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-                                        <div className="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50/60 to-white p-2.5 shadow-sm sm:p-3">
-                                            <div className="mt-1 text-sm font-bold text-indigo-800">Math · 45 min</div>
-                                            <div className="mt-0.5 text-xs text-neutral-500">Thu · 4:30 PM · bookable</div>
-                                        </div>
-
-                                        <div className="rounded-2xl border border-emerald-100 bg-gradient-to-br from-emerald-50/60 to-white p-2.5 shadow-sm sm:p-3">
-                                            <div className="text-sm font-bold text-emerald-700">Lesson confirmed</div>
-                                            <div className="mt-1 text-xs leading-snug text-neutral-600">IELTS · Ethan · Meet link sent</div>
-                                        </div>
-                                        <ScreenGate minWidth={640}>
-                                        <div className="relative overflow-hidden rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50/60 to-white p-2.5 shadow-sm sm:p-3">
-                                            <div className="text-sm font-bold text-sky-700">Auto reminder</div>
-                                            <div className="relative mt-1 text-xs leading-snug text-neutral-600">Email, SMS, or WhatsApp when enabled</div>
-                                        </div>
-                                        </ScreenGate>
-                                    </div>
+                                    </div>                                   
                                 </div>
                             </div>
                         </div>
@@ -499,8 +445,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
             <div className="relative z-10 container mx-auto min-w-0 px-4 sm:px-6 lg:px-8">
                 <Heading
                     badge="Why tutors choose us"
-                    title="Make Your Sessions Hassle-Free with the"
-                    highlightText="Best Tutoring Scheduling Software"
+                    title="Make Your Sessions Hassle-Free with the Best Tutoring Scheduling Software"
                     description="Premium tools that replace spreadsheets, chat threads, and forgotten reminders with one calm scheduling workspace."
                     wrapperClassName="text-center max-w-4xl mx-auto mb-8 space-y-3"                    
                 />
@@ -533,8 +478,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                 <div className="order-1 min-w-0 space-y-5 sm:space-y-6">
                     <Heading
                         badge="showcase"
-                        title="Software With Easy Setup To Book More"
-                        highlightText="Tutoring Sessions Online"
+                        title="Software With Easy Setup To Book More Tutoring Sessions Online"
                         description="Manage calendar, students, availability, and bookings from a single calm workspace built for tutors."
                     />
 
@@ -556,25 +500,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                 {/* RIGHT GRAPHICS — dashboard */}
                 <div className="relative order-2 min-w-0">
                     <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-indigo-400/15 blur-2xl" aria-hidden />
-                    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white drop-shadow-xl">
-                        {/* Header */}
-                        <div className="flex items-center gap-3 border-b border-slate-100 px-4 py-3.5 sm:px-5">
-                            <div className="relative shrink-0">
-                                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 text-sm font-bold text-white shadow-md shadow-indigo-500/25">
-                                    SR
-                                </div>
-                                <span className="absolute -bottom-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-emerald-500">
-                                    <svg className="h-2 w-2 text-white" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24" aria-hidden>
-                                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                                    </svg>
-                                </span>
-                            </div>
-                            <div className="min-w-0 flex-1">
-                                <div className="truncate text-base font-bold text-neutral-900 sm:text-lg">Sarah Reyes</div>
-                                <div className="truncate text-xs text-neutral-500">SAT Math · IELTS · Coding</div>
-                            </div>
-                        </div>
-
+                    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white drop-shadow-xl">                        
                         <div className="space-y-3 p-3 sm:p-4">
                             {/* 01 — Live calendar & lessons */}
                             <div className="rounded-xl border border-slate-100 bg-white p-3 drop-shadow-sm md:p-3">
@@ -693,15 +619,16 @@ export default function TutorAppointmentBookingSoftwarePage() {
             </div>
             <div className="relative z-10 container mx-auto min-w-0 px-4 sm:px-6 lg:px-8">
               <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
+                {/* LEFT CONTENT */}
                 <div className="relative order-2 min-w-0 lg:order-1 lg:pb-2">
                   <BookingFlowConsole steps={bookingSteps.map(({ step, title, description }) => ({ step, title, description }))} />
                 </div>
 
+                {/* RIGHT CONTENT */}
                 <div className="order-1 min-w-0 space-y-4 lg:order-2">
                   <Heading
                       badge="booking flow"
-                      title="Let's Allow Students to Book Sessions Anytime with"
-                      highlightText="Online Tutoring Management Software."
+                      title="Let's Allow Students to Book Sessions Anytime with Online Tutoring Management Software."
                       description="Highlight your course availability on your booking page and let students book in a few clicks — no back-and-forth required."
                   />
                   <div className="relative">
@@ -732,11 +659,9 @@ export default function TutorAppointmentBookingSoftwarePage() {
             <div className="relative z-10 container mx-auto min-w-0 px-4 sm:px-6 lg:px-8">
                 <Heading
                     badge="Tutor categories"
-                    title="Built for every kind of"
-                    highlightText="teaching professional"
+                    title="Built for every kind of teaching professional"
                     description=""
-                    wrapperClassName="text-center mb-6 space-y-4"
-                    titleClassName="text-2xl font-bold text-neutral-900 sm:text-3xl md:text-4xl lg:text-[40px] capitalize"
+                    wrapperClassName="text-center mb-6 space-y-4"                    
                 />
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

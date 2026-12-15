@@ -540,8 +540,7 @@ export default function FreeBookingPage() {
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             {/* Heading */}
             <Heading 
-              title="How the Free Booking Page" 
-              highlightText="Challenge Works"
+              title="How the Free Booking Page Challenge Works" 
               wrapperClassName="text-center"
             />
             {/* Steps */}
@@ -570,8 +569,7 @@ export default function FreeBookingPage() {
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             {/* Heading */}
             <Heading 
-              title="From Missed Calls to" 
-              highlightText="Confirmed Bookings"
+              title="From Missed Calls to Confirmed Bookings"
               wrapperClassName="text-center"
             />
 

@@ -25,8 +25,8 @@ type MeetingPreset = {
 const meetingPresets: Record<MeetingType, MeetingPreset> = {
   "one-time": {
     label: "One Time",
-    audience: "Single appointment",
-    detail: "Consultations, demos, and individual visits",
+    audience: "1 Session - single client or group",
+    detail: "To arrange a one-time appointment for a client or group",
     duration: "30 min",
     location: "Google Meet",
     rule: "10m buffer",
@@ -43,7 +43,7 @@ const meetingPresets: Record<MeetingType, MeetingPreset> = {
   "one-to-one": {
     label: "One-to-One",
     audience: "1 provider → 1 client",
-    detail: "Coaching, treatments, and personal sessions",
+    detail: "For appointments between one client and one provider, such as a treatment, lesson, or advisory session.",
     duration: "45 min",
     location: "Zoom",
     rule: "Private session",
@@ -59,7 +59,7 @@ const meetingPresets: Record<MeetingType, MeetingPreset> = {
   "group-class": {
     label: "Group / Class",
     audience: "1 provider → Multiple clients",
-    detail: "Classes, workshops, webinars, and group sessions",
+    detail: "For classes, workshops, and other sessions attended by multiple customers.",
     duration: "60 min",
     location: "Webinar Live",
     rule: "Up to 50 seats",
@@ -75,7 +75,7 @@ const meetingPresets: Record<MeetingType, MeetingPreset> = {
   recurring: {
     label: "Recurring",
     audience: "Repeating appointments",
-    detail: "Weekly lessons, care plans, and regular sessions",
+    detail: "For regular lessons, ongoing sessions, and appointments that repeat over time.",
     duration: "45 min",
     location: "In person",
     rule: "Every week",
@@ -214,20 +214,20 @@ function UsersIcon() {
 
 const benefits: { title: string; description: string; icon: ReactNode; iconWrap: string }[] = [
   {
-    title: "Save Time",
-    description: "Let clients book anytime, anywhere",
+    title: "Less Administration Workload",
+    description: "Let customers choose an available time instead of arranging every appointment by phone or message.",
     icon: <BoltIcon />,
     iconWrap: "bg-violet-100 text-slate-800",
   },
   {
-    title: "Stay Organized",
-    description: "Manage your schedule effortlessly",
+    title: "A More Organised Schedule",
+    description: "Set service durations and availability so bookings fit your working day.",
     icon: <CalendarIcon />,
     iconWrap: "bg-emerald-100 text-slate-800",
   },
   {
-    title: "Grow Your Business",
-    description: "Focus on what matters most",
+    title: "A Clearer Customer Experience",
+    description: "Help customers understand what they are booking and which appointment option to choose.",
     icon: <UsersIcon />,
     iconWrap: "bg-sky-100 text-slate-800",
   },
@@ -253,9 +253,9 @@ export default function BookingTypesSection() {
         {/* Left Column */}
         <div className="relative">
           <Heading
-            badge="Choose your booking type"
-            title="Give Clients the Right Options to Book"            
-            description="Whether you need a quick appointment, a personal consultation, group session, or recurring bookings — GetSetTime makes it simple."            
+            badge="Flexible booking options"
+            title="Create Booking Options That Match Your Services"
+            description="Set up individual appointments, group sessions, or recurring bookings to suit the services you offer. Define appointment durations."
           />                          
 
           <div className="mt-8 space-y-3.5">
@@ -309,13 +309,13 @@ export default function BookingTypesSection() {
                           <span className="flex flex-wrap items-center gap-2">
                             <span className={`text-sm font-bold ${item.titleStyle}`}>{item.label}</span>
                             {item.badge ? (
-                              <span className="rounded-md bg-emerald-100/90 px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-emerald-700 uppercase">
+                              <span className="rounded-md border border-emerald-200 bg-emerald-100/90 px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-emerald-700 uppercase">
                                 {item.badge}
                               </span>
                             ) : null}
                           </span>
-                          <span className="mt-1 block text-xs font-medium text-slate-700 sm:text-[13px]">{item.audience}</span>
-                          <span className="mt-0.5 block truncate text-[11px] text-slate-500">{item.detail}</span>
+                          <span className="mt-1 block text-xs font-medium text-slate-700">{item.audience}</span>
+                          <span className="mt-0.5 block text-xs text-slate-500">{item.detail}</span>
                         </span>
                       </span>
                       <span

@@ -54,23 +54,23 @@ export const metadata: Metadata = {
 const platformBenefits = [
   {
     id: "booking-link",
-    title: "A booking link that stays open",
-    description: "Clients book from a page you share on your website, Google profile, or messages — including after hours.",
+    title: "A Booking Page You Can Share",
+    description: "Add your booking link to your website or business profile, or send it directly so people can view available times and book online.",
   },
   {
     id: "reminders",
-    title: "Reminders on the channels you use",
-    description: "Send WhatsApp, SMS, and email reminders on the schedule you choose, so fewer appointments go empty.",
+    title: "Automated Appointment Reminders",
+    description: "Keep customers informed about upcoming appointments with reminders. Check your plan for supported communication channels and reminder options.",
   },
   {
     id: "calendar-sync",
-    title: "Calendars that match",
-    description: "Two-way Google Calendar sync and live availability keep the book you show clients aligned with your day.",
+    title: "Calendar Connections",
+    description: "Connect supported calendars to help keep your availability aligned with existing appointments and commitments.",
   },
   {
     id: "team",
-    title: "A roster the whole team can use",
-    description: "Add staff, assign services, and give each person a view of their own schedule from phone, tablet, or desktop.",
+    title: "Staff and Service Scheduling",
+    description: "Organise team members, assign services, and manage individual availability so appointments are booked with the appropriate provider.",
   },
 ];
 
@@ -143,9 +143,9 @@ export default function SolutionsPage() {
               <div className="space-y-6">
                 <Heading
                   badge="Built for every service business"
-                  title="Scheduling Software That"
-                  highlightText="Fits the Way You Work"
-                  description="Let clients book and pay online while you focus on delivering your services. From salons and wellness studios to fitness businesses and consultancies, manage appointments and payments in one place."
+                  title="Scheduling Software for Your"
+                  highlightText="Industry and Profession"
+                  description="To help you manage bookings around the way your business operates. Let customers book online while you or your team stays in control of services, availability, and daily schedules."
                   headingTag="h1"
                   titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
                 />
@@ -218,10 +218,10 @@ export default function SolutionsPage() {
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-12">
               <Heading
-                  badge="Industries"
-                  title="Choose the industry for"
-                  highlightText="your business"
-                  description="These scheduling pages on the same platform. Each one is written for a different way of booking."                  
+                  badge="Find your solution"
+                  title="Choose Appointment Scheduling Software for Your Business"                  
+                  description="Different businesses or services need different booking arrangements. Explore how GetSetTime can help you organise appointments, whether you work independently or manage a team"
+                  wrapperClassName="text-center max-w-4xl mx-auto mb-8 space-y-3"
                 />
             </div>
             <div className="relative">
@@ -237,8 +237,8 @@ export default function SolutionsPage() {
         <section className="bg-gradient-to-b from-white to-indigo-50 overflow-hidden py-14 sm:py-16 lg:py-20" aria-labelledby="platform-benefits-heading">
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             <Heading            
-              title="What every team gets"
-              description="Industry pages change the workflow. The scheduling tools underneath stay the same for every team."
+              title="Manage Your Bookings with Connected Scheduling Tools"
+              description="Bring online booking, appointment communication, and staff schedules into one place. Find the features and plan that fit your business."
               wrapperClassName="text-center max-w-4xl mx-auto mb-8 space-y-3"
             />
             <div className="mt-8 sm:mt-10">
@@ -256,7 +256,33 @@ export default function SolutionsPage() {
           </div>
         </section>
 
-        <SolutionCtaSection />
+        <SolutionCtaSection
+          badge="Find the right setup"
+          title="Make Appointment Booking Easier for Your Business"
+          description="Tell us about your services, team, and scheduling requirements. We can help you explore how GetSetTime fits your appointment process."
+          highlightFeatures={[
+            {
+              icon: <svg className="h-6 w-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" strokeLinecap="round" /><path d="m9 16 2 2 4-4" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+              title: "Online Booking",
+              description: "Give customers a convenient way to book an available appointment.",
+            },
+            {
+              icon: <svg className="h-6 w-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" strokeLinecap="round" strokeLinejoin="round" /><path d="M13.73 21a2 2 0 0 1-3.46 0" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+              title: "Appointment Reminders",
+              description: "Keep customers informed before their scheduled visit or session.",
+            },
+            {
+              icon: <svg className="h-6 w-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>,
+              title: "Team Scheduling",
+              description: "Organise staff availability and the services each team member provides.",
+            },
+            {
+              icon: <svg className="h-6 w-6 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M3 3v18h18" strokeLinecap="round" strokeLinejoin="round" /><path d="M7 16V9M12 16V5M17 16v-3" strokeLinecap="round" strokeLinejoin="round" /></svg>,
+              title: "Flexible Booking Options",
+              description: "Support the appointment formats your business needs.",
+            },
+          ]}         
+        />
     </>
   );
 }

@@ -191,21 +191,21 @@ const FeaturePoint: {
   iconWrap: string;
 }[] = [
   {
-    title: "Custom durations & buffers",
-    description: "Prevent back-to-back fatigue with smart pre- and post-meeting padding.",
-    icon: "calendar-clock",
+    title: "Individual, Group or Recurring Appointments",
+    description: "Create various booking types that suit your business or the services you offer.",
+    icon: "refresh",
     iconWrap: "bg-violet-100 text-slate-800",
   },
   {
-    title: "Multi-location support",
-    description: "Generate Zoom, Google Meet, or Microsoft Teams links, or use a physical address.",
+    title: "Durations and Buffer Time",
+    description: "Set your availability and duration, and add buffer time before or after appointments for preparation, cleaning, or notes.",
     icon: "bell",
     iconWrap: "bg-emerald-100 text-slate-800",
   },
   {
-    title: "Flexible booking formats",
-    description: "Choose one time, one-to-one, group/class, or recurring for each service.",
-    icon: "refresh",
+    title: "In-Person and Online Appointments",
+    description: "Add a physical address for in-person visits or offer online appointments through Zoom, Google Meet, or Microsoft Teams.",
+    icon: "calendar-clock",
     iconWrap: "bg-sky-100 text-slate-800",
   },
 ];
@@ -303,8 +303,8 @@ export default function Eventtype() {
             <div className="max-w-xl">              
               <Heading
                 badge="Scheduling flexibility"
-                title="Set Up Meeting Types That Fit Your Business"
-                description="Set what people can book, for how long, and where. Offer single appointments, personal sessions, group classes, or a recurring series."
+                title="Set Up Appointments  That Fit Around the Services You Offer"
+                description="A haircut, a consultation, and a group class need different booking options. Create appointment types that reflect how your business actually works."
               />
 
               <div className="mt-7 space-y-3.5">

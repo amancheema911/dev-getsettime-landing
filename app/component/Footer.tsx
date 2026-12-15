@@ -148,7 +148,7 @@ export default function Footer() {
             <div className="sm:col-span-2 lg:col-span-1">
               <div className="lg:col-span-1 space-y-3">
                 <div><Logo /></div>
-                <p>GetSetTime is a cloud-based scheduling software built for appointment-based services and businesses to manage bookings effortlessly. Simple scheduling, fewer no-shows, more time for what matters — running your practice.</p>
+                <p>GetSetTime, appointment scheduling software for managing online bookings, availability, and team schedules all in one place.</p>
                 {/* Social Links */}
                 <div className="pt-1">                  
                   <div className="flex flex-wrap gap-2.5">

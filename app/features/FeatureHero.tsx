@@ -182,9 +182,9 @@ export default function FeatureHero() {
 
   return (
     <div className="feature-hero-stage relative mx-auto w-full select-none max-w-[600px]">        
-      <div className="relative min-h-[520px] sm:min-h-[560px]">
+      <div className="relative min-h-[520px] sm:min-h-[500px]">
         {/* Team routing signal */}
-        <div className="fh-float-a absolute top-0 left-0 z-20 w-[220px] sm:w-[250px]">
+        <div className="fh-float-a absolute top-10 left-0 z-20 w-[220px] sm:w-[250px]">
           <div className="fh-panel rounded-2xl p-3.5">           
             <div className="mb-3 flex items-center gap-2.5">
               <div className="flex -space-x-2">
@@ -212,7 +212,7 @@ export default function FeatureHero() {
         </div>
 
         {/* Brand accent slideshow */}
-        <div className="fh-float-b absolute top-2 right-0 z-20 w-[168px] sm:w-[180px]">
+        <div className="fh-float-b absolute top-12 right-0 z-20 w-[168px] sm:w-[180px]">
           <div className="fh-panel overflow-hidden rounded-2xl p-3">
             <div className="mb-2 flex items-center justify-between gap-2">
               <div className="text-xs font-bold tracking-wide text-slate-500 uppercase">Brand accent</div>              
@@ -239,7 +239,7 @@ export default function FeatureHero() {
         </div>
 
         {/* Central booking page */}
-        <div className="absolute top-[92px] left-1/2 z-10 w-[min(100%,340px)] -translate-x-1/2 sm:top-[100px] sm:w-[360px]">
+        <div className="absolute top-[92px] left-1/2 z-10 w-[min(100%,340px)] -translate-x-1/2 sm:top-[100px] sm:w-[400px]">
           <div className="fh-anchor overflow-hidden rounded-[1.35rem]">
             <div className={`relative fh-sheen flex items-center gap-2 bg-gradient-to-r px-3.5 py-2.5 ${theme.chrome}`}>
               <div className="flex items-center gap-1.5">
@@ -369,14 +369,7 @@ export default function FeatureHero() {
             </div>
           </div>
         </div>
-      </div>
-
-      <div className={`pointer-events-none absolute right-3 bottom-3 z-30 transition-all duration-300 ${ toast ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0" }`}>
-        <div className="rounded-xl bg-slate-900 px-3 py-2 text-[11px] font-medium text-white shadow-xl">
-          <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-emerald-400" />
-          {toast ?? "Saved"}
-        </div>
-      </div>
+      </div>      
     </div>
   );
 }

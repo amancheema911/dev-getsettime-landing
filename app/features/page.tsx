@@ -15,7 +15,7 @@ import AvailabilityFeature from "./availabilityFeature";
 
 const pageUrl = `${BASE_URL}/features`;
 const pageTitle = `Appointment Scheduling Software Features | ${APP_NAME}`;
-const pageDescription = "How GetSetTime’s online booking pages, availability controls, booking forms and team scheduling tools support appointment-based businesses and service";
+const pageDescription = "Let customers choose a service and an available time without calling or exchanging messages. Share your booking link or page so they can make an appointment whenever it suits them.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
         url: `${BASE_URL}${contactInfo.DEFAULT_IMAGE}`,
         width: 1200,
         height: 630,
-        alt: "scheduling management software",
+        alt: "Appointment Scheduling Software Features",
       },
     ],
   },
@@ -49,25 +49,25 @@ export const metadata: Metadata = {
 
 const features = [
   {
-    title: "Qr code",
-    description: "Let customers scan a QR code to open your booking page instantly.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-indigo-600"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>,
+    title: "A Public Booking Link",
+    description: "Share your booking link on your website, social profiles, and GBP so people can find it easily and book instantly.",
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-indigo-600"><path d="m11 6 1.5-1.5a5 5 0 018.415 3.51A5 5 0 0119.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 01-8.415-3.51A5 5 0 014.5 12.5L6 11"/><path d="m9 15 6-6"/></svg>,
   },
   {
-    title: "Waitlist software",
-    description: "Fill cancelled slots automatically by notifying customers on your waitlist.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-indigo-600"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>,
+    title: "QR Codes for In-Person",
+    description: "Display your booking QR code at reception, on business cards, or on printed materials. Customers can scan it to open your booking page.",
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-indigo-600"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>,
   },
   {
-    title: "public booking short link",
-    description: "Share a simple, memorable link that takes customers directly to booking.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-indigo-600"><path d="m11 6 1.5-1.5a5 5 0 018.415 3.51A5 5 0 0119.5 11.5L18 13"/><path d="m13 18-1.5 1.5a5 5 0 01-8.415-3.51A5 5 0 014.5 12.5L6 11"/><path d="m9 15 6-6"/></svg>,
+    title: "Instant Booking Confirmations",
+    description: "Send an instant confirmation with essential booking details when an appointment is booked, so customers know their booking has been done.",
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-indigo-600"><path d="M11 10v4h4"/><path d="m11 14 1.535-1.605a5 5 0 018 1.5"/><path d="M16 2v3"/><path d="m21 18-1.535 1.605a5 5 0 01-8-1.5"/><path d="M21 22v-4h-4"/><path d="M21 8.517V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h3.517"/><path d="M3 9h4"/><path d="M8 2v3"/></svg>,
   },
   {
-    title: "Automatic confirmation",
-    description: "Send customers an instant confirmation as soon as an appointment is booked.",
-    icon: <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-indigo-600"><path d="M11 10v4h4"/><path d="m11 14 1.535-1.605a5 5 0 018 1.5"/><path d="M16 2v3"/><path d="m21 18-1.535 1.605a5 5 0 01-8-1.5"/><path d="M21 22v-4h-4"/><path d="M21 8.517V5a2 2 0 00-2-2H5a2 2 0 00-2 2v14a2 2 0 002 2h3.517"/><path d="M3 9h4"/><path d="M8 2v3"/></svg>,
-  },
+    title: "Waitlists for Fully Booked Slots",
+    description: "Allow customers  to join a waitlist when their preferred time is unavailable. And notify them when a cancellation opens a slot.",
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-indigo-600"><path d="M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4"/><path d="M2 6h4"/><path d="M2 10h4"/><path d="M2 14h4"/><path d="M2 18h4"/><path d="M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z"/></svg>,
+  },    
 ];
 
 export default function FeaturesNewPage() {
@@ -85,9 +85,9 @@ export default function FeaturesNewPage() {
             <div className="space-y-6">
               <Heading
                 badge="Appointment tools for service businesses"
-                title="Scheduling Features That Make"
-                highlightText="Your Day in Order"
-                description="Give clients a simple way to book and pay online. Whether you run a salon, wellness studio, fitness business, or consultancy, you can manage appointments and payments in Getsettime and spend more time with clients."
+                title="Makes Booking Simple. Keep Your"
+                highlightText="Schedule Organised"
+                description="Let customers book 24/7 conveniently while you stay in control of your availability, services, and team. GetSetTime brings appointment scheduling into one place whether you run a clinic, salon, gym or other appointment-based business."
                 headingTag="h1"
                 titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
               />
@@ -158,9 +158,9 @@ export default function FeaturesNewPage() {
       <section className="relative pb-14 sm:py-20 bg-gradient-to-b from-white to-indigo-50 overflow-hidden">      
         <div className="container px-4 sm:px-6 lg:px-8 mx-auto relative z-10">
           <Heading
-            badge="Smarter booking tools"
-            title="Make every appointment easier to find and book"
-            description="Share your booking page anywhere, capture demand with a waitlist, and keep every customer informed with automatic confirmations."
+            badge="Make It Practical"
+            title="Give Customers an Easier Way to Book"
+            description="Let customers choose a service and an available time without calling or exchanging messages. Share your booking link or page so they can make an appointment whenever it suits them."
             wrapperClassName="text-center max-w-4xl mx-auto mb-8 space-y-3"
           />
           

@@ -372,8 +372,7 @@ export default function DermatologyAppointmentSchedulingSoftware() {
 
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             <Heading
-              title="All-in-One Dermatology"
-              highlightText="Clinic Software"
+              title="All-in-One Dermatology Clinic Software"
               description="From appointment booking to patient management, GetSetTime helps you run your practice efficiently so you can focus on what matters most—your patients. To keep your workflow simple and effective,"
               wrapperClassName="mx-auto mb-10 max-w-3xl space-y-4 text-center"          
             />
@@ -397,7 +396,6 @@ export default function DermatologyAppointmentSchedulingSoftware() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     {/* Left — doctor dashboard mockup */}
                     <div className="lg:col-span-7 relative mx-auto w-full">
-                        {/* <DermatologyDashboardMockup /> */}
                         <Image src='/best-software-for-dermatology-practices.webp' alt='best software for dermatology practices' width={800} height={800} priority={true} sizes="(max-width: 768px) 100vw, 50vw" />
                     </div>
 
@@ -405,8 +403,7 @@ export default function DermatologyAppointmentSchedulingSoftware() {
                     <div className="lg:col-span-5 space-y-6 lg:pl-2">
                         <Heading
                             badge="Easy to use"
-                            title="Best Software for"
-                            highlightText="Dermatology Practices"
+                            title="Best Software for Dermatology Practices"
                             description="Its advanced dashboard is shaped around the routine dermatology scheduling requirements."
                         />
                         <CheckList

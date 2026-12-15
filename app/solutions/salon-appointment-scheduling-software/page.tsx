@@ -63,6 +63,10 @@ const faqItems = [
         title: "Why choose a salon appointment booking software instead of manual scheduling?",
         content: `Double-booking, phone interruptions during work, missed bookings, etc., are common with manual scheduling, resulting not only in financial loss but also in an eroded client experience. A Salon booking software can fix all such flaws at once.`,
     },
+    {
+        title: "Does GetSetTime send real-time updates when a stylist is running late?",
+        content: `Yes, you can send a message when a stylist is running late. Create a personal SMS and send it to scheduled clients. It's better than having clients arrive on time and wait for their turn. <br/>Send reminders; this can also help in adjusting the scheduled time when an appointment is changed or cancelled.`,
+    },
 ];
 
 const features = [
@@ -203,9 +207,8 @@ const salonDemoAppointments = [
 ];
   
 return (
-    <>
-    {/* Add Structured Data for Salon Appointment Booking App Page */}
-{/* HERO SECTION */}
+    <>    
+    {/* HERO SECTION */}
     <section className="relative overflow-hidden py-14 sm:py-20">
         <div className="absolute inset-0 hidden sm:block">
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
@@ -411,8 +414,7 @@ return (
                 <div className="space-y-3">
                     <Heading
                       badge="How it works"
-                      title="Launch Personalized Salon booking system in"
-                      highlightText="simple Steps"
+                      title="Launch Personalized Salon booking system in simple Steps"
                     />
                     <div className="mt-6 space-y-3.5">
                         {steps.map((step) => (
@@ -595,7 +597,7 @@ return (
         </div>
     </section>
 
-    {/* SALON SCHEDULING CHALLENGES SECTION */}
+    {/* Salon Reality Check SECTION */}
     <section className="relative overflow-hidden py-14 sm:py-20 bg-[linear-gradient(180deg,#eef2ff_0%,#e0f2fe_55%,#f8fafc_100%)]">      
       <div className="absolute inset-0 hidden sm:block bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.22),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(56,189,248,0.24),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.18),transparent_35%)]" />
       <div className="absolute -left-16 top-20 hidden sm:block h-48 w-48 rounded-full bg-emrald-400/25 blur-3xl" />
@@ -608,8 +610,7 @@ return (
             <div className="space-y-4">
                 <Heading
                 badge="Salon Reality Check"
-                title="One System For Before, During,"
-                highlightText="And After Every Appointment"
+                title="One System For Before, During, And After Every Appointment"                
                 description="As client demand increases, manual booking creates delays, front-desk overload, and inconsistent follow-up. A structured digital system helps your salon deliver faster and more predictable service."
                 />
                 <div className="relative">
@@ -649,15 +650,7 @@ return (
             {/* Right */}
             <div className="relative flex h-full flex-col rounded-xl border border-white/70 bg-white/90 p-3 drop-shadow-2xl backdrop-blur sm:p-4">
                 <div id="salon-operations-board" className="flex h-full scroll-mt-24 flex-col" aria-labelledby="salon-operations-board-title">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h3 id="salon-operations-board-title" className="text-base font-semibold text-neutral-900">Salon Operations Board</h3>
-                        <span className="inline-flex shrink-0 items-center rounded-full border border-amber-400 bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-950">Data</span>
-                    </div>
-                    <p className="mt-1.5 text-xs leading-5 text-neutral-700">
-                        This is an illustrative salon operations dashboard using sample data. Names, appointments and figures are fictional and do not represent actual customer activity or business performance.
-                    </p>
-
-                    <div className="mt-3 grid flex-1 content-start gap-3 sm:grid-cols-2">
+                    <div className="grid flex-1 content-start gap-3 sm:grid-cols-2">
                         <div className="min-w-0 space-y-3">
                             <h4 className="text-xs font-semibold uppercase tracking-wide text-neutral-600">Service availability</h4>
                             <div className="mt-1.5 grid grid-cols-2 gap-1.5">
@@ -775,28 +768,7 @@ return (
             <div className="relative">
                 <div className="rounded-xl bg-white p-3 drop-shadow-xl">
                     <Image src="/salon-grow.webp" alt="Salon growth roadmap" width={600} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover"/>
-                </div>
-
-                <div className="absolute right-0 -top-10 hidden lg:block w-50 rounded-xl bg-white p-4 drop-shadow-md animate-float">
-                    <div className="uppercase text-sm text-neutral-400">Salon growth</div>
-                    <div className="font-bold text-neutral-900">30 days to grow your salon</div>
-                    <div className="mt-3 flex items-end gap-2">
-                    <div className="h-5 w-3 rounded-full bg-indigo-200" />
-                    <div className="h-8 w-3 rounded-full bg-indigo-300" />
-                    <div className="h-12 w-3 rounded-full bg-violet-300" />
-                    <div className="h-8 w-3 rounded-full bg-indigo-500" />
-                    <div className="h-10 w-3 rounded-full bg-sky-400" />
-                    <div className="h-14 w-3 rounded-full bg-violet-300" />
-                    <div className="h-16 w-3 rounded-full bg-emerald-300" />
-                    <div className="h-16 w-3 rounded-full bg-indigo-500" />
-                    </div>
-                </div>
-
-                <div className="pointer-events-none absolute left-0 -bottom-10 hidden lg:block rounded-xl border border-violet-100 bg-white p-4 drop-shadow-xl animate-float">
-                    <div className="uppercase text-sm text-neutral-500">New booking</div>
-                    <div className="mt-1 font-bold text-neutral-900">Jasmine Coleman · 11:30 AM</div>
-                    
-                </div>
+                </div>            
             </div>
             </ScreenGate>
         </div>

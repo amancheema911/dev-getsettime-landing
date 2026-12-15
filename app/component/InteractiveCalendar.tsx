@@ -192,43 +192,42 @@ export default function InteractiveCalendar() {
                         </div>
                       </div>
                     </div>
+
+                    <div className="mt-4 rounded-xl bg-white hidden sm:block drop-shadow-xl p-4">
+                        <div className="mb-3 text-sm font-medium text-neutral-900">Upcoming booking</div>
+                        <div className="space-y-2">
+                          <div className="rounded-xl pb-1">
+                            <div className="text-[12px] font-medium text-neutral-900">Consultation Call</div>
+                            <div className="text-[11px] font-medium text-neutral-600">with Julia Walker</div>
+                          </div>
+
+                          <div className="space-y-2 text-xs text-neutral-600">
+                            <div className="flex items-center justify-between">
+                              <span className="font-medium text-neutral-600">Date</span>
+                                <span className="font-semibold text-neutral-900">{futureDateLabel}</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="font-medium text-neutral-600">Time</span>
+                              <span className="font-semibold text-neutral-900">10:00 AM</span>
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="font-medium text-neutral-600">Status</span>
+                              <span className="rounded-full text-emerald-700 px-2 py-0.5 text-xs font-semibold">Confirmed</span>
+                            </div>
+                          </div>
+                        </div>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-
-            <div className="animate-float mt-4 rounded-xl bg-white hidden lg:block drop-shadow-xl p-4 absolute -bottom-0 right-10 w-64 lg:-bottom-0 lg:-right-5">
-                <div className="mb-3 text-sm font-medium text-neutral-900">Upcoming booking</div>
-                <div className="space-y-2">
-                  <div className="rounded-xl pb-1">
-                    <div className="text-[12px] font-medium text-neutral-900">Consultation Call</div>
-                    <div className="text-[11px] font-medium text-neutral-600">with Julia Walker</div>
-                  </div>
-
-                  <div className="space-y-2 text-xs text-neutral-600">
-                    <div className="flex items-center justify-between">
-                      <span className="font-medium text-neutral-600">Date</span>
-                        <span className="font-semibold text-neutral-900">{futureDateLabel}</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-medium text-neutral-600">Time</span>
-                      <span className="font-semibold text-neutral-900">10:00 AM</span>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-medium text-neutral-600">Status</span>
-                      <span className="rounded-full text-emerald-700 px-2 py-0.5 text-xs font-semibold">Confirmed</span>
-                    </div>
-                  </div>
-                </div>
-            </div>
+            </div>            
           </div>
 
           {/* Right: Content */}
           <div className="order-1 lg:order-2 relative space-y-3">
             <Heading
               badge="Real-Time Scheduling"
-              title="Smart Scheduling,"
-              highlightText="Maximum Efficiency"
+              title="Smart Scheduling, Maximum Efficiency"              
               description="Turn this section into a premium live experience instead of a flat illustration. Show a real calendar, active time slots, automation status, and booking flow so visitors instantly understand how powerful your platform feels."
             />
 

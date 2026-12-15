@@ -1,0 +1,20 @@
+# GetSetTime
+
+> GetSetTime is appointment scheduling software for solo professionals and service teams. Clients book online, and staff manage availability, appointments, and reminders in one calendar.
+
+## Product and support
+
+- [Overview](https://www.getsettime.com/): How online booking, team calendars, and WhatsApp and email reminders work.
+- [Features](https://www.getsettime.com/features): Explore scheduling tools and booking workflows.
+- [Pricing](https://www.getsettime.com/pricing): Check current plans, booking allowances, and offer terms.
+- [Contact](https://www.getsettime.com/contact-us): Get help or ask about using GetSetTime for your business.
+
+## Scheduling by industry
+
+- [All business types](https://www.getsettime.com/solutions): Find scheduling options by profession.
+- [Doctors](https://www.getsettime.com/solutions/doctor-appointment-scheduling-software): Patient appointments and follow-up visits.
+- [Dentists](https://www.getsettime.com/solutions/dentist-appointment-scheduling-software): Dental clinic bookings and provider schedules.
+- [Dermatology](https://www.getsettime.com/solutions/dermatology-appointment-scheduling-software): Consultations and skin treatment appointments.
+- [Physiotherapy](https://www.getsettime.com/solutions/physiotherapist-appointment-booking-software): Therapy sessions and repeat visits.
+- [Salons](https://www.getsettime.com/solutions/salon-appointment-scheduling-software): Service bookings and staff availability.
+- [Tutors](https://www.getsettime.com/solutions/tutor-appointment-booking-software): Lesson scheduling for tutors and tuition centres.

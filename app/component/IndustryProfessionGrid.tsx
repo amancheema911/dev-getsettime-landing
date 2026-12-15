@@ -196,17 +196,17 @@ type ProfessionDetails = {
 const professionCards: Record<string, ProfessionDetails> = {
   Artist: {
     href: "/support",
-    description: "Book studio sessions, commissions, and client reviews online.",
+    description: "Arrange studio appointments, project consultations, and client reviews without lengthy exchanges to find a suitable time.",
     icon: <PaletteIcon />,
   },
   Automotive: {
     href: "/support",
-    description: "Schedule service bays, inspections, and vehicle handovers.",
+    description: "Give customers request appointments for vehicle servicing, inspections, and consultations.",
     icon: <CarIcon />,
   },
   Consultant: {
     href: "/support",
-    description: "Offer discovery calls and paid advisory sessions 24/7.",
+    description: "Let clients book discovery calls, consultations, and advisory sessions based on your available hours.",
     icon: <UserIcon />,
   },
   Dentist: {
@@ -216,67 +216,57 @@ const professionCards: Record<string, ProfessionDetails> = {
   },
   Dermatologists: {
     href: "/solutions/dermatology-appointment-scheduling-software",
-    description: "Let patients book consults, follow-ups, and procedures online.",
+    description: "Manage bookings for skin consultations, follow-up visits, and treatments, with appointment durations that reflect the services you provide.",
     icon: <FaceIcon />,
   },
   Doctor: {
     href: "/solutions/doctor-appointment-scheduling-software",
-    description: "Streamline clinic visits, telehealth, and patient reminders.",
+    description: "Give patients a convenient way to book appointments online while keeping doctor availability and clinic schedules organised.",
     icon: <HeartPulseIcon />,
   },
   Education: {
     href: "/solutions/tutor-appointment-booking-software",
-    description: "Set lesson slots for tutoring, coaching, and class bookings.",
+    description: "Make it easier for students and parents to book lessons. Organise tutor availability, individual sessions, and group classes.",
     icon: <BookIcon />,
   },
   Events: {
     href: "/support",
-    description: "Coordinate venue tours, planning calls, and walkthroughs.",
+    description: "Organise planning consultations, venue visits, and client meetings with a clear schedule of available appointments.",
     icon: <CalendarIcon />,
   },
   Finance: {
     href: "/support",
-    description: "Book advisory meetings and client reviews with clear availability.",
+    description: "Offer convenient online booking for advisory appointments, introductory meetings, and client reviews.",
     icon: <BanknoteIcon />,
   },
   Fitness: {
     href: "/support",
-    description: "Fill personal training and class slots with easy online booking.",
+    description: "Manage bookings for personal training, fitness consultations, and group sessions around your working schedule.",
     icon: <DumbbellIcon />,
   },
   "IT Services": {
     href: "/support",
-    description: "Schedule support calls, demos, and on-site service visits.",
+    description: "Arrange technical consultations, support appointments, and service visits without relying on repeated calls or messages.",
     icon: <MonitorIcon />,
-  },
-  "Legal & Immigration Services": {
-    href: "/support",
-    description: "Organize client consultations and case follow-up appointments.",
-    icon: <ScaleIcon />,
-  },
+  },  
   "Real Estate": {
     href: "/support",
-    description: "Book property viewings, valuations, and agent meetings.",
+    description: "Let clients book property viewings, valuation appointments, and consultations around your availability.",
     icon: <HouseIcon />,
   },
   Recruitment: {
     href: "/support",
-    description: "Coordinate candidate interviews and hiring team availability.",
+    description: "Give candidates and clients a straightforward way to book interviews, screening calls, and recruitment consultations.",
     icon: <UsersIcon />,
   },
   Salon: {
     href: "/solutions/salon-appointment-scheduling-software",
-    description: "Let clients book stylists, services, and chairs anytime.",
+    description: "Let clients choose a service and book an available appointment. Organise stylist schedules and service durations in one place.",
     icon: <ScissorsIcon />,
-  },
-  "Sports & Fitness": {
-    href: "/support",
-    description: "Manage coaching sessions, classes, and facility bookings.",
-    icon: <DumbbellIcon />,
   },
   "Therapy Consultant": {
     href: "/solutions/physiotherapist-appointment-booking-software",
-    description: "Book therapy sessions and rehab follow-ups with fewer no-shows.",
+    description: "Manage bookings for assessments, treatment sessions, and follow-up appointments around each practitioner’s availability.",
     icon: <ActivityIcon />,
   },
 };

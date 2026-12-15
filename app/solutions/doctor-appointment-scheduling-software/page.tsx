@@ -9,6 +9,7 @@ import { CheckListItem } from "@/app/component/CheckList";
 import SolutionCtaSection from "@/app/component/SolutionCtaSection";
 import ScreenGate from "@/app/component/ScreenGate";
 import Button from "@/app/component/ui/button/Button";
+import DoctorsPreview from "./doctorsPreview";
 
 const pageUrl = `${BASE_URL}/solutions/doctor-appointment-scheduling-software`;
 
@@ -189,8 +190,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
   return (
     <>  
     {/* HERO SECTION */}
-    <section className="relative overflow-hidden py-14 sm:py-20">
-      
+    <section className="relative overflow-hidden py-14 sm:py-20">      
       <div className="absolute inset-0 hidden sm:block">
         <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
         <div className="absolute top-1/3 left-1/2 -translate-x-1/3 -translate-y-1/2 w-80 h-80 bg-indigo-600/30 rounded-full blur-3xl" />
@@ -266,124 +266,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
 
           {/* Right column - Interactive Demo */}
           <div className="relative">
-            <div className="relative overflow-hidden rounded-2xl border border-neutral-200/80 bg-white drop-shadow-xl animate-fade-in-scale">
-              <ScreenGate minWidth={768}>
-              {/* Window chrome */}
-              <div className="relative z-10 flex items-center justify-between border-b border-neutral-200 px-3 py-4">
-                <div className="flex items-center gap-2 sm:gap-3">
-                  <div className="relative">
-                    <div className="h-2.5 w-2.5 animate-pulse rounded-full bg-red-500 sm:h-3 sm:w-3" />
-                    <div className="absolute inset-0 h-2.5 w-2.5 animate-ping rounded-full bg-red-400 sm:h-3 sm:w-3" />
-                  </div>
-                  <div className="h-2.5 w-2.5 rounded-full bg-yellow-400 sm:h-3 sm:w-3" />
-                  <div className="h-2.5 w-2.5 rounded-full bg-green-600 sm:h-3 sm:w-3" />
-                </div>
-                <div className="flex items-center gap-1.5 sm:gap-2">
-                  <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-600 sm:h-2 sm:w-2" />
-                  <span className="text-[10px] font-medium text-neutral-700 sm:text-xs">LIVE</span>
-                </div>
-              </div>
-              </ScreenGate>
-
-              <div className="bg-gradient-to-br from-white via-indigo-50/30 to-white p-3">
-                {/* Doctor header */}
-                <div className="mb-5 flex items-center gap-3">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-base font-bold text-white drop-shadow-md drop-shadow-indigo-500/20">
-                    MJ
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-lg font-bold text-neutral-900">Dr. Michael Johnson</div>
-                    <div className="truncate text-xs text-neutral-500">Today&apos;s appointments · General Clinic</div>
-                  </div>
-                  <div className="hidden items-center gap-2 text-xs font-medium text-neutral-500 sm:flex">
-                    <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-400" />Open</span>
-                    <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-400" />Booked</span>
-                    <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-amber-400" />Pending</span>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5 min-[420px]:grid-cols-3 sm:grid-cols-4">
-                  {[
-                    { time: "09:30 AM", status: "Booked" },
-                    { time: "10:00 AM", status: "Booked" },
-                    { time: "10:30 AM", status: "Selected" },
-                    { time: "11:00 AM", status: "Available" },
-                    { time: "11:30 AM", status: "Available" },
-                    { time: "12:00 PM", status: "Pending" },
-                    { time: "12:30 PM", status: "Available" },
-                    { time: "01:00 PM", status: "Available" },
-                    { time: "04:00 PM", status: "Available" },
-                    { time: "04:30 PM", status: "Booked" },
-                    { time: "05:00 PM", status: "Available" },
-                    { time: "05:30 PM", status: "Available" },
-                  ].map((slot) => (
-                    <div
-                      key={slot.time}
-                      className={`rounded-lg border px-2 py-2 text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md ${
-                        slot.status === "Booked"
-                          ? "border-red-200 bg-red-50 text-red-500 line-through decoration-red-300"
-                          : slot.status === "Selected"
-                          ? "border-indigo-600 bg-indigo-600 text-white drop-shadow-md drop-shadow-indigo-500/25"
-                          : slot.status === "Pending"
-                          ? "border-amber-200 bg-amber-50 text-amber-700"
-                          : "border-emerald-200 bg-emerald-50 text-emerald-700"
-                      }`}
-                    >
-                      <div className="text-xs font-bold">{slot.time}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  
-                  <div className="rounded-xl border border-indigo-400/30 bg-indigo-600 p-4 text-white drop-shadow-sm sm:border-neutral-100 sm:bg-white sm:text-neutral-900">
-                    <div className="mb-3 flex items-center justify-between gap-2">
-                      <div className="text-xs font-semibold uppercase tracking-wide text-indigo-100 sm:text-neutral-500">Next patient</div>
-                      <div className="inline-flex shrink-0 items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                        Confirmed
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/20 text-sm font-bold text-white sm:bg-gradient-to-br sm:from-indigo-100 sm:to-violet-100 sm:text-indigo-700">CM</div>
-                      <div className="min-w-0">
-                        <div className="truncate font-bold text-white sm:text-neutral-900">Christopher Moore</div>
-                        <div className="truncate text-xs text-indigo-100 sm:text-neutral-500">Today · 10:30 AM · Follow-up visit</div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <ScreenGate minWidth={640}>
-                  <div className="relative overflow-hidden rounded-xl bg-neutral-900 p-4 text-white drop-shadow-md">
-                    <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-indigo-500/20" />
-                    <div className="relative">
-                      <div className="text-xs font-medium text-neutral-400">Today at a glance</div>
-                      <div className="mt-2 flex items-end gap-2">
-                        <div className="text-3xl font-black">86%</div>
-                        <div className="pb-1 text-xs text-neutral-400">slot utilisation</div>
-                      </div>
-                      <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-neutral-700">
-                        <div className="h-full w-[86%] rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500" />
-                      </div>
-                      <div className="mt-3 flex items-center justify-between text-xs text-neutral-400">
-                        <span>9 booked</span>
-                        <span>3 open</span>
-                      </div>
-                    </div>
-                  </div>
-                  </ScreenGate>
-
-                </div>
-
-                <div className="mt-5 flex items-center gap-3 rounded-xl border border-indigo-100 bg-indigo-50 px-4 py-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-600 text-white">
-                    <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
-                  </span>
-                  <div className="text-sm font-medium text-indigo-700">
-                    WhatsApp reminders sent to <span className="font-bold">8 patients</span> for tomorrow&apos;s appointments.
-                  </div>
-                </div>
-              </div>
-            </div>
+            <DoctorsPreview />
           </div>
         </div>
       </div>
@@ -416,8 +299,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
           <div className="space-y-3">
             <Heading
               badge="The Solution"
-              title="A Tailored Scheduling Software for Solo Practitioners to"
-              highlightText="Handle Routine Tasks Effortlessly"
+              title="A Tailored Scheduling Software for Solo Practitioners to Handle Routine Tasks Effortlessly"
               description="One centralised system where doctors can track real-time performance and set repetitive tasks for automation."
             />
             <div className="space-y-3.5">
@@ -630,8 +512,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
       <div className="container px-4 sm:px-6 lg:px-8 mx-auto relative z-10">
         <Heading
           badge="Features"
-          title="Everything a Doctor Needs —"
-          highlightText="Nothing You Don’t"
+          title="Everything a Doctor Needs — Nothing You Don’t"
           description="Every feature is designed to simplify your workflow and improve patient experience."
           wrapperClassName="text-center max-w-4xl mx-auto mb-8 space-y-3"
         />
@@ -657,8 +538,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
           <div className="space-y-4">
             <Heading 
               badge="Speed Up Your Practice" 
-              title="Grow Faster with" 
-              highlightText="GetSetTime"
+              title="Grow Faster with GetSetTime"
               description="A smooth booking engine eliminates the risk of missed appointments, and reminder automation reduces no-shows. Booking software also helps doctors attract new patients, retain follow-up cases, and run predictable clinic days." 
             />
 

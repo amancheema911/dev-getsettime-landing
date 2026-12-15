@@ -4,7 +4,7 @@ import Heading from "../component/Heading";
 
 type ServiceId = "health-consultation" | "follow-up-review";
 type ProviderId = "maya" | "liam" | "priya" | "noah";
-type SchedulingMode = "team" | "round-robin" | "collective" | "locations";
+type SchedulingMode = "team" | "collective" | "locations";
 type ModeIconName = "users" | "shuffle" | "calendar" | "map-pin";
 
 type Service = {
@@ -156,30 +156,17 @@ const modes: Record<SchedulingMode, Mode> = {
     location: "Downtown Clinic",
     helper: "Share one booking flow while each member keeps separate availability.",
     title: "Team scheduling",
-    description:
-      "Clients choose a specialist while each member keeps individual hours, services, and calendar availability.",
+    description: "Clients choose a specialist while each member keeps individual hours, services, and calendar availability.",
     icon: "users",
     iconWrap: "bg-violet-100 text-slate-800",
-  },
-  "round-robin": {
-    label: "Round robin",
-    badge: "Round Robin",
-    location: "Auto-assigned",
-    helper: "Distribute incoming sessions evenly across available team members.",
-    title: "Round-robin distribution",
-    description:
-      "The next eligible provider with an open slot receives the booking to keep workloads balanced.",
-    icon: "shuffle",
-    iconWrap: "bg-emerald-100 text-slate-800",
-  },
+  },  
   collective: {
     label: "Collective scheduling",
     badge: "Collective Scheduling",
     location: "Panel Session",
     helper: "Find times when several team members are simultaneously free.",
     title: "Collective availability",
-    description:
-      "Offer only the times when every required provider is free for a joint appointment.",
+    description: "Offer only the times when every required provider is free for a joint appointment.",
     icon: "calendar",
     iconWrap: "bg-sky-100 text-slate-800",
   },
@@ -189,12 +176,38 @@ const modes: Record<SchedulingMode, Mode> = {
     location: "4 clinics & studios",
     helper: "Route bookings to the correct branch, room, or regional team.",
     title: "Multi-location routing",
-    description:
-      "Map services and providers to branches, rooms, capacities, and local hours from one workspace.",
+    description: "Map services and providers to branches, rooms, capacities, and local hours from one workspace.",
     icon: "map-pin",
     iconWrap: "bg-amber-100 text-slate-800",
   },
 };
+
+const teamFeatures = [
+  {
+    title: "Let Customers Choose",
+    description: "Allow customers to book with a preferred stylist, doctor, practitioner, or other team member.",
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user-group preview-icon"><path d="M17 21v-1a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v1"/><path d="M19 10h1a2 2 0 0 1 2 2v1"/><path d="M5 10H4a2 2 0 0 0-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>,
+    iconWrap: "bg-violet-100 text-slate-800",
+  },
+  {
+    title: "Manage Individual Staff Schedules",
+    description: "Give each team member their own working hours, services, and calendar.",
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-folder-users preview-icon"><path d="M5.254 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v1.255"/><circle cx="13" cy="15" r="3"/><path d="M17 22a4 4 0 0 0-8 0"/><path d="M22 22a4 4 0 0 0-1.76-3.314 1 1 0 0 1-.14-1.543 3 3 0 0 0-.6-4.741"/></svg>,
+    iconWrap: "bg-sky-100 text-slate-800",
+  },
+  {
+    title: "Coordinate Appointments That Need Multiple Providers",
+    description: "Show appointment times when all required team members are available.",
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar-check preview-icon"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="m9 15 2 2 4-4"/></svg>,
+    iconWrap: "bg-amber-100 text-slate-800",
+  },
+  {
+    title: "Organise Services Across Locations",
+    description: "Connect services and providers to the relevant branch so customers can book at the right location.",
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-map-pin preview-icon"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>,
+    iconWrap: "bg-indigo-100 text-slate-800",
+  }
+]
 
 export default function TeamsServices() {
   const [serviceId, setServiceId] = useState<ServiceId>("health-consultation");
@@ -244,17 +257,16 @@ export default function TeamsServices() {
           <div className="w-full lg:col-span-6">
             <Heading
               badge="Team Scheduling"
-              title="Teams, services & locations"
-              description="Share one booking flow while each member keeps separate availability, service assignments, and locations."
+              title="Make It Easier to Book the Right Service Provider"
+              description="Organise bookings around your team’s services and availability. Allow customers to choose their preferred provider, or define general booking rules for scheduling appointments."
             />
 
             <div className="mt-4 space-y-4">
-              {Object.values(modes).map((item) => {
-                const Icon = MODE_ICONS[item.icon];
+              {teamFeatures.map((item) => {                
                 return (
                   <div key={item.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
                     <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${item.iconWrap}`}>
-                      <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+                      <span className="h-6 w-6 sm:h-7 sm:w-7">{item.icon}</span>
                     </div>
                     <div className="min-w-0">
                       <h5 className="text-md font-semibold text-slate-900">{item.title}</h5>

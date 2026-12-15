@@ -212,12 +212,40 @@ return (
                 {/* Right column - Interactive Demo */}
                 <div className="relative space-y-4 animate-fade-in-scale">
                     <ScreenGate minWidth={768}>
-                    <div className="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
-                        <div className="rounded-2xl overflow-hidden drop-shadow-lg">
-                            <Image src="/dentist-appointment.webp" className="h-64 w-full object-cover" alt="Dental Clinic Dashboard" width={500} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" />
+                    <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                        {/* Left Clinical Card */}
+                        <div className="group relative h-[185px] sm:h-[200px] overflow-hidden rounded-[22px] border border-slate-200/80 bg-slate-100 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)]">
+                            <img
+                            src="/dentist-clinic-1.avif"
+                            alt="Modern dental operatory chair session"
+                            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <div
+                            aria-hidden="true"
+                            className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-slate-900/10 to-transparent"
+                            />
+                            {/* Frosted Glass Overlay Badge (Bottom-Left) */}
+                            <div className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/85 px-3 py-1.5 text-[11px] font-bold text-[#0F172A] shadow-sm backdrop-blur-md">
+                            <span className="relative flex h-2 w-2">
+                                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                            </span>
+                            <span>Chair 01 • Session</span>
+                            </div>
                         </div>
-                        <div className="rounded-2xl overflow-hidden drop-shadow-lg">
-                            <Image src="/dentist-booking.webp" className="h-64 w-full object-cover" alt="Dental Clinic Bookings" width={500} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" />
+
+                        {/* Right Clinical Card */}
+                        <div className="group relative h-[185px] sm:h-[200px] overflow-hidden rounded-[22px] border border-slate-200/80 bg-slate-100 shadow-[0_14px_34px_-12px_rgba(15,23,42,0.12)]">
+                            <img
+                            src="/dentist-clinic-2.avif"
+                            alt="Dentist consulting patient in clinic"
+                            className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                            />
+                            <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950/50 via-transparent to-slate-950/20"/>                    
+                            {/* Digital Charting Synced Pill (Bottom-Right) */}
+                            <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-[#0F172A]/80 px-2.5 py-1 text-[10.5px] font-semibold text-white backdrop-blur-md">
+                            <span>Digital Charting Synced</span>
+                            </div>
                         </div>
                     </div>
                     </ScreenGate>
@@ -349,8 +377,7 @@ return (
                 <div className="space-y-3">
                     <Heading
                       badge="Does it matter for Dentists?"
-                      title="Managing the Dental Clinic Expertly,"
-                      highlightText="Focus on Practice"
+                      title="Managing the Dental Clinic Expertly, Focus on Practice"                      
                       description="Now, managing phone calls and booking appointments manually is more expensive than using scheduling software for a dental clinic. Software like GetSetTime does so much more than you expect - from saving time to how your clinic runs from the ground up in day-to-day."
                     />
 
@@ -481,8 +508,7 @@ return (
                 <div className="relative space-y-3">
                     <Heading
                       badge="Day-to-Day Use"
-                      title="Fits Smoothly, Feels Invisible,"
-                      highlightText="Acts as Your Team"
+                      title="Fits Smoothly, Feels Invisible, Acts as Your Team"
                       description="Truly, the strength of the best appointment software is its ability to run the clinic smoothly with minimal effort or to support your routine Practice automatically."
                     />
                     <div className="mt-6 relative">
@@ -646,26 +672,6 @@ return (
             {/* RIGHT FEATURES GRID */}
             <div className="relative rounded-2xl drop-shadow-xl bg-white p-3">                
                 <Image src="/dentist-grow-2.1.webp" alt="Dental Clinic Growth Roadmap" width={700} height={600} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover"/>
-
-                <div className="absolute right-0 -top-10 hidden lg:block w-50 rounded-xl bg-white p-4 drop-shadow-md animate-float">
-                    <div className="text-sm uppercase text-neutral-400">Clinic Growth</div>
-                    <div className="font-bold text-neutral-900">30 days to grow your dental clinic</div>
-                    <div className="mt-3 flex items-end gap-2">
-                    <div className="h-5 w-3 rounded-full bg-indigo-200" />
-                    <div className="h-8 w-3 rounded-full bg-indigo-300" />
-                    <div className="h-12 w-3 rounded-full bg-violet-300" />
-                    <div className="h-8 w-3 rounded-full bg-indigo-500" />
-                    <div className="h-10 w-3 rounded-full bg-sky-400" />
-                    <div className="h-14 w-3 rounded-full bg-violet-300" />
-                    <div className="h-16 w-3 rounded-full bg-emerald-300" />
-                    <div className="h-16 w-3 rounded-full bg-indigo-500" />
-                    </div>
-                </div>
-
-                <div className="pointer-events-none hidden lg:block absolute left-0 -bottom-10 rounded-xl border border-violet-100 bg-white p-4 drop-shadow-xl animate-float">
-                    <div className="text-sm uppercase text-neutral-500">New Appointment</div>
-                    <div className="mt-1 font-bold text-neutral-900">Jason Howard · 11:30 AM</div>
-                </div>
             </div>
             </ScreenGate>
         </div>

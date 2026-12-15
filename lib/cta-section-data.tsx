@@ -66,7 +66,7 @@ export const defaultCtaTrustAvatars = [
 
 export const defaultCtaTrustBadges: CtaTrustBadge[] = [
   {
-    title: "Secure & Reliable",
+    title: "Account & Access Information",
     description: "Enterprise grade security",
     icon: (
       <svg className="h-6 w-6 shrink-0 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
@@ -76,7 +76,7 @@ export const defaultCtaTrustBadges: CtaTrustBadge[] = [
     ),
   },
   {
-    title: "Super Easy Setup",
+    title: "Setup Guidance",
     description: "Get started in minutes",
     icon: (
       <svg className="h-6 w-6 shrink-0 text-indigo-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -85,7 +85,7 @@ export const defaultCtaTrustBadges: CtaTrustBadge[] = [
     ),
   },
   {
-    title: "24/7 Support",
+    title: "Contact Support",
     description: "We're here to help",
     icon: (
       <svg className="h-6 w-6 shrink-0 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>

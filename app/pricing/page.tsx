@@ -280,8 +280,7 @@ export default async function PricingPage() {
             <div className="mb-10 text-center md:mb-12">
               <Heading
                 badge="Affordable For Everyone"
-                title="Bills Will Never Surprise You,"
-                highlightText="Growth Can"
+                title="Bills Will Never Surprise You, Growth Can"                
                 description="Our pricing plans are customizable to meet your needs based on booking volume, team size, and the advanced features you require."
               />
             </div>

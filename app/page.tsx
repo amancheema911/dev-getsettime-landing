@@ -1,4 +1,5 @@
 import { APP_NAME, BASE_URL, contactInfo, LOGIN_URL } from "@/lib/config";
+import { ReactNode } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import CallToAction from "./component/CallToAction";
@@ -13,6 +14,7 @@ import ScreenGate from "./component/ScreenGate";
 import Pricing from "./component/Pricing";
 import TrustedCompanies from "./component/TrustedCompanies";
 import { homePageFaqs } from "@/lib/schema";
+import PublicBooking from "./component/PublicBooking";
 
 export const metadata: Metadata = {
   title: `Appointment Scheduling Software for Professional and Businesses - ${APP_NAME}`,
@@ -59,11 +61,107 @@ export default function Home() {
     "No manual interruption needed",
   ];
 
-  const bookingFeatures = [
-    "Click On Booking Link",
-    "Explore and Select Department",
-    "Then Select Service or Specialist",
-    "Choose a Slot with Date and Time",
+  const BOOKING_STEPS: {
+    number: string;
+    title: string;
+    description: string;
+    icon: ReactNode;
+  }[] = [
+    {
+      number: "01",
+      title: "Click on Booking Link",
+      description:
+        "Share your public link on your website, socials, and Google Business Profile.",
+      icon: (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 17H7A5 5 0 0 1 7 7h2" />
+          <path d="M15 7h2a5 5 0 1 1 0 10h-2" />
+          <line x1="8" x2="16" y1="12" y2="12" />
+        </svg>
+      ),
+    },
+    {
+      number: "02",
+      title: "Explore and Select Department",
+      description:
+        "Route visitors directly to the right team or service division.",
+      icon: (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+          <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+          <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+          <path d="M10 6h4" />
+          <path d="M10 10h4" />
+          <path d="M10 14h4" />
+          <path d="M10 18h4" />
+        </svg>
+      ),
+    },
+    {
+      number: "03",
+      title: "Then Select Service or Specialist",
+      description:
+        "Let clients pick the exact service duration and preferred specialist.",
+      icon: (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <polyline points="16 11 18 13 22 9" />
+        </svg>
+      ),
+    },
+    {
+      number: "04",
+      title: "Choose a Slot with Date and Time",
+      description:
+        "Real-time calendar availability with instant slot confirmation.",
+      icon: (
+        <svg
+          className="h-4 w-4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5" />
+          <path d="M16 2v4" />
+          <path d="M8 2v4" />
+          <path d="M3 10h5" />
+          <path d="M17.5 17.5 16 16.3V14" />
+          <circle cx="16" cy="16" r="6" />
+        </svg>
+      ),
+    },
   ];
 
   const industries = [
@@ -163,8 +261,7 @@ export default function Home() {
               <div className="space-y-3">
                 <Heading
                   badge="WhatsApp automation"
-                  title="Instant Confirmation,"
-                  highlightText="Reminder Via WhatsApp"
+                  title="Instant Confirmation, Reminder Via WhatsApp"                  
                   description={
                     <>
                       Nowadays, WhatsApp is one of the most reliable apps for community communication. GetSetTime's built-in feature lets you communicate easily.  Whether you need to send booking confirmations, appointment reminders, or follow-ups.
@@ -263,114 +360,30 @@ export default function Home() {
                 description="Make yourself or your business easy to find so customers can reach you quickly. Then your booking link becomes important; make sure it's available. An easy way is to share it on your social media pages, website, and GBP."
                 headingTag="h3"
               />
+              <div className="space-y-3 pt-1">
+                {BOOKING_STEPS.map((step) => (
+                <div key={step.number} className="flex items-center gap-3.5 rounded-2xl border border-slate-200/85 bg-white/90 p-3.5 shadow-2xs transition-colors hover:border-[#5B5DFE]/30 hover:bg-white">
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#5B5DFE]/10 text-[#5B5DFE]">
+                    {step.icon}
+                    </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2">
-                {bookingFeatures.map((feature, index) => (
-                  <CheckListItem key={feature} text={feature} index={index + 1} />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                          <h3 className="text-sm font-bold text-slate-900">{step.title}</h3>
+                          <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#5B5DFE]">{step.number}</span>
+                      </div>
+                      {/* <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
+                          {step.description}
+                      </p> */}
+                    </div>
+                </div>
                 ))}
-              </div>
-              
+              </div>              
             </div>
 
             {/* right: Image */}
             <div className="relative">
-              <div className="group relative w-full rounded-2xl bg-white px-4 py-6 drop-shadow-xl transition-all duration-500">
-                <div className="w-full">
-                  <div className="relative">
-                    <div className="text-xl font-bold leading-tight text-neutral-900">Set your Scheduling</div>
-                    <div className="font-medium text-neutral-600">Select when you&apos;d like to meet</div>
-                    <div className="relative">
-                      <div className="py-3 flex items-center justify-between">
-                        <div className="flex items-center gap-2 text-sm font-medium text-neutral-600">
-                          <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-                            <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7V3m8 4V3m-9 8h10m-13 9h16a1 1 0 001-1V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a1 1 0 001 1z" />
-                            </svg>
-                          </span>
-                          PICK A DAY
-                        </div>
-                      </div>
-                      <div className="grid grid-cols-4 gap-1.5 min-[520px]:grid-cols-7 sm:gap-2">
-                        {[
-                          { day: "Mon", date: "25", active: false },
-                          { day: "Tue", date: "26", active: false },
-                          { day: "Wed", date: "27", active: false },
-                          { day: "Thu", date: "30", active: true },
-                          { day: "Fri", date: "31", active: false },
-                          { day: "Sat", date: "1", active: false },
-                          { day: "Sun", date: "2", active: false },
-                        ].map((item) => (
-                          <span
-                            key={`${item.day}-${item.date}`}
-                            className={`min-w-0 rounded-lg border px-1 py-2 text-center text-xs font-medium text-neutral-600 transition-all duration-200 sm:rounded-xl ${
-                              item.active
-                                ? "border-indigo-500 bg-gradient-to-b from-indigo-500 to-indigo-600 text-white drop-shadow-md drop-shadow-indigo-300/60"
-                                : "border-neutral-200 bg-neutral-50 text-neutral-700 hover:border-indigo-200 hover:bg-indigo-50"
-                            }`}
-                          >
-                            <div className={`text-xs ${item.active ? "text-white/90" : "text-neutral-500"}`}>{item.day}</div>
-                            <div className="font-bold leading-none sm:text-md">{item.date}</div>
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <div className="relative">
-                      <div className="py-3 flex items-center gap-2 text-sm font-medium text-neutral-600">
-                        <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-                          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                          </svg>
-                        </span>
-                        AVAILABLE TIMES
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-4">
-                        {[
-                          "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM"
-                        ].map((time) => (
-                          <span key={time} className={`rounded-xl border px-2 py-2 text-xs sm:text-sm text-center font-medium text-neutral-600 transition-all duration-200 ${
-                              time === "12:00 PM"
-                                ? "border-indigo-500 bg-gradient-to-b from-indigo-500 to-indigo-600 text-white drop-shadow-md drop-shadow-indigo-300/60"
-                                : "border-neutral-200 bg-white text-neutral-700 hover:border-indigo-200 hover:bg-indigo-50"
-                            }`}
-                          >
-                            {time}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <ScreenGate minWidth={1024}>
-              <div className="animate-float rounded-xl bg-white p-3 drop-shadow-lg transition-all duration-500 group-hover:drop-shadow-xl w-50 block absolute -top-10 right-0 group-hover:-translate-y-1">
-                <p className="mb-2 font-medium text-neutral-600 text-sm">Today&apos;s Queue</p>
-                <div className="space-y-2">
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <div className="flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-yellow-400" />
-                      <span className="font-medium text-neutral-600 text-xs">Consultation</span>
-                    </div>
-                    <span className="text-neutral-500 text-xs">09:30</span>
-                  </div>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <div className="flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
-                      <span className="font-medium text-neutral-600 text-xs">Team Call</span>
-                    </div>
-                    <span className="text-neutral-500 text-xs">11:00</span>
-                  </div>
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <div className="flex items-center gap-1">
-                      <span className="h-1.5 w-1.5 rounded-full bg-sky-400" />
-                      <span className="font-medium text-neutral-600 text-xs">Follow-up</span>
-                    </div>
-                    <span className="text-neutral-500 text-xs">12:45</span>
-                  </div>
-                </div>
-              </div>
-              </ScreenGate>
-
+              <PublicBooking />              
             </div>
           </div>
         </div>

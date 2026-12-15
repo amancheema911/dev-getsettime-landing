@@ -25,7 +25,6 @@ function Icon({ className, ...props }: IconProps) {
     );
 };
 
-const ArrowRight = createIcon(<path d="M5 12h14m-6-6 6 6-6 6" />);
 const ShieldCheck = createIcon(
   <>
     <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
@@ -124,29 +123,28 @@ const INITIAL_WORKSPACE: Workspace = {
     ],
 };
 
-type FeatureIconName = "shield-check" | "settings";
-
-const FEATURE_ICONS: Record<FeatureIconName, typeof ShieldCheck> = {
-  "shield-check": ShieldCheck,
-  settings: Settings2,
-};
-
 const WORKSPACE_FEATURES: {
   title: string;
   description: string;
-  icon: FeatureIconName;
+  icon: ReactNode;
   iconWrap: string;
 }[] = [
   {
-    title: "Owner, admin & member roles",
-    description: "Control who can manage members, events, bookings and settings.",
-    icon: "shield-check",
+    title: "Control Access With Team Roles",
+    description: "Assign owner, admin, and member roles to manage who can access different parts of your workspace.",
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-shield-check preview-icon"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>,
     iconWrap: "bg-violet-100 text-slate-800",
   },
   {
-    title: "Managed event templates",
-    description: "Set event settings centrally and push updates to assigned members.",
-    icon: "settings",
+    title: "Share Appointment Templates",
+    description: "Create standard appointment templates and assign them to relevant team members.",
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-calendar-arrow-right preview-icon"><path d="M16 2v3"/><path d="m18 21 3-3h-6"/><path d="M21 12.34V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7.35"/><path d="m21 18-3-3"/><path d="M3 9h18"/><path d="M8 2v3"/></svg>,
+    iconWrap: "bg-emerald-100 text-slate-800",
+  },
+  {
+    title: "Organise Your Team in Workspaces",
+    description: "Keep team administration and shared booking settings together in a dedicated workspace.",
+    icon: <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="lucide lucide-user-group preview-icon"><path d="M17 21v-1a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v1"/><path d="M19 10h1a2 2 0 0 1 2 2v1"/><path d="M5 10H4a2 2 0 0 0-2 2v1"/><circle cx="12" cy="11" r="3"/><circle cx="18" cy="4" r="2"/><circle cx="6" cy="4" r="2"/></svg>,
     iconWrap: "bg-emerald-100 text-slate-800",
   },
 ];
@@ -173,7 +171,7 @@ export default function WorkspaceTeam() {
                                         <span className="text-xs sm:text-sm font-semibold text-slate-900 tracking-tight">
                                             {INITIAL_WORKSPACE.name}
                                         </span>
-                                        <div className="text-[11px] text-slate-500 leading-none mt-0.5">
+                                        <div className="text-xs text-slate-500 leading-none mt-0.5">
                                         {INITIAL_WORKSPACE.slug}
                                         </div>
                                     </div>
@@ -187,14 +185,14 @@ export default function WorkspaceTeam() {
                                         <h3 className="text-sm font-semibold text-slate-900">
                                             {INITIAL_WORKSPACE.name}
                                         </h3>
-                                        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-medium ${INITIAL_WORKSPACE.badgeBg}`}>
+                                        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${INITIAL_WORKSPACE.badgeBg}`}>
                                             {INITIAL_WORKSPACE.plan}
                                         </span>
                                     </div>
                                     <div className="text-xs text-slate-500 mt-0.5">Book a member directly · Central managed rules active</div>
                                 </div>
 
-                                <div className="hidden sm:flex items-center gap-1.5 rounded-lg border border-slate-200/70 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600">
+                                <div className="hidden sm:flex items-center gap-1.5 rounded-lg border border-slate-200/70 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600">
                                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                     <span>
                                     {
@@ -233,7 +231,7 @@ export default function WorkspaceTeam() {
                                                         <div className="flex items-center gap-1.5">
                                                         <h4 className="text-xs font-semibold text-slate-900 leading-tight">{member.name}</h4>
                                                         </div>
-                                                        <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-500">
+                                                        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500">
                                                         <Clock className="h-3 w-3 text-slate-400" />
                                                         <span>{member.duration}</span>
                                                         <span>·</span>
@@ -246,7 +244,7 @@ export default function WorkspaceTeam() {
 
                                                 {/* Clickable Role Badge (Demonstrating RBAC) */}
                                                 <span
-                                                className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[10px] font-semibold transition-colors ${
+                                                className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs font-semibold transition-colors ${
                                                     member.role === 'Admin'
                                                     ? 'border-violet-200 bg-violet-50 text-violet-700'
                                                     : member.role === 'Provider'
@@ -272,7 +270,7 @@ export default function WorkspaceTeam() {
                                                             ? 'Managed template locked by admin'
                                                             : 'Member can edit services'
                                                         }
-                                                        className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] font-medium transition-colors ${
+                                                        className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium transition-colors ${
                                                         member.templateLocked
                                                             ? 'bg-amber-50 text-amber-700 border border-amber-200/70 hover:bg-amber-100/70'
                                                             : 'bg-slate-100 text-slate-600 border border-slate-200/70 hover:bg-slate-200/60'
@@ -297,11 +295,11 @@ export default function WorkspaceTeam() {
                                                         {member.services.map((service) => (
                                                         <li
                                                             key={service}
-                                                            className="flex items-center justify-between text-[11px] text-slate-600"
+                                                            className="flex items-center justify-between text-xs text-slate-600"
                                                         >
                                                             <span className="truncate">{service}</span>
                                                             {member.templateLocked && (
-                                                            <span className="text-[9px] text-slate-400">
+                                                            <span className="text-xs text-slate-400">
                                                                 Synced
                                                             </span>
                                                             )}
@@ -333,7 +331,7 @@ export default function WorkspaceTeam() {
 
                                         {/* Bottom Interactive Control Bar: Live Booking Status Toggle */}
                                         <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-2.5">
-                                            <span className="text-[11px] font-medium text-slate-500">
+                                            <span className="text-xs font-medium text-slate-500">
                                                 {member.active
                                                 ? 'Accepting bookings'
                                                 : 'New bookings paused'}
@@ -356,19 +354,16 @@ export default function WorkspaceTeam() {
                                 </div>
 
                                 {/* Interactive Prompt Hint Strip */}
-                                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-100/80 bg-indigo-50/50 px-3.5 py-2 text-[11px] text-indigo-900/80">
+                                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-100/80 bg-indigo-50/50 px-3.5 py-2 text-xs text-indigo-900/80">
                                     <span className="flex items-center gap-1.5 font-medium">
                                     <Settings2 className="h-3.5 w-3.5 text-indigo-600" />
                                     Interactive preview: toggle locks, roles, or pause bookings
-                                    </span>
-                                    <span className="text-[10px] font-semibold uppercase tracking-wider text-indigo-600">
-                                    Live Sandbox
-                                    </span>
+                                    </span>                                    
                                 </div>
                             </div>
 
                             {/* Subtle Clean Footer Attribution */}
-                            <div className="flex items-center justify-between border-t border-slate-100 bg-white px-5 py-2.5 text-[11px] text-slate-400">
+                            <div className="flex items-center justify-between border-t border-slate-100 bg-white px-5 py-2.5 text-xs text-slate-400">
                                 <span className="flex items-center gap-1.5">
                                     <ShieldCheck className="h-3.5 w-3.5 text-indigo-500" />
                                     SOC2 Type II · Role-Based Access Control
@@ -382,17 +377,16 @@ export default function WorkspaceTeam() {
                 <div className="lg:col-span-6 lg:pl-6">
                     <Heading
                         badge="administration"
-                        title="Workspaces &amp; team administration"
-                        description="Manage scheduling centrally and control what each member can see and change."
+                        title="Keep Your Workspaces & team administration Consistent"
+                        description="Manage scheduling centrally while giving team members the access they need."
                     />                
 
                     <div className="my-5 space-y-3.5">
                         {WORKSPACE_FEATURES.map((feature) => {
-                            const Icon = FEATURE_ICONS[feature.icon];
                             return (
                               <div key={feature.title} className="relative z-[1] flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
                                 <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${feature.iconWrap}`}>
-                                  <Icon className="h-6 w-6 sm:h-7 sm:w-7" />
+                                  <span className="h-6 w-6 sm:h-7 sm:w-7">{feature.icon}</span>
                                 </div>
                                 <div className="min-w-0">
                                   <h5 className="text-md font-semibold text-slate-900">{feature.title}</h5>

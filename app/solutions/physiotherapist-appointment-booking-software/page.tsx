@@ -293,8 +293,7 @@ const growthRoadmap = [
             <div className="space-y-3">
               <Heading
                 badge="Why It Matters for Physiotherapists"
-                title="What Real Benefits Allow Them to"
-                highlightText="Focus on Practices"
+                title="What Real Benefits Allow Them to Focus on Practices"
                 description="You or your team struggles all day to manage calls, book manually, and handle the queue, resulting in a massive workload during peak hours, poor resource allocation, and wasted time and money. Shifting to dedicated physio online booking software like GetSetTime, it does so much more than you expect - from saving time to adjusting for how your clinic runs from the ground up."
               />
 
@@ -482,8 +481,7 @@ const growthRoadmap = [
             <div className="space-y-3">
               <Heading
                 badge="Day-to-Day Use"
-                title="Fits Smoothly, Feels Invisible,"
-                highlightText="Acts as Your Team"
+                title="Fits Smoothly, Feels Invisible, Acts as Your Team"
                 description="Truly, the strength of the best physiotherapist appointment software is its ability to run the clinic smoothly with minimal effort or to support your routine practice automatically."
               />
               <div className="mt-6 flex flex-wrap gap-2">
@@ -697,26 +695,7 @@ const growthRoadmap = [
               <div className="relative">
                   <div className="rounded-xl bg-white p-3 drop-shadow-xl">
                       <Image src="/physiotherapy-grow.webp" alt="Physiotherapy growth roadmap" width={600} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover" />
-                  </div>
-                  <div className="absolute right-0 -top-10 hidden lg:block w-60 rounded-xl bg-white p-4 drop-shadow-md animate-float">
-                      <div className="text-sm uppercase text-neutral-400">Physiotherapy growth</div>
-                      <div className="font-bold text-neutral-900">30 days to grow your Physiotherapy</div>
-                      <div className="mt-3 flex items-end gap-2">
-                        <div className="h-5 w-3 rounded-full bg-indigo-200" />
-                        <div className="h-8 w-3 rounded-full bg-indigo-300" />
-                        <div className="h-12 w-3 rounded-full bg-violet-300" />
-                        <div className="h-8 w-3 rounded-full bg-indigo-500" />
-                        <div className="h-10 w-3 rounded-full bg-sky-400" />
-                        <div className="h-14 w-3 rounded-full bg-violet-300" />
-                        <div className="h-16 w-3 rounded-full bg-emerald-300" />
-                        <div className="h-16 w-3 rounded-full bg-indigo-500" />
-                      </div>
-                  </div>
-                  <div className="pointer-events-none absolute left-0 -bottom-10 hidden lg:block rounded-xl border border-violet-100 bg-white p-4 drop-shadow-xl animate-float">
-                      <div className="text-sm uppercase text-neutral-500">New booking</div>
-                      <div className="mt-1 font-bold text-neutral-900">Lucia Morales · 11:30 AM</div>
-                      <div className="text-neutral-600">Synced to Physiotherapy operations board</div>
-                  </div>
+                  </div>                                    
               </div>
               </ScreenGate>
           </div>

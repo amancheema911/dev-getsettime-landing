@@ -119,28 +119,34 @@ const FEATURE_POINTS: {
   iconWrap: string;
 }[] = [
   {
-    title: "Weekly Hours",
-    description: "Set recurring working days, split-shift blocks, and copy hours across your week.",
+    title: "Set Your Weekly Working Hours",
+    description: "Create a regular schedule for each day, including split shifts, recurring  and breaks.",
     icon: "clock",
     iconWrap: "bg-violet-100 text-slate-800",
   },
   {
-    title: "Date Exceptions",
-    description: "Override standard hours for holidays, travel days, or one-off availability windows.",
+    title: "Adjust Hours for Specific Dates",
+    description: "Change your availability for holidays, extended hours, or one-off appointments without overriding standard hours.",
     icon: "calendar-x",
     iconWrap: "bg-emerald-100 text-slate-800",
   },
   {
-    title: "Booking Rules",
-    description: "Configure buffers, minimum notice, and advance booking windows to protect focus time.",
+    title: "Choose How Much Notice You Need",
+    description: "Set a minimum booking notice so you have enough time to prepare before an appointment.",
     icon: "sliders",
     iconWrap: "bg-sky-100 text-slate-800",
   },
   {
-    title: "Availability",
-    description: "Set working hours, breaks, and blocked dates so your calendar stays accurate.",
+    title: "Manage How Far Ahead Customers Can Book",
+    description: "Make the rules for how far into the future your calendar is open for appointments.",
     icon: "calendar-check",
     iconWrap: "bg-amber-100 text-slate-800",
+  },
+  {
+    title: "Block Time When You’re Unavailable",
+    description: "Keep personal commitments, breaks, and time away out of your bookable hours so your calendar stays accurate.",
+    icon: "calendar-x",
+    iconWrap: "bg-indigo-100 text-slate-800",
   },
 ];
 
@@ -338,8 +344,8 @@ export default function AvailabilityFeature() {
           <div className="relative">
             <Heading
               badge="Availability"
-              title="Offer times that already fit your real schedule"
-              description="GetSetTime checks your calendars, working hours, and booking rules before a slot is offered."
+              title="Show Available Times That Fit Your Working Day"
+              description="Offer a slot to book based on working hours, breaks, and booking rules and keep your schedule manageable."
             />
 
             <div className="mt-7 space-y-3.5">
