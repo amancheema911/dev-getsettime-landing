@@ -243,11 +243,10 @@ return (
                                         </svg>
                                     </span>
                                     <div>
-                                        <div className="text-lg font-bold text-neutral-900">No clashes</div>
-                                        <div className="text-xs font-semibold text-neutral-800">Stylist calendars</div>
+                                        <div className="text-sm font-bold text-neutral-900">Stylist calendars</div>
                                     </div>
                                 </div>
-                                <div className="text-xs text-neutral-500">Each stylist keeps their own hours, so two clients never share a chair</div>
+                                <div className="text-sm text-neutral-500">Each stylist keeps their own hours, so two clients never share a chair</div>
                             </div>
 
                             <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -258,11 +257,10 @@ return (
                                         </svg>
                                     </span>
                                     <div>
-                                        <div className="text-lg font-bold text-neutral-900">3 hrs</div>
-                                        <div className="text-xs font-semibold text-neutral-800">Time Saved</div>
+                                        <div className="text-sm font-bold text-neutral-900">3 hrs Time Saved</div>
                                     </div>
                                 </div>
-                                <div className="text-xs text-neutral-500">Daily admin time back for your team</div>
+                                <div className="text-sm text-neutral-500">Daily admin time back for your team</div>
                             </div>
 
                             <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -273,11 +271,10 @@ return (
                                         </svg>
                                     </span>
                                     <div>
-                                        <div className="text-lg font-bold text-neutral-900">2×</div>
-                                        <div className="text-xs font-semibold text-neutral-800">Faster confirmations</div>
+                                        <div className="text-sm font-bold text-neutral-900">2× Faster confirmations</div>                                        
                                     </div>
                                 </div>
-                                <div className="text-xs text-neutral-500">Clients confirm from the link you share on WhatsApp and Instagram</div>
+                                <div className="text-sm text-neutral-500">Clients confirm from the link you share on WhatsApp and Instagram</div>
                             </div>
                         </div>
                     </ScreenGate>
@@ -312,14 +309,14 @@ return (
                                                     <svg className="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d={kpi.icon} /></svg>
                                                 </span>
                                                 <div className="flex flex-col items-center">
-                                                    <span className="inline-flex items-center gap-0.5 text-xs font-bold text-emerald-600">
+                                                    <span className="inline-flex items-center gap-0.5 text-sm font-bold text-emerald-600">
                                                         <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" /></svg>
                                                         {kpi.trend}
                                                     </span>
                                                     <span className={`text-base font-bold sm:text-lg ${kpi.accent}`}>{kpi.value}</span>
                                                 </div>
                                             </div>
-                                            <div className="mt-1.5 text-xs font-semibold uppercase tracking-wide text-neutral-500">{kpi.label}</div>
+                                            <div className="mt-1.5 text-sm uppercase tracking-wide text-neutral-500">{kpi.label}</div>
                                             
                                         </div>
                                     ))}
@@ -328,7 +325,7 @@ return (
 
                                 <div className="relative grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
                                     <div className="space-y-3 rounded-xl md:border border-neutral-100 md:bg-white md:p-4 md:drop-shadow-sm">
-                                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                                        <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-neutral-500">
                                             <svg className="h-4 w-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                             Upcoming
                                         </div>
@@ -340,16 +337,16 @@ return (
                                                 <div key={time} className="flex flex-wrap items-center gap-2.5 rounded-xl border border-emerald-100 bg-emerald-50/60 p-2.5 sm:flex-nowrap sm:gap-3">
                                                     <div className="min-w-0 flex-1">
                                                         <div className="truncate text-sm font-semibold text-neutral-900">{client}</div>
-                                                        <div className="truncate text-xs text-neutral-500">{service}</div>
+                                                        <div className="truncate text-sm text-neutral-500">{service}</div>
                                                     </div>
-                                                    <span className="ml-auto shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-600 border border-emerald-200">{time}</span>
+                                                    <span className="ml-auto shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-xs text-emerald-600 border border-emerald-200">{time}</span>
                                                 </div>
                                             ))}
                                         </div>
                                     </div>
 
                                     <div className="space-y-3 rounded-xl md:border border-neutral-100 md:bg-white md:p-4 md:drop-shadow-sm">
-                                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                                        <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-neutral-500">
                                             <svg className="h-4 w-4 text-indigo-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                                             Salon Team
                                         </div>
@@ -361,10 +358,10 @@ return (
                                                 <div key={name} className="flex flex-wrap items-center gap-2.5 rounded-xl border border-indigo-200 bg-indigo-50 p-2.5 sm:flex-nowrap sm:gap-3">
                                                     <div className="min-w-0 flex-1">
                                                         <div className="truncate text-sm font-semibold text-neutral-900">{name}</div>
-                                                        <div className="truncate text-xs text-neutral-500">{role}</div>
+                                                        <div className="truncate text-sm text-neutral-500">{role}</div>
                                                     </div>
                                                     <span
-                                                        className={`ml-auto inline-flex shrink-0 items-center gap-1 border rounded-full px-3 py-1 text-xs font-semibold sm:ml-0 ${
+                                                        className={`ml-auto inline-flex shrink-0 items-center gap-1 border rounded-full px-3 py-1 text-xs sm:ml-0 ${
                                                         status === "Available"
                                                             ? "bg-emerald-50 text-emerald-600 border-emerald-200"
                                                             : "bg-amber-50 text-amber-600 border-amber-200"
@@ -437,13 +434,13 @@ return (
                         <div className="grid gap-4 sm:grid-cols-2">
                             <div className="order-2 sm:order-2 rounded-2xl space-y-3">
                                 <div className="hidden sm:block">
-                                    <div className="text-2xl font-bold text-neutral-900">Glow Studio Salon</div>
-                                    <div className="text-xs text-neutral-600">Salon · Open Today</div>
+                                    <div className="font-semibold text-neutral-900">Glow Studio Salon</div>
+                                    <div className="text-sm text-neutral-600">Salon · Open Today</div>
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-1 md:grid-cols-1 lg:grid-cols-1 space-y-3">
                                     <div className="rounded-2xl bg-white hidden sm:block md:p-4 md:drop-shadow-sm">
-                                        <div className="font-semibold text-neutral-800">Bookings growing smoothly</div>
+                                        <div className="text-sm text-neutral-600">Bookings growing smoothly</div>
                                         <div className="mt-3 flex items-end gap-2">
                                             {["h-8","h-12","h-10","h-16","h-14","h-9","h-11","h-16"].map((bar, idx) => (
                                                 <div
@@ -455,19 +452,19 @@ return (
                                     </div>
 
                                     <div className="rounded-2xl bg-indigo-600 p-4 text-white drop-shadow-lg">
-                                        <div className="opacity-90 text-xs">Next appointment</div>
-                                        <div className="mt-1 font-semibold text-lg">Nicole Jackson · 11:00 AM</div>
-                                        <div className="opacity-90 text-xs">Hair Spa + Styling · Chair 2</div>
+                                        <div className="text-xs uppercase tracking-wide opacity-90">Next appointment</div>
+                                        <div className="mt-1 text-sm font-semibold">Nicole Jackson · 11:00 AM</div>
+                                        <div className="text-sm opacity-90">Hair Spa + Styling · Chair 2</div>
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-1 gap-3">
                                     <div className="rounded-xl bg-indigo-50 border border-indigo-100 p-3 drop-shadow-md">
-                                        <div className="text-indigo-600">Client rating</div>
+                                        <div className="text-xs uppercase tracking-wide text-indigo-600">Client rating</div>
                                         <div className="text-xl font-bold">4.9/5</div>
                                     </div>
                                     <div className="rounded-xl bg-emerald-50 border border-emerald-100 p-3 drop-shadow-md">
-                                        <div className="text-emerald-600">Reminders sent</div>
+                                        <div className="text-xs uppercase tracking-wide text-emerald-600">Reminders sent</div>
                                         <div className="text-xl font-bold">126</div>
                                     </div>
                                 </div>
@@ -487,24 +484,19 @@ return (
                                         />
                                     </div>
                                     <div>
-                                        <div className="font-semibold text-lg text-neutral-900">Ava Reynolds</div>
-                                        <div className="text-xs text-neutral-600">Senior Stylist · 8+ years</div>
+                                        <div className="font-semibold text-neutral-900">Ava Reynolds</div>
+                                        <div className="text-sm text-neutral-600">Senior Stylist · 8+ years</div>
                                     </div>
                                 </div>
 
-                                <div className="rounded-2xl md:bg-white md:p-4 md:drop-shadow-sm">
-                                    <div className="flex items-center justify-between">
-                                        <div className="font-semibold text-neutral-900">Availability Calendar</div>
-                                        <span className="rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-600">Friday</span>
-                                    </div>
-                                    <div className="text-xs text-neutral-600">Pick a service slot for quick booking.</div>
+                                <div className="rounded-2xl md:bg-white md:p-4 md:drop-shadow-sm space-y-3">                                                                        
                                     <div className="mt-3">
-                                        <div className="text-sm font-medium">Salon services</div>
+                                        <div className="text-sm uppercase tracking-wide text-neutral-600">Salon services</div>
                                         <div className="mt-2 flex flex-wrap gap-2">
                                             {["Haircut", "Hair Spa", "Color", "Keratin", "Facial", "Bridal Makeup"].map((service, idx) => (
                                                 <span
                                                     key={service}
-                                                    className={`rounded-full px-3 py-1 text-xs font-medium ${
+                                                    className={`rounded-full px-3 py-1 text-sm font-medium ${
                                                         idx === 1
                                                             ? "bg-indigo-600 text-white"
                                                             : "border border-indigo-100 bg-indigo-50 text-indigo-700"
@@ -515,29 +507,38 @@ return (
                                             ))}
                                         </div>
                                     </div>
-                                    <div className="mt-3 grid grid-cols-3 gap-2">
-                                        {[
-                                            { time: "09:00", active: false },
-                                            { time: "09:30", active: false },
-                                            { time: "10:00", active: false },
-                                            { time: "10:30", active: false },
-                                            { time: "11:00", active: true },
-                                            { time: "11:30", active: false },
-                                            { time: "12:00", active: false },
-                                            { time: "04:00", active: false },
-                                            { time: "04:30", active: false },
-                                        ].map((slot) => (
-                                            <div
-                                                key={slot.time}
-                                                className={`rounded-xl border px-2 py-2 text-xs text-center font-semibold ${
-                                                    slot.active
-                                                        ? "border-red-200 bg-red-50 text-red-600 line-through"
-                                                        : "border-emerald-200 bg-emerald-50 text-emerald-700"
-                                                }`}
-                                            >
-                                                {slot.time}
-                                            </div>
-                                        ))}
+
+                                    <div>
+                                        <div className="relative">
+                                            <div className="text-sm uppercase tracking-wide text-neutral-600">Availability Calendar</div>
+                                        </div>
+                                        <div className="mt-3 grid grid-cols-3 gap-2">
+                                            
+                                            {[
+                                                { time: "09:00", active: false },
+                                                { time: "09:30", active: false },
+                                                { time: "10:00", active: false },
+                                                { time: "10:30", active: false },
+                                                { time: "11:00", active: true },
+                                                { time: "11:30", active: false },
+                                                { time: "12:00", active: false },
+                                                { time: "12:30", active: false },
+                                                { time: "1:00", active: false },
+                                                { time: "04:00", active: false },
+                                                { time: "04:30", active: false },
+                                            ].map((slot) => (
+                                                <div
+                                                    key={slot.time}
+                                                    className={`rounded-xl border px-2 py-2 text-sm text-center ${
+                                                        slot.active
+                                                            ? "border-red-200 bg-red-50 text-red-600 line-through"
+                                                            : "border-emerald-200 bg-emerald-50 text-emerald-700"
+                                                    }`}
+                                                >
+                                                    {slot.time}
+                                                </div>
+                                            ))}
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -635,7 +636,7 @@ return (
                         "Facial",
                         "Bridal Makeup",
                         ].map((tag) => (
-                        <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1 text-xs text-neutral-700 drop-shadow-sm">
+                        <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1 text-sm text-neutral-700 drop-shadow-sm">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M20 6 9 17l-5-5"/></svg>
                             {tag}
                         </span>
@@ -652,14 +653,14 @@ return (
                 <div id="salon-operations-board" className="flex h-full scroll-mt-24 flex-col" aria-labelledby="salon-operations-board-title">
                     <div className="grid flex-1 content-start gap-3 sm:grid-cols-2">
                         <div className="min-w-0 space-y-3">
-                            <h4 className="text-xs font-semibold uppercase tracking-wide text-neutral-600">Service availability</h4>
+                            <h4 className="text-sm font-semibold uppercase tracking-wide text-neutral-600">Service availability</h4>
                             <div className="mt-1.5 grid grid-cols-2 gap-1.5">
                                 {salonDemoServices.map((service) => (
                                     <div key={service.name} className="min-w-0 rounded-lg border border-indigo-100 bg-indigo-50/60 px-2 py-1.5">
                                         <div className="text-sm font-semibold leading-5 text-indigo-950">{service.name}</div>
                                         <div>
-                                            <span className="text-xs leading-4 text-neutral-800">{service.slotsLabel}</span>
-                                            <span className="text-xs leading-4 text-neutral-800">{service.bookedLabel}</span>
+                                            <span className="text-sm leading-4 text-neutral-800">{service.slotsLabel}</span>
+                                            <span className="text-sm leading-4 text-neutral-800">{service.bookedLabel}</span>
                                         </div>
                                         <div className="mt-1 h-1 overflow-hidden rounded-full bg-indigo-100" aria-hidden="true">
                                             <div className="h-full rounded-full bg-indigo-600" style={{ width: `${(service.booked / service.slots) * 100}%` }} />
@@ -670,36 +671,36 @@ return (
 
                             <div className="relative overflow-hidden rounded-2xl border border-neutral-200">
                                 <Image src="/salon-realty.webp" alt="Salon appointment schedule interface" width={400} height={400} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="h-full w-full object-cover" />
-                                <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-xs uppercase tracking-widest text-white">Smart slots</div>
+                                <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-sm uppercase tracking-widest text-white">Smart slots</div>
                             </div>
                         </div>
 
                         <div className="min-w-0 space-y-3">
                             <div>
-                                <h4 className="text-xs font-semibold uppercase tracking-wide text-neutral-600">Stylist assignment</h4>
+                                <h4 className="text-sm font-semibold uppercase tracking-wide text-neutral-600">Stylist assignment</h4>
                                 <ul className="mt-1.5 space-y-1.5">
                                     {salonDemoStylists.map((stylist) => (
                                         <li key={stylist.name} className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-neutral-50 px-2 py-1.5">
                                             <div className="min-w-0">
                                                 <div className="text-sm font-semibold leading-5 text-neutral-900">{stylist.name}</div>
-                                                <div className="text-xs leading-4 text-neutral-600">{stylist.services}</div>
+                                                <div className="text-sm leading-4 text-neutral-600">{stylist.services}</div>
                                             </div>
-                                            <span className={`inline-flex shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-4 ${stylist.statusClassName}`}>{stylist.status}</span>
+                                            <span className={`inline-flex shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold leading-4 ${stylist.statusClassName}`}>{stylist.status}</span>
                                         </li>
                                     ))}
                                 </ul>
                             </div>
 
                             <div>
-                                <h4 className="text-xs font-semibold uppercase tracking-wide text-neutral-600">Sample appointments</h4>
+                                <h4 className="text-sm font-semibold uppercase tracking-wide text-neutral-600">Sample appointments</h4>
                                 <ul className="mt-1.5 space-y-1.5">
                                     {salonDemoAppointments.map((appointment) => (
                                         <li key={`${appointment.time}-${appointment.client}`} className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-neutral-200 bg-white px-2 py-1.5">
                                             <div className="min-w-0">
                                                 <div className="text-sm font-semibold leading-5 text-neutral-900">{appointment.client}</div>
-                                                <div className="text-xs leading-4 text-neutral-600">{appointment.time} · {appointment.service} · {appointment.amount}</div>
+                                                <div className="text-sm leading-4 text-neutral-600">{appointment.time} · {appointment.service} · {appointment.amount}</div>
                                             </div>
-                                            <span className={`inline-flex shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-4 ${appointment.statusClassName}`}>{appointment.status}</span>
+                                            <span className={`inline-flex shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold leading-4 ${appointment.statusClassName}`}>{appointment.status}</span>
                                         </li>
                                     ))}
                                 </ul>
@@ -707,7 +708,7 @@ return (
                         </div>
                     </div>
 
-                    <p className="mt-3  text-xs leading-5 text-neutral-600">
+                    <p className="mt-3  text-sm leading-5 text-neutral-600">
                         All displayed names, appointments and figures are fictional examples.
                     </p>
                 </div>
@@ -717,8 +718,8 @@ return (
         <div className="grid gap-4 lg:grid-cols-3 mt-8">
             {automationCards.map((card, index) => (
                 <div key={card.title} className="group relative overflow-hidden rounded-3xl bg-white p-5 drop-shadow-md transition duration-300 hover:-translate-y-1 hover:drop-shadow-xl">
-                    <div className="absolute right-3 top-3 rounded-full border border-indigo-100 bg-white px-2 py-1 text-[11px] font-semibold text-indigo-500">0{index + 1}</div>
-                    <div className='inline-flex rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold text-white drop-shadow'>{card.title}</div>
+                    <div className="absolute right-3 top-3 rounded-full border border-indigo-100 bg-white px-2 py-1 text-xs font-semibold text-indigo-500">0{index + 1}</div>
+                    <div className='inline-flex rounded-full bg-indigo-600 px-3 py-1 text-sm font-semibold text-white drop-shadow'>{card.title}</div>
                     <div className="mt-4 text-xl font-bold text-neutral-900">{card.subtitle}</div>
                     <div className="mt-4 space-y-2">
                         {card.points.map((point) => (
@@ -766,8 +767,8 @@ return (
             <ScreenGate minWidth={768}>
             {/* RIGHT FEATURES GRID */}
             <div className="relative">
-                <div className="rounded-xl bg-white p-3 drop-shadow-xl">
-                    <Image src="/salon-grow.webp" alt="Salon growth roadmap" width={600} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover"/>
+                <div className="relative">
+                    <Image src="/salon-grow-roadmap.webp" alt="Salon growth roadmap" width={600} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover"/>
                 </div>            
             </div>
             </ScreenGate>

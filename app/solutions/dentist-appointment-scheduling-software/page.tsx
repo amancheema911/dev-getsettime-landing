@@ -169,11 +169,10 @@ return (
                                     </svg>
                                 </span>
                                 <div>
-                                    <div className="text-lg font-bold text-neutral-900">24/7</div>
-                                    <div className="text-xs font-semibold text-neutral-800">Online booking</div>
+                                    <div className="text-sm font-bold text-neutral-900">24/7 Online Booking</div>
                                 </div>
                             </div>
-                            <div className="text-xs text-neutral-500">Patients book a dental visit without calling the clinic</div>
+                            <div className="text-sm text-neutral-500">Patients book a dental visit without calling the clinic</div>
                         </div>
 
                         <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -184,11 +183,10 @@ return (
                                     </svg>
                                 </span>
                                 <div>
-                                    <div className="text-lg font-bold text-neutral-900">3 hrs</div>
-                                    <div className="text-xs font-semibold text-neutral-800">Time Saved</div>
+                                    <div className="text-sm font-bold text-neutral-900">3 hrs Time Saved</div>
                                 </div>
                             </div>
-                            <div className="text-xs text-neutral-500">Daily admin time back for your team</div>
+                            <div className="text-sm text-neutral-500">Daily admin time back for your team</div>
                         </div>
 
                         <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -199,11 +197,10 @@ return (
                                     </svg>
                                 </span>
                                 <div>
-                                    <div className="text-lg font-bold text-neutral-900">Auto</div>
-                                    <div className="text-xs font-semibold text-neutral-800">WhatsApp reminders</div>
+                                    <div className="text-sm font-bold text-neutral-900">WhatsApp reminders</div>
                                 </div>
                             </div>
-                            <div className="text-xs text-neutral-500">Fewer missed visits, with no extra front-desk work</div>
+                            <div className="text-sm text-neutral-500">Fewer missed visits, with no extra front-desk work</div>
                         </div>
                     </div>
                     </ScreenGate>
@@ -225,7 +222,7 @@ return (
                             className="absolute inset-0 bg-gradient-to-t from-slate-950/55 via-slate-900/10 to-transparent"
                             />
                             {/* Frosted Glass Overlay Badge (Bottom-Left) */}
-                            <div className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/85 px-3 py-1.5 text-[11px] font-bold text-[#0F172A] shadow-sm backdrop-blur-md">
+                            <div className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/85 px-3 py-1.5 text-xs font-bold text-[#0F172A] shadow-sm backdrop-blur-md">
                             <span className="relative flex h-2 w-2">
                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
                                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -252,7 +249,6 @@ return (
 
                     <div className="relative">
                         <div className="relative overflow-hidden rounded-2xl border border-neutral-200/80 bg-white drop-shadow-xl">
-
                             <div className="relative bg-gradient-to-br from-white via-indigo-50/30 to-white p-3 sm:p-4">
                                 {/* Decorative dotted backdrop */}
                                 <div className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:radial-gradient(rgba(99,102,241,0.12)_1px,transparent_1px)] [background-size:16px_16px]" aria-hidden />
@@ -271,12 +267,12 @@ return (
                                                 <span className={`flex h-8 w-8 items-center justify-center rounded-lg ${kpi.iconBg} text-white drop-shadow-sm sm:h-9 sm:w-9`}>
                                                     <svg className="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d={kpi.icon} /></svg>
                                                 </span>
-                                                <span className="inline-flex items-center gap-0.5 text-xs font-bold text-emerald-600">
+                                                <span className="inline-flex items-center gap-0.5 text-sm font-bold text-emerald-600">
                                                     <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" /></svg>
                                                     {kpi.trend}
                                                 </span>
                                             </div>
-                                            <div className="mt-1.5 text-xs tracking-wide text-neutral-500">{kpi.label}</div>
+                                            <div className="mt-1.5 text-sm tracking-wide text-neutral-500">{kpi.label}</div>
                                             <div className={`text-lg font-bold tabular-nums sm:text-xl ${kpi.accent}`}>{kpi.value}</div>
                                         </div>
                                     ))}
@@ -285,7 +281,7 @@ return (
 
                                 <div className="relative grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-2">
                                     <div className="space-y-3 rounded-xl md:border border-neutral-100 md:bg-white md:p-4 md:drop-shadow-sm">
-                                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                                        <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-neutral-500">
                                             <svg className="h-4 w-4 text-emerald-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                             Upcoming
                                         </div>
@@ -295,21 +291,21 @@ return (
                                                 ["11:30 AM", "Dental Cleaning", "Anthony Collins"],
                                             ].map(([time, service, patient]) => (
                                             <div key={time} className="flex flex-wrap items-center gap-2.5 rounded-xl border border-emerald-100 bg-emerald-50/60 p-2.5 sm:flex-nowrap sm:gap-3">
-                                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-[11px] font-bold text-white">
+                                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-600 text-xs font-bold text-white">
                                                     {patient.split(" ").map((w) => w[0]).slice(0, 2).join("")}
                                                 </div>
                                                 <div className="min-w-0 flex-1">
                                                     <div className="truncate text-sm font-semibold text-neutral-900">{service}</div>
-                                                    <div className="truncate text-xs text-neutral-500">{patient}</div>
+                                                    <div className="truncate text-sm text-neutral-500">{patient}</div>
                                                 </div>
-                                                <span className="ml-auto shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-600 border border-emerald-200">{time}</span>
+                                                <span className="ml-auto shrink-0 rounded-full bg-emerald-50 px-2 py-1 text-xs text-emerald-600 border border-emerald-200">{time}</span>
                                             </div>
                                             ))}
                                         </div>
                                     </div>
 
                                     <div className="space-y-3 rounded-xl md:border border-neutral-100 md:bg-white md:p-4 md:drop-shadow-sm">
-                                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-neutral-500">
+                                        <div className="flex items-center gap-2 text-xs uppercase tracking-wide text-neutral-500">
                                             <svg className="h-4 w-4 text-indigo-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                                             Clinic Staff
                                         </div>
@@ -319,15 +315,15 @@ return (
                                                 ["Dr. Gabriel Robinson", "Dental Expert", "Busy"],
                                             ].map(([name, role, status]) => (
                                                 <div key={name} className="flex flex-wrap items-center gap-2.5 rounded-xl border border-neutral-100 bg-neutral-50 p-2.5 sm:flex-nowrap sm:gap-3">
-                                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[11px] font-bold text-indigo-700">
+                                                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">
                                                         {name.replace("Dr. ", "").split(" ").map((w) => w[0]).slice(0, 2).join("")}
                                                     </div>
                                                     <div className="min-w-0 flex-1">
                                                         <div className="truncate text-sm font-semibold text-neutral-900">{name}</div>
-                                                        <div className="truncate text-xs text-neutral-500">{role}</div>
+                                                        <div className="truncate text-sm text-neutral-500">{role}</div>
                                                     </div>
                                                     <span
-                                                        className={`ml-auto inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold border ${
+                                                        className={`ml-auto inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-xs border ${
                                                         status === "Available"
                                                             ? "bg-emerald-50 text-emerald-600 border-emerald-200"
                                                             : "bg-amber-50 text-amber-600 border-amber-200"
@@ -397,10 +393,9 @@ return (
                     <div className="rounded-2xl text-neutral-900 p-4">
                         <div className="grid gap-4 sm:grid-cols-2">
                             <div className="order-2 sm:order-2 rounded-2xl">
-
                                 <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-1 space-y-3">
                                     <div className="rounded-2xl hidden sm:block bg-white p-4 drop-shadow-sm">
-                                        <div className="font-medium text-neutral-800">Appointments growing smoothly</div>
+                                        <div className="text-sm text-neutral-600">Appointments growing</div>
                                         <div className="mt-3 flex items-end gap-2">
                                             {["h-8","h-12","h-10","h-16","h-14","h-9","h-11","h-16"].map((bar, idx) => (
                                                 <div key={idx} className={`w-3 rounded-full ${bar} ${idx === 3 || idx === 7 ? "bg-indigo-500" : idx === 4 ? "bg-sky-500" : idx === 6 ? "bg-emerald-400" : "bg-indigo-300"}`}/>
@@ -409,26 +404,26 @@ return (
                                     </div>
 
                                     <div className="rounded-2xl bg-indigo-600 p-4 text-white drop-shadow-lg">
-                                        <div className="opacity-90">Upcoming Appointment</div>
-                                        <div className="mt-1 font-semibold">Emma Wilson · 11:00 AM</div>
-                                        <div className="opacity-90">Dental Checkup</div>
+                                        <div className="text-xs uppercase tracking-wide opacity-90">Upcoming Appointment</div>
+                                        <div className="mt-1 text-sm font-semibold">Emma Wilson · 11:00 AM</div>
+                                        <div className="text-sm opacity-90">Dental Checkup</div>
                                     </div>
                                 </div>
 
                                 <div className="mt-4 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-1 gap-3">
                                     <div className="rounded-xl bg-indigo-50 border border-indigo-100 p-3 drop-shadow-md">
-                                        <div className="text-indigo-600">Patient rating</div>
+                                        <div className="text-xs uppercase tracking-wide text-indigo-600">Patient rating</div>
                                         <div className="text-xl font-bold">4.9/5</div>
                                     </div>
                                     <div className="rounded-xl bg-emerald-50 border border-emerald-100 p-3 drop-shadow-md">
-                                        <div className="text-emerald-600">Reminders sent</div>
+                                        <div className="text-xs uppercase tracking-wide text-emerald-600">Reminders sent</div>
                                         <div className="text-xl font-bold">126</div>
                                     </div>
                                 </div>
                             </div>
 
                             <div className="order-1 sm:order-1 space-y-3">
-                                <div className="flex flex-row sm:flex-col items-center sm:items-start gap-2 rounded-xl border border-neutral-100 bg-white drop-shadow-sm p-3 space-y-1">
+                                <div className="flex flex-row items-center gap-2 rounded-xl border border-neutral-100 bg-white drop-shadow-sm p-3 space-y-1">
                                     <div className="relative">
                                         <Image
                                         src="/dentist-profile.webp"
@@ -442,18 +437,18 @@ return (
                                     </div>
                                     <div>
                                         <div className="font-semibold text-neutral-900">Dr. Mia Taylor</div>
-                                        <div className="text-neutral-600">Dental Specialist · 8+ years</div>
+                                        <div className="text-sm text-neutral-600">Dental Specialist · 8+ years</div>
                                     </div>
                                 </div>
 
                                 <div className="rounded-2xl bg-white md:p-4 md:drop-shadow-sm space-y-3">                                    
                                     <div>
-                                        <div className="font-semibold text-neutral-900">Dental Clinic services</div>
+                                        <div className="text-sm uppercase tracking-wide text-neutral-600">Dental Clinic services</div>
                                         <div className="mt-2 flex flex-wrap gap-2">
                                             {["Dental Checkup", "Dental Cleaning", "Dental Filling", "Dental Extraction"].map((service, idx) => (
                                                 <span
                                                     key={service}
-                                                    className={`rounded-full px-3 py-1 text-xs font-medium ${
+                                                    className={`rounded-full px-3 py-1 text-sm ${
                                                         idx === 1
                                                             ? "bg-indigo-600 text-white"
                                                             : "border border-indigo-100 bg-indigo-50 text-indigo-700"
@@ -465,8 +460,7 @@ return (
                                         </div>
                                     </div>
 
-                                    <div className="font-semibold text-neutral-900">Availability</div>
-                                    
+                                    <div className="text-sm uppercase tracking-wide text-neutral-600">Availability</div>                                    
                                     <div className="grid grid-cols-3 gap-2 text-sm">
                                         {[
                                             { time: "09:00", active: false },
@@ -475,9 +469,12 @@ return (
                                             { time: "10:30", active: false },
                                             { time: "11:00", active: true },
                                             { time: "11:30", active: false },
+                                            { time: "12:00", active: false },
+                                            { time: "12:30", active: false },
+                                            { time: "1:00", active: false },
                                             
                                         ].map((slot) => (
-                                            <div key={slot.time} className={`rounded-xl border px-2 py-2 text-xs text-center font-semibold ${
+                                            <div key={slot.time} className={`rounded-xl border px-2 py-2 text-sm text-center ${
                                                     slot.active
                                                         ? "border-red-200 bg-red-50 text-red-600 line-through"
                                                         : "border-emerald-200 bg-emerald-50 text-emerald-700"
@@ -499,10 +496,10 @@ return (
     {/* Day-to-Day Use SECTION */}
     <section className="relative py-14 sm:py-20 overflow-hidden">
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-6 lg:grid-cols-2">
+            <div className="grid items-center gap-6 lg:grid-cols-2">
                 {/* Left column - Content */}
-                <div className="relative rounded-2xl overflow-hidden bg-white p-3 drop-shadow-xl">
-                    <Image src="/dentist-service.webp" alt="dentist services available" className="h-full w-full object-cover rounded-xl" width={500} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" />
+                <div className="relative">
+                    <Image src="/dentist-day-by-day.webp" alt="dentist services available" className="h-full w-full object-cover rounded-xl" width={500} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" />
                 </div>
                 {/* Right column - Interactive Demo */}
                 <div className="relative space-y-3">
@@ -561,7 +558,7 @@ return (
                     {[
                     "Dental Checkup", "Dental Cleaning", "Dental Filling", "Tooth Extraction", "New Patient Consultation", "Orthodontic Consultation", "Post-Treatment Follow-up",
                     ].map((tag) => (
-                    <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1 text-xs text-neutral-700 drop-shadow-sm">
+                    <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1 text-sm text-neutral-700 drop-shadow-sm">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M20 6 9 17l-5-5"/></svg> 
                         {tag}
                     </span>
@@ -608,14 +605,14 @@ return (
               </div>
               <div className="relative overflow-hidden rounded-2xl border border-neutral-200">
                 <Image src="/dentist-realty.webp" alt="Dental Clinic Appointment Schedule Interface" width={700} height={700} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="h-full w-full object-cover" />
-                <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-xs uppercase tracking-widest text-white">Smart slots</div>
+                <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-sm uppercase tracking-widest text-white">Smart slots</div>
               </div>
             </div>
             </ScreenGate>
 
             <div className="md:mt-4 flex flex-wrap items-center justify-between">
               <div className="font-semibold text-neutral-900">Dental Clinic Operations Board</div>
-              <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">Live Overview</span>
+              <span className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700">Overview</span>
             </div>
             <div className="mt-4 grid gap-3 grid-cols-2">
               <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
@@ -670,8 +667,8 @@ return (
             </div>
             <ScreenGate minWidth={768}>
             {/* RIGHT FEATURES GRID */}
-            <div className="relative rounded-2xl drop-shadow-xl bg-white p-3">                
-                <Image src="/dentist-grow-2.1.webp" alt="Dental Clinic Growth Roadmap" width={700} height={600} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover"/>
+            <div className="relative">                
+                <Image src="/dentist-service-set-up.webp" alt="Dental Clinic Growth Roadmap" width={700} height={600} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover"/>
             </div>
             </ScreenGate>
         </div>

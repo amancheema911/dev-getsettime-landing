@@ -38,7 +38,7 @@ function loadPlans(priceCurrency: string) {
   return request;
 }
 
-/** Plans catalog for one ISO currency. USD, GBP, and EUR prices are not requested here. */
+/** Plans catalog for one ISO currency, loaded from the plans API. */
 export function usePlans(priceCurrency: string) {
   const code = (priceCurrency || "INR").trim().toUpperCase();
   const [plans, setPlans] = useState<PublicPlans | null>(memory.get(code) ?? null);

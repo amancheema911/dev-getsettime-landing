@@ -224,11 +224,10 @@ export default function DoctorAppointmentSchedulingSoftware() {
                           </svg>
                       </span>
                       <div>
-                          <div className="text-lg font-bold text-neutral-900">24/7</div>
-                          <div className="text-xs font-semibold text-neutral-800">Online booking</div>
+                          <div className="text-sm font-bold text-neutral-900">24/7 Online Booking</div>
                       </div>
                   </div>
-                  <div className="text-xs text-neutral-500">Patients book a slot without calling the clinic</div>
+                  <div className="text-sm text-neutral-500">Patients book a slot without calling the clinic</div>
               </div>
 
               <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -239,11 +238,10 @@ export default function DoctorAppointmentSchedulingSoftware() {
                           </svg>
                       </span>
                       <div>
-                          <div className="text-lg font-bold text-neutral-900">3 hrs</div>
-                          <div className="text-xs font-semibold text-neutral-800">Time Saved</div>
+                          <div className="text-sm font-bold text-neutral-900">3 hrs Time Saved</div>
                       </div>
                   </div>
-                  <div className="text-xs text-neutral-500">Daily admin time back for your team</div>
+                  <div className="text-sm text-neutral-500">Daily admin time back for your team</div>
               </div>
 
               <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -254,11 +252,10 @@ export default function DoctorAppointmentSchedulingSoftware() {
                           </svg>
                       </span>
                       <div>
-                          <div className="text-lg font-bold text-neutral-900">60%</div>
-                          <div className="text-xs font-semibold text-neutral-800">Fewer no-shows</div>
+                          <div className="text-sm font-bold text-neutral-900">60% Fewer no-shows</div>                          
                       </div>
                   </div>
-                  <div className="text-xs text-neutral-500">Reminders go out before every patient visit</div>
+                  <div className="text-sm text-neutral-500">Reminders go out before every patient visit</div>
               </div>
             </div>
             </ScreenGate>
@@ -333,7 +330,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-600 sm:h-2 sm:w-2" />
-                  <span className="text-[10px] font-medium text-neutral-700 sm:text-xs">LIVE</span>
+                  <span className="text-xs font-medium text-neutral-700 sm:text-sm">LIVE</span>
                 </div>
               </div>
               </ScreenGate>
@@ -357,9 +354,9 @@ export default function DoctorAppointmentSchedulingSoftware() {
                     </span>
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-indigo-500">Clinic Dashboard</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-indigo-500">Clinic Dashboard</span>
                     <div className="truncate text-lg font-bold text-neutral-900">Dr. Emma Williams</div>
-                    <div className="truncate text-xs text-neutral-500">MBBS, MD • 10+ years experience</div>
+                    <div className="truncate text-sm text-neutral-500">MBBS, MD • 10+ years experience</div>
                   </div>
 
                   <div className="hidden sm:flex items-center gap-3 rounded-2xl border border-emerald-100 bg-white px-3 py-2 drop-shadow-sm">
@@ -367,7 +364,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                       ✅
                     </div>
                     <div>
-                      <div className="text-xs text-slate-500">Today’s bookings</div>
+                      <div className="text-sm text-slate-500">Today’s bookings</div>
                       <div className="text-md font-semibold text-slate-900">18 Confirmed</div>
                     </div>
                   </div>
@@ -379,12 +376,12 @@ export default function DoctorAppointmentSchedulingSoftware() {
                     <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 p-4 text-white drop-shadow-md drop-shadow-indigo-500/20">
                       <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-white/10" />
                       <div className="relative">
-                        <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wide text-white/80">
+                        <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-white/80">
                           <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                           Next appointment
                         </div>
                         <div className="mt-1.5 text-base font-bold">Lucas Garcia • 10:30 AM</div>
-                        <div className="text-xs text-white/80">Routine consultation • Room 2</div>
+                        <div className="text-sm text-white/80">Routine consultation • Room 2</div>
                       </div>
                     </div>
                     <ScreenGate minWidth={768}>
@@ -414,8 +411,8 @@ export default function DoctorAppointmentSchedulingSoftware() {
                     {/* Weekly bookings mini chart */}
                     <div className="rounded-xl hidden md:block border border-neutral-100 bg-white p-4 drop-shadow-sm">
                       <div className="flex items-center justify-between">
-                        <div className="text-xs font-semibold text-neutral-700">This week&apos;s bookings</div>
-                        <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                        <div className="text-sm font-semibold text-neutral-700">This week&apos;s bookings</div>
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-100 px-1.5 py-0.5 text-xs font-bold text-emerald-700">
                           <svg className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" /></svg>
                           18%
                         </span>
@@ -433,7 +430,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                         ].map((bar, i) => (
                           <div key={i} className="flex flex-1 flex-col items-center gap-1">
                             <div className={`w-full rounded-md ${bar.h} ${bar.active ? "bg-indigo-600" : "bg-indigo-200"}`} />
-                            <span className="text-[9px] font-medium text-neutral-400">{bar.day}</span>
+                            <span className="text-xs font-medium text-neutral-400">{bar.day}</span>
                           </div>
                         ))}
                       </div>
@@ -459,7 +456,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                         { label: "04:00 PM", status: "available" },
                         { label: "04:30 PM", status: "available" },
                       ].map((slot) => (
-                        <div key={slot.label} className={`rounded-lg border px-2 py-2 text-xs sm:text-sm text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md ${
+                        <div key={slot.label} className={`rounded-lg border px-2 py-2 text-sm sm:text-sm text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md ${
                             slot.status === "available"
                               ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                               : slot.status === "booked"
@@ -482,14 +479,14 @@ export default function DoctorAppointmentSchedulingSoftware() {
                             </svg>
                           </span>
                           <div className="min-w-0">
-                            <div className="text-xs font-medium text-neutral-500">Booking link status</div>
+                            <div className="text-sm font-medium text-neutral-500">Booking link status</div>
                             <div className="font-bold text-neutral-900">Shared across WhatsApp & website</div>
                           </div>
                         </div>
                         <div className="flex flex-wrap gap-1.5">
-                          <span className="rounded-full bg-white px-2 py-0.5 text-xs font-medium text-neutral-600 ring-1 ring-neutral-200">WhatsApp</span>
-                          <span className="rounded-full bg-white px-2 py-0.5 text-xs font-medium text-neutral-600 ring-1 ring-neutral-200">Website</span>
-                          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 border border-emerald-200">Active</span>
+                          <span className="rounded-full bg-white px-2 py-0.5 text-sm font-medium text-neutral-600 ring-1 ring-neutral-200">WhatsApp</span>
+                          <span className="rounded-full bg-white px-2 py-0.5 text-sm font-medium text-neutral-600 ring-1 ring-neutral-200">Website</span>
+                          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-sm font-medium text-emerald-700 border border-emerald-200">Active</span>
                         </div>
                       </div>
                     </div>
@@ -566,7 +563,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                   "Mental Wellness",
                   "Physiotherapy",
                 ].map((tag) => (
-                  <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1 text-xs text-neutral-700 drop-shadow-sm">
+                  <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1 text-sm text-neutral-700 drop-shadow-sm">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M20 6 9 17l-5-5"/></svg> {tag}
                   </span>
                 ))}
@@ -597,7 +594,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                       "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM",
                     ].map((time) => (
                       <button key={time} type="button"
-                        className={`rounded-xl border px-2 py-2 text-xs xl:text-sm font-medium transition-all duration-200 ${
+                        className={`rounded-xl border px-2 py-2 text-sm xl:text-sm font-medium transition-all duration-200 ${
                           time === "10:00 AM"
                             ? "border-indigo-500 bg-gradient-to-b from-indigo-500 to-indigo-600 text-white drop-shadow-md drop-shadow-indigo-300/60"
                             : "border-neutral-200 bg-white text-neutral-700 hover:border-indigo-200 hover:bg-indigo-50"
@@ -620,7 +617,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-xs uppercase tracking-widest text-white">
+                <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-sm uppercase tracking-widest text-white">
                   Smart slots
                 </div>
               </div>
@@ -628,7 +625,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
             </div>
             <div className="sm:mt-4 flex flex-wrap items-center justify-between">
               <div className="font-semibold text-neutral-900">Clinic Operations Board</div>
-              <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">Live Overview</span>
+              <span className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700">Live Overview</span>
             </div>
             <div className="mt-4 grid gap-3 grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-2">
               <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
@@ -678,24 +675,20 @@ export default function DoctorAppointmentSchedulingSoftware() {
         </div>
 
         <ScreenGate minWidth={768}>
-        {/* right: Image */}
-        <div className="relative">
-          <div className="rounded-xl border border-white bg-white p-3 drop-shadow-xl">
-            <Image
-              src="/grow-doctor-2.webp"
-              alt="Doctor reviewing clinic growth on portal dashboard"
-              width={600}
-              height={500}
-              priority={true}
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="w-full rounded-xl object-cover"
-            />
+          {/* right: Image */}
+          <div className="relative">
+            <div className="relative">
+              <Image
+                src="/grow-doctor-business.webp"
+                alt="Doctor reviewing clinic growth on portal dashboard"
+                width={600}
+                height={500}
+                priority={true}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="w-full rounded-xl object-cover"
+              />
+            </div>          
           </div>
-          <div className="absolute -bottom-4 right-4 hidden lg:block rounded-xl border border-emerald-100 bg-white px-4 py-3 drop-shadow-lg space-y-2 animate-float">
-            <div className="text-sm uppercase text-neutral-500">Monthly growth</div>
-            <div className="text-lg font-bold"><span className="text-emerald-600 text-3xl">+38%</span> appointments</div>
-          </div>
-        </div>
         </ScreenGate>
       </div>      
     </section>

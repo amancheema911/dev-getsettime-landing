@@ -57,7 +57,7 @@ export default function HelpCenterContent() {
           <div className="space-y-6">
             {categories.map((category) => (
               <div key={category}>
-                <div className="mb-2 text-xs font-semibold uppercase tracking-wider text-indigo-600">
+                <div className="mb-2 text-sm font-semibold uppercase tracking-wider text-indigo-600">
                   {category}
                 </div>
                 <ul className="space-y-1">
@@ -121,10 +121,10 @@ export default function HelpCenterContent() {
               className="scroll-mt-28 rounded-2xl border border-neutral-100 bg-white p-6 drop-shadow-sm sm:p-8"
             >
               <div className="mb-4 flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-700">
+                <span className="inline-flex items-center rounded-full bg-indigo-100 px-3 py-1 text-sm font-semibold text-indigo-700">
                   {section.category}
                 </span>
-                <span className="text-xs text-neutral-400">Guide {index + 1} of {helpSections.length}</span>
+                <span className="text-sm text-neutral-400">Guide {index + 1} of {helpSections.length}</span>
               </div>
 
               <h2 className="text-xl font-bold text-neutral-900 sm:text-2xl">{section.title}</h2>

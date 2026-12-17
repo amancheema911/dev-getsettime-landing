@@ -246,43 +246,33 @@ export function currencyForCountry(countryCode?: string | null): string {
   return getRegionalPricing(countryCode).currency;
 }
 
-/**
- * Plans API currency for this visitor.
- * USD, GBP, and EUR amounts live in `regionalPricing`, so those visitors still
- * load plan details with the INR catalog and never request those codes from the API.
- */
+/** Plans API currency for this visitor. Amounts for every tier come from the API. */
 export function plansRequestCurrency(region: RegionalPricing): string {
-  if (region.fromTable) return "INR";
   return region.currency || "INR";
 }
 
-/**
- * USD, GBP, and EUR amounts come only from `regionalPricing`.
- * INR and every other currency keep the plans API amounts, labeled in the visitor currency.
- */
-export function tiersForRegion(tiers: PricingTier[], region: RegionalPricing): PricingTier[] {
-  const priced = region.fromTable
-    ? applyRegionalPrices(tiers, region)
-    : tiers.map((tier) => ({ ...tier, currency: region.currency }));
-  return priced.map((tier) =>
-    tier.price === "Free" || tier.name === "Free" ? tier : { ...tier, taxLabel: region.taxLabel }
+function isFreeListedTier(tier: PricingTier) {
+  const amount = Number(tier.price);
+  return (
+    tier.price === "Free" ||
+    tier.name.trim().toLowerCase() === "free" ||
+    (Number.isFinite(amount) && amount <= 0)
   );
 }
 
-/** Apply regional prices onto base pricingTiers (Free stays Free). */
+/** Keep API plan amounts. Attach the visitor tax label on paid tiers. */
+export function tiersForRegion(tiers: PricingTier[], region: RegionalPricing): PricingTier[] {
+  return tiers.map((tier) =>
+    isFreeListedTier(tier)
+      ? { ...tier, price: "Free" }
+      : { ...tier, taxLabel: region.taxLabel }
+  );
+}
+
+/** @deprecated Plan amounts now come from the plans API. Kept for older callers. */
 export function applyRegionalPrices(
   tiers: PricingTier[],
   region: RegionalPricing
 ): PricingTier[] {
-  return tiers.map((tier) => {
-    if (tier.price === "Free" || tier.name === "Free") return tier;
-    const name = tier.name.toLowerCase();
-    if (name !== "starter" && name !== "professional" && name !== "enterprise") return tier;
-    return {
-      ...tier,
-      price: String(region.prices[name]),
-      currency: region.currency,
-      extraSeatPrice: region.extraSeat[name],
-    };
-  });
+  return tiersForRegion(tiers, region);
 }

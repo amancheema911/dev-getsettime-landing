@@ -14,11 +14,11 @@ export default function PricingHeroPreview() {
             <h2 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
               Manage &amp; Scale Your Bookings
             </h2>
-            <p className="text-xs font-medium text-slate-500">
+            <p className="text-sm font-medium text-slate-500">
               Plans &amp; billing / Overview
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 border border-indigo-100 text-[11px] font-semibold text-[#5B46F6] shadow-2xs">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/80 border border-indigo-100 text-xs font-semibold text-[#5B46F6] shadow-2xs">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             Sync
           </span>
@@ -67,7 +67,7 @@ export default function PricingHeroPreview() {
               </svg>
 
               <div className="relative z-10">
-                <div className="text-[11px] font-medium text-indigo-100/90 mb-0.5">
+                <div className="text-xs font-medium text-indigo-100/90 mb-0.5">
                   Active Plan Overview
                 </div>
                 <div className="flex items-center gap-1.5 mb-3">
@@ -88,7 +88,7 @@ export default function PricingHeroPreview() {
                   </svg>
                 </div>
 
-                <div className="text-[11px] text-indigo-100/90 mb-0.5">
+                <div className="text-xs text-indigo-100/90 mb-0.5">
                   Booking usage:
                 </div>
                 <div className="text-sm font-bold mb-2.5">
@@ -102,15 +102,15 @@ export default function PricingHeroPreview() {
                       style={{ width: "51%" }}
                     />
                   </div>
-                  <span className="text-[11px] font-semibold text-indigo-100">
+                  <span className="text-xs font-semibold text-indigo-100">
                     51%
                   </span>
                 </div>
-                <div className="text-[10px] text-indigo-200/80 mb-3">
+                <div className="text-xs text-indigo-200/80 mb-3">
                   Monthly allowance resets automatically
                 </div>
 
-                <span className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-white/35 bg-white/10 text-[11px] font-semibold text-white">
+                <span className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-white/35 bg-white/10 text-xs font-semibold text-white">
                   View invoices
                 </span>
               </div>
@@ -133,7 +133,7 @@ export default function PricingHeroPreview() {
                       d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
                     />
                   </svg>
-                  <span className="text-xs font-bold text-slate-900">
+                  <span className="text-sm font-bold text-slate-900">
                     Calendar
                   </span>
                 </div>
@@ -157,12 +157,12 @@ export default function PricingHeroPreview() {
 
               <div className="space-y-2.5">
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[11px] font-medium text-slate-500 w-14 shrink-0">
+                  <span className="text-xs font-medium text-slate-500 w-14 shrink-0">
                     10:00 AM
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
                   <div className="flex-1 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-emerald-50/80 border border-emerald-100/80">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
                       <span className="w-3.5 h-3.5 rounded-full bg-emerald-500 text-white flex items-center justify-center">
                         <svg
                           className="w-2.5 h-2.5"
@@ -211,12 +211,12 @@ export default function PricingHeroPreview() {
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[11px] font-medium text-slate-500 w-14 shrink-0">
+                  <span className="text-xs font-medium text-slate-500 w-14 shrink-0">
                     11:30 AM
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-500 shrink-0" />
                   <div className="flex-1 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-sky-50/80 border border-sky-100/80">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-700">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700">
                       <span className="w-3.5 h-3.5 rounded-full bg-sky-500 text-white flex items-center justify-center">
                         <svg
                           className="w-2.5 h-2.5"
@@ -265,12 +265,12 @@ export default function PricingHeroPreview() {
                 </div>
 
                 <div className="flex items-center gap-2.5">
-                  <span className="text-[11px] font-medium text-slate-500 w-14 shrink-0">
+                  <span className="text-xs font-medium text-slate-500 w-14 shrink-0">
                     12:30 PM
                   </span>
                   <span className="w-1.5 h-1.5 rounded-full bg-purple-500 shrink-0" />
                   <div className="flex-1 flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-purple-50/80 border border-purple-100/80">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-purple-700">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-700">
                       <span className="w-3.5 h-3.5 rounded-full bg-purple-500 text-white flex items-center justify-center">
                         <svg
                           className="w-2.5 h-2.5"
@@ -363,10 +363,10 @@ export default function PricingHeroPreview() {
               </div>
 
               <div className="animate-float-slow absolute left-0 top-12 z-20 flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_16px_36px_-8px_rgba(91,70,246,0.18),0_4px_12px_-2px_rgba(17,24,39,0.05)]">
-                <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-indigo-500 to-sky-400 text-white text-[10px] font-bold flex items-center justify-center shrink-0">NR</div>
+                <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-indigo-500 to-sky-400 text-white text-xs font-bold flex items-center justify-center shrink-0">NR</div>
                 <div className="space-y-1">
-                  <div className="text-xs">Booking Status</div>
-                  <div className="text-xs font-semibold text-emerald-700">Confirmed</div>
+                  <div className="text-sm">Booking Status</div>
+                  <div className="text-sm font-semibold text-emerald-700">Confirmed</div>
                 </div>
               </div>
 
@@ -388,7 +388,7 @@ export default function PricingHeroPreview() {
                   </svg>
                 </span>
                 <div className="space-y-1">
-                  <div className="text-xs">Team Sync</div>
+                  <div className="text-sm">Team Sync</div>
                 </div>
               </div>
 
@@ -400,10 +400,10 @@ export default function PricingHeroPreview() {
             <div className="bg-white/95 backdrop-blur-md rounded-2xl p-4 border border-white shadow-[0_16px_36px_-8px_rgba(91,70,246,0.18),0_4px_12px_-2px_rgba(17,24,39,0.05)]">
               <div className="flex items-start justify-between mb-1">
                 <div>
-                  <div className="text-[11px] font-semibold text-slate-600">Booking Velocity</div>
+                  <div className="text-xs font-semibold text-slate-600">Booking Velocity</div>
                   <div className="text-xl sm:text-2xl font-extrabold text-[#5B46F6] tracking-tight">+42%</div>
                 </div>
-                <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">↑ Growth</span>
+                <span className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">↑ Growth</span>
               </div>
 
               <svg

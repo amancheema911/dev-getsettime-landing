@@ -233,7 +233,7 @@ export default function Home() {
                     <span className={`mb-3 flex h-11 w-11 items-center justify-center rounded-xl [&_svg]:h-5 [&_svg]:w-5 ${tones[index % tones.length]}`}>
                       {item.icon}
                     </span>
-                    <span className="block text-sm font-semibold leading-tight text-neutral-900">{item.label}</span>
+                    <span className="block text-base font-semibold leading-tight text-neutral-900">{item.label}</span>
                   </Link>
                 </li>
               );
@@ -262,11 +262,7 @@ export default function Home() {
                 <Heading
                   badge="WhatsApp automation"
                   title="Instant Confirmation, Reminder Via WhatsApp"                  
-                  description={
-                    <>
-                      Nowadays, WhatsApp is one of the most reliable apps for community communication. GetSetTime's built-in feature lets you communicate easily.  Whether you need to send booking confirmations, appointment reminders, or follow-ups.
-                    </>
-                  }
+                  description="Nowadays, WhatsApp is one of the most reliable apps for community communication. GetSetTime's built-in feature lets you communicate easily.  Whether you need to send booking confirmations, appointment reminders, or follow-ups."
                 />
                 <div className="grid sm:grid-cols-2">
                   {whatsappFeatures.map((item) => (
@@ -306,7 +302,7 @@ export default function Home() {
                           <p>Hi Nora, this is a reminder for your<br/> Consultation with Dr. Sharma <strong>Tomorrow at 4:00 PM</strong> <br/>Reply to confirm or reschedule.</p>
                           {/* <div className="mt-1 rounded-xl bg-neutral-100 p-2">
                             <p className="text-sm text-neutral-600">Need to reschedule? Tap below</p>
-                            <span className="inline-flex items-center rounded-md bg-white px-2 py-1 text-xs font-medium text-indigo-600 drop-shadow-sm">Manage booking</span>
+                            <span className="inline-flex items-center rounded-md bg-white px-2 py-1 text-sm font-medium text-indigo-600 drop-shadow-sm">Manage booking</span>
                           </div> */}
                         </div>
                       </div>
@@ -358,23 +354,20 @@ export default function Home() {
                 badge="Public Booking Page"
                 title="Let customers book without calling you"
                 description="Make yourself or your business easy to find so customers can reach you quickly. Then your booking link becomes important; make sure it's available. An easy way is to share it on your social media pages, website, and GBP."
-                headingTag="h3"
+                headingTag="h2"
               />
               <div className="space-y-3 pt-1">
                 {BOOKING_STEPS.map((step) => (
                 <div key={step.number} className="flex items-center gap-3.5 rounded-2xl border border-slate-200/85 bg-white/90 p-3.5 shadow-2xs transition-colors hover:border-[#5B5DFE]/30 hover:bg-white">
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#5B5DFE]/10 text-[#5B5DFE]">
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
                     {step.icon}
                     </div>
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
-                          <h3 className="text-sm font-bold text-slate-900">{step.title}</h3>
-                          <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#5B5DFE]">{step.number}</span>
+                          <p>{step.title}</p>
+                          <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-2.5 text-xs font-bold tracking-wide text-indigo-600">{step.number}</span>
                       </div>
-                      {/* <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-[13px]">
-                          {step.description}
-                      </p> */}
                     </div>
                 </div>
                 ))}

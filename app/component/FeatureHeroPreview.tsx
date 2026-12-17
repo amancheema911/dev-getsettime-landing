@@ -279,13 +279,13 @@ export default function FeatureHeroPreview() {
                 </div>
 
                 <div className="flex items-center gap-2">
-                    <span className="hidden text-xs font-bold text-slate-700 @min-[680px]:inline">September 2026</span>                    
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-[#211551] text-[10px] font-bold text-white">ZB</span>
+                    <span className="hidden text-sm font-bold text-slate-700 @min-[680px]:inline">September 2026</span>                    
+                    <span className="flex h-7 w-7 items-center justify-center rounded-full border border-slate-200 bg-[#211551] text-xs font-bold text-white">ZB</span>
                 </div>
                 </div>
 
                 <div className="bg-white p-3 sm:p-4">
-                <div className="hidden grid-cols-5 gap-1.5 border-b border-slate-100 pb-2 text-[11px] font-semibold tracking-wider text-slate-400 uppercase @min-[560px]:grid @min-[760px]:grid-cols-6 @min-[760px]:gap-2">
+                <div className="hidden grid-cols-5 gap-1.5 border-b border-slate-100 pb-2 text-xs font-semibold tracking-wider text-slate-400 uppercase @min-[560px]:grid @min-[760px]:grid-cols-6 @min-[760px]:gap-2">
                     <div>Mon</div>
                     <div>Tue</div>
                     <div>Wed</div>
@@ -307,27 +307,27 @@ export default function FeatureHeroPreview() {
                         }`}
                         >
                         <div className="mb-1.5 flex items-center justify-between">
-                            <span className={active ? "rounded bg-[#E2D8FF]/70 px-1.5 py-0.5 text-xs font-bold text-[#5032C9]" : "text-xs font-semibold text-slate-600"}>
+                            <span className={active ? "rounded bg-[#E2D8FF]/70 px-1.5 py-0.5 text-sm font-bold text-[#5032C9]" : "text-sm font-semibold text-slate-600"}>
                             {cell.day}
-                            <span className="ml-1 text-[10px] font-semibold uppercase @min-[560px]:hidden">{cell.weekday}</span>
+                            <span className="ml-1 text-xs font-semibold uppercase @min-[560px]:hidden">{cell.weekday}</span>
                             </span>
                             {active ? <span className="h-1.5 w-1.5 rounded-full bg-[#6544E8]" /> : null}
                         </div>
                         <div className="space-y-2">
                             {cell.events.map((event) => (
-                            <div key={event.label} className={`rounded border-l-2 px-1.5 py-1 text-[10px] ${event.box}`}>
+                            <div key={event.label} className={`rounded border-l-2 px-1.5 py-1 text-xs ${event.box}`}>
                                 <div className={`truncate font-bold ${event.title}`}>{event.time}</div>
                                 <div className={`truncate ${event.detail}`}>{event.label}</div>
                             </div>
                             ))}
                             {cell.booked ? (
-                            <div className="animate-fade-in rounded bg-[#6544E8] px-1.5 py-1 text-[10px] text-white shadow-sm">
+                            <div className="animate-fade-in rounded bg-[#6544E8] px-1.5 py-1 text-xs text-white shadow-sm">
                                 <div className="truncate font-bold">{selectedTime.toUpperCase()}</div>
                                 <div className="truncate text-[#E2D8FF]">Booked • You</div>
                             </div>
                             ) : null}
                             {cell.open ? (
-                            <div className="flex h-12 items-center justify-center rounded-lg border border-dashed border-slate-200 text-[10px] text-slate-400 transition-colors group-hover:border-[#E2D8FF] group-hover:text-[#6544E8]">
+                            <div className="flex h-12 items-center justify-center rounded-lg border border-dashed border-slate-200 text-xs text-slate-400 transition-colors group-hover:border-[#E2D8FF] group-hover:text-[#6544E8]">
                                 + Open
                             </div>
                             ) : null}
@@ -337,7 +337,7 @@ export default function FeatureHeroPreview() {
                     })}
                 </div>
 
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 text-xs text-slate-500">
                     <div className="flex items-center gap-3">
                     <span className="inline-flex items-center gap-1 rounded-md bg-emerald-50 px-2 py-0.5 font-medium text-emerald-700">
                         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -356,10 +356,10 @@ export default function FeatureHeroPreview() {
             <div className="relative z-20 mt-4 w-full rounded-2xl border border-[#EFEAFF] bg-white/95 p-4 shadow-[0_24px_48px_-12px_rgba(33,21,81,0.16),0_4px_16px_-4px_rgba(33,21,81,0.08)] backdrop-blur-xl @min-[520px]:absolute @min-[520px]:bottom-3 @min-[520px]:left-0 @min-[520px]:mt-0 @min-[520px]:w-[46%] @min-[520px]:max-w-64 @min-[880px]:bottom-5 @min-[880px]:w-64">
                 <div className="mb-2.5 flex items-center justify-between">
                 <div>
-                    <h3 className="text-xs font-bold text-slate-900">Available Slots</h3>
-                    <div className="text-[11px] text-slate-500">{selectedWeekday}, Sep {selectedDay} • 30 mins</div>
+                    <h3 className="text-sm font-bold text-slate-900">Available Slots</h3>
+                    <div className="text-xs text-slate-500">{selectedWeekday}, Sep {selectedDay} • 30 mins</div>
                 </div>
-                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">IST</span>
+                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">IST</span>
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                 {timeSlots.map((slot) => {
@@ -369,7 +369,7 @@ export default function FeatureHeroPreview() {
                         key={slot}
                         type="button"
                         onClick={() => selectTimeSlot(slot)}
-                        className={`rounded-xl border px-2.5 py-2 text-xs transition-all ${
+                        className={`rounded-xl border px-2.5 py-2 text-sm transition-all ${
                         active ? "border-[#6544E8] bg-[#6544E8] font-bold text-white shadow-sm" : "border-slate-200 font-semibold text-slate-700 hover:border-[#7C5DFA] hover:bg-[#F8F6FF]"
                         }`}
                     >
@@ -379,37 +379,37 @@ export default function FeatureHeroPreview() {
                 })}
                 </div>
                 <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
-                <span className="text-[11px] text-slate-500">Selected: <strong className="text-slate-800">Sep {selectedDay}, {selectedTime}</strong></span>
+                <span className="text-xs text-slate-500">Selected: <strong className="text-slate-800">Sep {selectedDay}, {selectedTime}</strong></span>
                 </div>
             </div>
 
             <div className="relative z-20 mt-4 w-full rounded-[1.75rem] border-4 border-slate-800 bg-slate-900 p-3.5 text-white shadow-[0_24px_48px_-12px_rgba(33,21,81,0.16),0_4px_16px_-4px_rgba(33,21,81,0.08)] @min-[520px]:absolute @min-[520px]:top-14 @min-[520px]:right-0 @min-[520px]:mt-0 @min-[520px]:w-[42%] @min-[520px]:max-w-60 @min-[880px]:top-16 @min-[880px]:w-64 @min-[880px]:max-w-none">
                 <div className="flex items-center justify-between border-b border-slate-800 px-1 pb-2.5">
                 <div>
-                    <span className="text-[10px] font-semibold tracking-wider text-[#C4B5FD] uppercase">Mobile App</span>
-                    <h4 className="text-xs font-bold text-white">My Appointments</h4>
+                    <span className="text-xs font-semibold tracking-wider text-[#C4B5FD] uppercase">Mobile App</span>
+                    <h4 className="text-sm font-bold text-white">My Appointments</h4>
                 </div>
-                <span className="rounded-full bg-[#6544E8] px-2 py-0.5 text-[10px] font-bold text-white">10</span>
+                <span className="rounded-full bg-[#6544E8] px-2 py-0.5 text-xs font-bold text-white">10</span>
                 </div>
                 <div className="mt-2.5 space-y-2">
                 <div className="rounded-xl bg-white p-2.5 text-slate-900 shadow-sm">
-                    <div className="mb-0.5 flex items-center justify-between text-[10px] text-slate-500">
+                    <div className="mb-0.5 flex items-center justify-between text-xs text-slate-500">
                     <span className="font-semibold text-[#5032C9]">{selectedTime.toUpperCase()} • Sep {selectedDay}</span>
                     <span className="rounded bg-emerald-100 px-1.5 py-0.5 font-bold text-emerald-800">FREE</span>
                     </div>
-                    <p className="text-xs font-bold text-slate-900">John Smith</p>
-                    <div className="mt-1 flex items-center justify-between text-[10px] text-slate-500">
+                    <p className="text-sm font-bold text-slate-900">John Smith</p>
+                    <div className="mt-1 flex items-center justify-between text-xs text-slate-500">
                     <span className="flex items-center gap-1"><Icon name="briefcase" className="h-3 w-3 text-[#6544E8]" /> Tax Planning</span>
                     <span>30 mins</span>
                     </div>
                 </div>
                 <div className="rounded-xl border border-slate-700/80 bg-slate-800/90 p-2.5 text-white">
-                    <div className="mb-0.5 flex items-center justify-between text-[10px] text-slate-400">
+                    <div className="mb-0.5 flex items-center justify-between text-xs text-slate-400">
                     <span>02:00 PM - 02:45 PM</span>
                     <span className="rounded bg-amber-400/20 px-1.5 py-0.5 font-bold text-amber-300">$100 PAID</span>
                     </div>
-                    <p className="text-xs font-bold text-white">Isabella Chen</p>
-                    <div className="mt-1 flex items-center justify-between text-[10px] text-slate-400">
+                    <p className="text-sm font-bold text-white">Isabella Chen</p>
+                    <div className="mt-1 flex items-center justify-between text-xs text-slate-400">
                     <span className="flex items-center gap-1"><Icon name="video" className="h-3 w-3 text-sky-400" /> Strategy Call</span>
                     <span>45 mins</span>
                     </div>
@@ -418,7 +418,7 @@ export default function FeatureHeroPreview() {
             </div>
 
             <div className="relative z-30 mx-auto mt-4 flex w-fit max-w-full flex-col items-center rounded-2xl border border-[#EFEAFF] bg-white/95 p-3 shadow-[0_24px_48px_-12px_rgba(33,21,81,0.16),0_4px_16px_-4px_rgba(33,21,81,0.08)] backdrop-blur-xl @min-[520px]:absolute @min-[520px]:right-0 @min-[520px]:bottom-3 @min-[520px]:left-auto @min-[520px]:mt-0 @min-[880px]:bottom-5 @min-[880px]:left-1/2 @min-[880px]:right-auto @min-[880px]:-translate-x-1/2">
-                <span className="mb-2 text-[11px] font-bold text-slate-700">September 2026</span>
+                <span className="mb-2 text-xs font-bold text-slate-700">September 2026</span>
                 <div className="flex items-center gap-1.5">
                 <button type="button" onClick={() => cycleQuickDate(-1)} aria-label="Previous day" className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700">
                     <Icon name="chevron-left" className="h-4 w-4" />
@@ -434,8 +434,8 @@ export default function FeatureHeroPreview() {
                         active ? "scale-105 bg-[#6544E8] text-white shadow-sm" : "border border-slate-200/80 bg-slate-50 text-slate-700 hover:bg-[#F8F6FF]"
                         }`}
                     >
-                        <span className={`text-xs leading-tight ${active ? "font-extrabold" : "font-bold"}`}>{date.day}</span>
-                        <span className={`text-[10px] ${active ? "font-medium opacity-90" : "text-slate-500"}`}>{date.weekday}</span>
+                        <span className={`text-sm leading-tight ${active ? "font-extrabold" : "font-bold"}`}>{date.day}</span>
+                        <span className={`text-xs ${active ? "font-medium opacity-90" : "text-slate-500"}`}>{date.weekday}</span>
                     </button>
                     );
                 })}

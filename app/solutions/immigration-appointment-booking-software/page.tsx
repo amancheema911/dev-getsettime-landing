@@ -209,7 +209,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                   href={`${REGISTER_GOOGLE_URL}`}
                   target="_blank"
                   aria-label="Sign up with Google"
-                  className="bg-indigo-600 text-white text-xs sm:text-sm px-4 py-3 rounded-xl flex items-center justify-center gap-3"
+                  className="bg-indigo-600 text-white text-sm sm:text-sm px-4 py-3 rounded-xl flex items-center justify-center gap-3"
                 >
                   <svg viewBox="0 0 48 48" className="w-5 h-5 sm:w-6 sm:h-6 inline-block rounded-sm bg-white p-1">
                     <g>
@@ -224,7 +224,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                 <Link
                   href={`${REGISTER_URL}`}
                   aria-label="Get Started for Free - Immigration Appointment Booking Software"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-xs sm:text-sm text-white drop-shadow-lg transition"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm sm:text-sm text-white drop-shadow-lg transition"
                 >
                   Get Started for Free
                 </Link>
@@ -241,7 +241,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                       </span>
                       <div className="text-lg font-bold text-neutral-900">{stat.value}</div>
                     </div>
-                    <div className="text-xs font-semibold text-neutral-800">{stat.label}</div>
+                    <div className="text-sm font-semibold text-neutral-800">{stat.label}</div>
                   </div>
                 ))}
               </div>
@@ -268,7 +268,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                     </div>
                     <div className="flex items-center gap-1.5 sm:gap-2">
                         <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-green-600 animate-pulse"></div>
-                        <span className="text-[10px] sm:text-xs font-medium text-neutral-700">LIVE</span>
+                        <span className="text-xs sm:text-sm font-medium text-neutral-700">LIVE</span>
                     </div>
                 </div>
 
@@ -276,12 +276,12 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                   {/* Firm header + show-up KPI */}
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-[10px] font-bold text-white shadow-md shadow-indigo-500/30">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-xs font-bold text-white shadow-md shadow-indigo-500/30">
                         IP
                       </span>
                       <div className="min-w-0">
                         <div className="truncate text-sm font-bold tracking-tight text-neutral-900 sm:text-base">Immigration Partners</div>
-                        <div className="text-[10px] text-neutral-500">8 appointments · 3 consultants · Office A</div>
+                        <div className="text-xs text-neutral-500">8 appointments · 3 consultants · Office A</div>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
@@ -360,9 +360,9 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                           </div>
                           <div className="mt-1.5 flex items-baseline gap-1">
                             <span className="text-lg font-black tabular-nums leading-none text-neutral-900 sm:text-xl">{kpi.value}</span>
-                            <span className="text-[9px] font-medium text-neutral-400">{kpi.sub}</span>
+                            <span className="text-xs font-medium text-neutral-400">{kpi.sub}</span>
                           </div>
-                          <div className="mt-0.5 text-[9px] font-bold uppercase tracking-wide text-neutral-500">{kpi.label}</div>
+                          <div className="mt-0.5 text-xs font-bold uppercase tracking-wide text-neutral-500">{kpi.label}</div>
                           <div className={`mt-0.5 truncate text-[8px] font-semibold ${kpi.deltaClass}`}>{kpi.delta}</div>
                         </div>
                       ))}
@@ -380,11 +380,11 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                             </svg>
                           </span>
                           <div>
-                            <div className="text-[11px] font-bold text-neutral-900">Today&apos;s cases</div>
-                            <div className="text-[9px] text-neutral-500">Next 4 hours</div>
+                            <div className="text-xs font-bold text-neutral-900">Today&apos;s cases</div>
+                            <div className="text-xs text-neutral-500">Next 4 hours</div>
                           </div>
                         </div>
-                        <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">Now 09:40</span>
+                        <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">Now 09:40</span>
                       </div>
 
                       <div className="space-y-2">
@@ -438,14 +438,14 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                             )}
                             <div className="flex items-start gap-2.5">
                               <div className={`flex w-11 shrink-0 flex-col items-center justify-center rounded-lg bg-gradient-to-br ${row.tone} py-1.5 text-white shadow-sm`}>
-                                <span className="text-[9px] font-bold tabular-nums leading-none">{row.time}</span>
+                                <span className="text-xs font-bold tabular-nums leading-none">{row.time}</span>
                                 {row.live && <span className="mt-0.5 text-[7px] font-bold uppercase opacity-90">Live</span>}
                               </div>
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-start justify-between gap-2">
                                   <div className="min-w-0">
-                                    <div className="truncate text-xs font-bold text-neutral-900">{row.title}</div>
-                                    <div className="truncate text-[10px] text-neutral-500">{row.client} · {row.who}</div>
+                                    <div className="truncate text-sm font-bold text-neutral-900">{row.title}</div>
+                                    <div className="truncate text-xs text-neutral-500">{row.client} · {row.who}</div>
                                   </div>
                                   <span className={`shrink-0 rounded-full px-1.5 py-0.5 text-[8px] font-semibold ${row.badge}`}>{row.status}</span>
                                 </div>
@@ -453,7 +453,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                                   <div className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-neutral-100">
                                     <div className={`h-full rounded-full bg-gradient-to-r ${row.tone}`} style={{ width: `${row.docs}%` }} />
                                   </div>
-                                  <span className="shrink-0 text-[9px] font-bold tabular-nums text-neutral-500">{row.docs}%</span>
+                                  <span className="shrink-0 text-xs font-bold tabular-nums text-neutral-500">{row.docs}%</span>
                                 </div>
                               </div>
                             </div>
@@ -466,8 +466,8 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                     <div className="space-y-2.5">
                       <div className="rounded-2xl border border-neutral-100/80 bg-white p-3 shadow-sm">
                         <div className="mb-2 flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">Consultants</span>
-                          <span className="text-[9px] font-semibold text-emerald-600">1 free</span>
+                          <span className="text-xs font-bold uppercase tracking-wide text-neutral-500">Consultants</span>
+                          <span className="text-xs font-semibold text-emerald-600">1 free</span>
                         </div>
                         <div className="space-y-2">
                           {[
@@ -480,10 +480,10 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                                 {c.initials}
                               </span>
                               <div className="min-w-0 flex-1">
-                                <div className="truncate text-[10px] font-bold text-neutral-800">{c.name}</div>
+                                <div className="truncate text-xs font-bold text-neutral-800">{c.name}</div>
                                 <div className="truncate text-[8px] text-neutral-400">{c.role}</div>
                               </div>
-                              <span className={`shrink-0 text-[9px] font-semibold ${c.statusColor}`}>{c.status}</span>
+                              <span className={`shrink-0 text-xs font-semibold ${c.statusColor}`}>{c.status}</span>
                             </div>
                           ))}
                         </div>
@@ -491,8 +491,8 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
 
                       <div className="rounded-2xl border border-neutral-100/80 bg-white p-3 shadow-sm">
                         <div className="mb-2 flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">Bookings</span>
-                          <span className="text-[9px] font-semibold text-emerald-600">+18%</span>
+                          <span className="text-xs font-bold uppercase tracking-wide text-neutral-500">Bookings</span>
+                          <span className="text-xs font-semibold text-emerald-600">+18%</span>
                         </div>
                         <div className="flex h-14 items-end gap-1">
                           {[36, 52, 40, 68, 48, 88, 62].map((h, i) => (
@@ -512,9 +512,9 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
 
                       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-neutral-900 via-slate-900 to-indigo-950 p-3 text-white shadow-lg">
                         <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-emerald-400/20 blur-xl" aria-hidden />
-                        <div className="relative text-[9px] font-semibold uppercase tracking-widest text-neutral-400">Next open slot</div>
+                        <div className="relative text-xs font-semibold uppercase tracking-widest text-neutral-400">Next open slot</div>
                         <div className="relative mt-1 text-sm font-bold">Today · 3:30 PM</div>
-                        <div className="relative mt-0.5 text-[10px] text-neutral-400">Visa Renewal · 30 min</div>
+                        <div className="relative mt-0.5 text-xs text-neutral-400">Visa Renewal · 30 min</div>
                       </div>
                     </div>
                   </div>
@@ -571,13 +571,13 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                       </linearGradient>
                     </defs>
                   </svg>
-                  <span className="absolute text-[10px] font-bold text-indigo-700">1/3</span>
+                  <span className="absolute text-xs font-bold text-indigo-700">1/3</span>
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-bold text-neutral-900">Immigration Partners</div>
-                  <div className="text-[10px] font-medium text-indigo-500">Choosing a case type…</div>
+                  <div className="text-xs font-medium text-indigo-500">Choosing a case type…</div>
                 </div>
-                <span className="hidden shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-semibold text-emerald-700 sm:flex">
+                <span className="hidden shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700 sm:flex">
                   <span className="relative flex h-1.5 w-1.5">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                     <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -589,7 +589,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
               <div className="relative space-y-4 p-4 sm:p-5">
                 {/* Case type — scrollable pill selector */}
                 <div>
-                  <div className="mb-2 flex items-center justify-between text-[10px] font-bold uppercase tracking-wide text-neutral-500">
+                  <div className="mb-2 flex items-center justify-between text-xs font-bold uppercase tracking-wide text-neutral-500">
                     <span>Select a case type</span>
                     <span className="text-neutral-400">3 available</span>
                   </div>
@@ -602,7 +602,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                     ].map((c) => (
                       <span
                         key={c.short}
-                        className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[10px] font-semibold transition ${
+                        className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                           c.selected ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/30" : "border border-neutral-200 text-neutral-500"
                         }`}
                       >
@@ -622,19 +622,19 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                       </svg>
                     </span>
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-xs font-bold text-neutral-900">Green Card Interview Prep</div>
-                      <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-neutral-500">
+                      <div className="truncate text-sm font-bold text-neutral-900">Green Card Interview Prep</div>
+                      <div className="mt-0.5 flex items-center gap-1.5 text-xs text-neutral-500">
                         <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-indigo-600 text-[7px] font-bold text-white">SK</span>
                         Sarah Kim · 60 min
       </div>
                     </div>
-                    <span className="shrink-0 rounded-full bg-white px-2 py-1 text-[9px] font-bold text-indigo-600 shadow-sm">$140</span>
+                    <span className="shrink-0 rounded-full bg-white px-2 py-1 text-xs font-bold text-indigo-600 shadow-sm">$140</span>
                   </div>
                 </div>
 
                 {/* Date strip + time slots */}
                 <div>
-                  <div className="mb-2 text-[10px] font-bold uppercase tracking-wide text-neutral-500">Pick a date &amp; time</div>
+                  <div className="mb-2 text-xs font-bold uppercase tracking-wide text-neutral-500">Pick a date &amp; time</div>
                   <div className="flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {[
                       { wd: "Tue", day: 19, disabled: true },
@@ -662,8 +662,8 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
         </div>
 
                   <div className="mt-2.5 flex items-center justify-between">
-                    <span className="text-[10px] font-semibold text-neutral-500">Available on Thu, Mar 21</span>
-                    <span className="text-[9px] font-semibold text-emerald-600">3 open</span>
+                    <span className="text-xs font-semibold text-neutral-500">Available on Thu, Mar 21</span>
+                    <span className="text-xs font-semibold text-emerald-600">3 open</span>
             </div>
                   <div className="mt-1.5 flex gap-1.5 overflow-x-auto pb-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                     {[
@@ -675,7 +675,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                     ].map((s) => (
                       <span
                         key={s.t}
-                        className={`flex shrink-0 items-center justify-center gap-1 rounded-full px-3 py-1.5 text-[10px] font-semibold transition ${
+                        className={`flex shrink-0 items-center justify-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
                           s.selected
                             ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-500/30"
                             : s.available
@@ -702,8 +702,8 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                     </svg>
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="text-[11px] font-semibold text-neutral-900">passport_scan.pdf</div>
-                    <div className="text-[9px] text-neutral-500">Uploaded · 2.4 MB</div>
+                    <div className="text-xs font-semibold text-neutral-900">passport_scan.pdf</div>
+                    <div className="text-xs text-neutral-500">Uploaded · 2.4 MB</div>
                   </div>
                   <svg className="h-4 w-4 shrink-0 text-emerald-500" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -793,7 +793,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                       </svg>
                     </span>
                     <div className="text-sm font-bold text-neutral-900">{item.title}</div>
-                    <p className="mt-1 text-xs leading-relaxed text-neutral-600">{item.text}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-neutral-600">{item.text}</p>
                   </div>
                 ))}
               </div>
@@ -806,7 +806,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
               <div className="relative flex overflow-hidden rounded-[24px] border border-white/60 bg-white/95 shadow-[0_28px_70px_-16px_rgba(79,70,229,0.24)] ring-1 ring-indigo-100/80 backdrop-blur-xl">
                 {/* Mini sidebar rail */}
                 <div className="hidden w-12 shrink-0 flex-col items-center gap-3 border-r border-neutral-100 bg-gradient-to-b from-slate-50 to-white py-4 sm:flex">
-                  <span className="mb-1 flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-[9px] font-bold text-white shadow-md shadow-indigo-500/30">DI</span>
+                  <span className="mb-1 flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-xs font-bold text-white shadow-md shadow-indigo-500/30">DI</span>
                   {[
                     { active: true, d: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1" },
                     { active: false, d: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" },
@@ -831,7 +831,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                   <div className="flex items-center justify-between gap-3 border-b border-neutral-100 px-4 py-3 sm:px-5">
                     <div className="min-w-0">
                       <div className="truncate text-sm font-bold text-neutral-900">Firm ops · Week view</div>
-                      <div className="mt-0.5 flex items-center gap-1.5 text-[10px] text-neutral-500">
+                      <div className="mt-0.5 flex items-center gap-1.5 text-xs text-neutral-500">
                         <span className="relative flex h-1.5 w-1.5">
                           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                           <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -840,7 +840,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                      <span className="hidden rounded-lg border border-neutral-100 bg-white px-2 py-1 text-[10px] font-semibold text-neutral-600 sm:inline">Office A + B</span>
+                      <span className="hidden rounded-lg border border-neutral-100 bg-white px-2 py-1 text-xs font-semibold text-neutral-600 sm:inline">Office A + B</span>
                       <span className="rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 px-2.5 py-1.5 text-center text-white shadow-md shadow-indigo-500/25">
                         <div className="text-[8px] font-semibold uppercase tracking-wide opacity-90">Show-up</div>
                         <div className="text-lg font-black leading-none">96%</div>
@@ -877,7 +877,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                         ].map((day) => (
                           <div key={day.n} className={`px-1.5 py-2 text-center ${day.today ? "bg-indigo-50/80" : ""}`}>
                             <div className={`text-[8px] font-semibold uppercase ${day.today ? "text-indigo-500" : "text-neutral-400"}`}>{day.d}</div>
-                            <div className={`mx-auto mt-0.5 flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold ${day.today ? "bg-indigo-600 text-white shadow-sm shadow-indigo-500/30" : "text-neutral-700"}`}>
+                            <div className={`mx-auto mt-0.5 flex h-6 w-6 items-center justify-center rounded-full text-xs font-bold ${day.today ? "bg-indigo-600 text-white shadow-sm shadow-indigo-500/30" : "text-neutral-700"}`}>
                               {day.n}
                             </div>
                           </div>
@@ -911,7 +911,7 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                                   <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-white" />
                                 )}
                                 <div className="text-[8px] font-bold opacity-80">{block.t}</div>
-                                <div className="truncate text-[9px] font-semibold leading-tight">{block.label}</div>
+                                <div className="truncate text-xs font-semibold leading-tight">{block.label}</div>
                               </div>
                             ))}
                           </div>
@@ -923,8 +923,8 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                     <div className="grid gap-2.5 sm:grid-cols-[1.1fr_0.9fr]">
                       <div className="rounded-2xl border border-neutral-100 bg-white p-2.5 shadow-sm">
                         <div className="mb-2 flex items-center justify-between">
-                          <span className="text-[9px] font-bold uppercase tracking-wide text-neutral-400">Consultants</span>
-                          <span className="text-[9px] font-semibold text-emerald-600">2 available</span>
+                          <span className="text-xs font-bold uppercase tracking-wide text-neutral-400">Consultants</span>
+                          <span className="text-xs font-semibold text-emerald-600">2 available</span>
                         </div>
                         <div className="flex gap-2">
                           {[
@@ -933,10 +933,10 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                             { initials: "MD", name: "Maria", status: "Busy", color: "from-indigo-500 to-sky-600", ring: "ring-indigo-100" },
                           ].map((c) => (
                             <div key={c.initials} className={`flex flex-1 flex-col items-center gap-1 rounded-xl border border-neutral-50 bg-slate-50/60 px-1.5 py-2 ring-1 ${c.ring}`}>
-                              <span className={`flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br ${c.color} text-[9px] font-bold text-white shadow-sm`}>
+                              <span className={`flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br ${c.color} text-xs font-bold text-white shadow-sm`}>
                                 {c.initials}
                               </span>
-                              <span className="text-[9px] font-bold text-neutral-800">{c.name}</span>
+                              <span className="text-xs font-bold text-neutral-800">{c.name}</span>
                               <span className={`text-[8px] font-semibold ${c.status === "Live" ? "text-violet-600" : c.status === "Free" ? "text-emerald-600" : "text-amber-600"}`}>
                                 {c.status}
                               </span>
@@ -948,14 +948,14 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                       <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-neutral-900 via-slate-900 to-indigo-950 p-3 text-white shadow-lg">
                         <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-emerald-400/20 blur-xl" aria-hidden />
                         <div className="relative">
-                          <div className="flex items-center gap-1.5 text-[9px] font-semibold uppercase tracking-widest text-emerald-300">
+                          <div className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-emerald-300">
                             <svg className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24" aria-hidden>
                               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                             </svg>
                             Conflict cleared
                           </div>
-                          <div className="mt-1.5 text-xs font-bold leading-snug">Sarah &amp; James no longer overlap at 11:00</div>
-                          <div className="mt-2 flex items-center justify-between text-[9px] text-neutral-400">
+                          <div className="mt-1.5 text-sm font-bold leading-snug">Sarah &amp; James no longer overlap at 11:00</div>
+                          <div className="mt-2 flex items-center justify-between text-xs text-neutral-400">
                             <span>Auto-resolved · 2m ago</span>
                             <span className="font-bold text-indigo-300">82% full</span>
                           </div>
@@ -1002,8 +1002,8 @@ export default function ImmigrationAppointmentBookingSoftwarePage() {
                 {growthRoadmap.map((item) => (
                   <div key={item.phase} className="rounded-2xl border border-slate-100 bg-white p-4 drop-shadow-sm">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-indigo-700">{item.phase}</span>
-                      <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">{item.metric}</span>
+                      <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-indigo-700">{item.phase}</span>
+                      <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">{item.metric}</span>
                     </div>
                     <h3 className="mt-2 text-base font-bold text-neutral-900">{item.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-neutral-600">{item.detail}</p>

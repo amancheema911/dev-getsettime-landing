@@ -178,7 +178,7 @@ export default function GymAppointmentBookingSoftwarePage() {
                   href={`${REGISTER_GOOGLE_URL}`}
                   target="_blank"
                   aria-label="Sign up with Google"
-                  className="bg-indigo-600 text-white text-xs sm:text-sm px-4 py-3 rounded-xl flex items-center justify-center gap-3"
+                  className="bg-indigo-600 text-white text-sm sm:text-sm px-4 py-3 rounded-xl flex items-center justify-center gap-3"
                 >
                   <svg viewBox="0 0 48 48" className="w-5 h-5 sm:w-6 sm:h-6 inline-block rounded-sm bg-white p-1">
                     <g>
@@ -193,7 +193,7 @@ export default function GymAppointmentBookingSoftwarePage() {
                 <Link
                   href={`${REGISTER_URL}`}
                   aria-label="Get Started for Free - Gym Scheduling Software"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-xs sm:text-sm text-white drop-shadow-lg transition"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm sm:text-sm text-white drop-shadow-lg transition"
                 >
                   Get Started for Free
                 </Link>
@@ -214,10 +214,10 @@ export default function GymAppointmentBookingSoftwarePage() {
                       </span>
                       <div>
                         <div className="text-lg font-bold text-neutral-900">{stat.value}</div>
-                        <div className="text-xs font-semibold text-neutral-800">{stat.label}</div>
+                        <div className="text-sm font-semibold text-neutral-800">{stat.label}</div>
                       </div>
                     </div>
-                    <div className="text-xs text-neutral-500">{stat.hint}</div>
+                    <div className="text-sm text-neutral-500">{stat.hint}</div>
                   </div>
                 ))}
               </div>
@@ -243,7 +243,7 @@ export default function GymAppointmentBookingSoftwarePage() {
                     </div>
                     <div className="flex items-center gap-1.5 sm:gap-2">
                         <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-green-600 animate-pulse"></div>
-                        <span className="text-[10px] sm:text-xs font-medium text-neutral-700">LIVE</span>
+                        <span className="text-xs sm:text-sm font-medium text-neutral-700">LIVE</span>
                     </div>
                 </div>
 
@@ -260,7 +260,7 @@ export default function GymAppointmentBookingSoftwarePage() {
                     </div>
                     <div className="flex items-center gap-1.5 sm:gap-2">
                         <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-green-600 animate-pulse"></div>
-                        <span className="text-[10px] sm:text-xs font-medium text-neutral-700">LIVE</span>
+                        <span className="text-xs sm:text-sm font-medium text-neutral-700">LIVE</span>
                     </div>
                   </div>
                 </div>
@@ -274,18 +274,18 @@ export default function GymAppointmentBookingSoftwarePage() {
                           <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
         </span>
                         <div>
-                          <div className="text-xs font-bold text-neutral-900 sm:text-sm">Weekly timetable</div>
-                          <div className="text-[10px] text-neutral-500">Aug 18 – 24 · 3 studios</div>
+                          <div className="text-sm font-bold text-neutral-900 sm:text-sm">Weekly timetable</div>
+                          <div className="text-xs text-neutral-500">Aug 18 – 24 · 3 studios</div>
                         </div>
                       </div>
-                      <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[10px] font-semibold text-indigo-700">Thu selected</span>
+                      <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">Thu selected</span>
                     </div>
 
                     <div className="mb-3 flex gap-1 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                       {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((day, i) => (
                         <span
                           key={day}
-                          className={`shrink-0 rounded-xl px-2.5 py-1.5 text-[10px] font-bold transition sm:px-3 sm:text-[11px] ${
+                          className={`shrink-0 rounded-xl px-2.5 py-1.5 text-xs font-bold transition sm:px-3 sm:text-xs ${
                             i === 3
                               ? "bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-md shadow-indigo-500/25"
                               : "border border-neutral-100 bg-white text-neutral-600 hover:border-indigo-100"
@@ -303,7 +303,7 @@ export default function GymAppointmentBookingSoftwarePage() {
                           <div key={i} className={`flex-1 border-r border-neutral-200/60 ${i === 5 ? "border-r-0" : ""}`} />
                         ))}
                       </div>
-                      <div className="absolute inset-x-0 top-0 flex justify-between px-2 pt-1.5 text-[8px] font-semibold tabular-nums text-neutral-400 sm:text-[9px]">
+                      <div className="absolute inset-x-0 top-0 flex justify-between px-2 pt-1.5 text-[8px] font-semibold tabular-nums text-neutral-400 sm:text-xs">
                         {["06", "09", "12", "15", "18", "21"].map((t) => (
                           <span key={t}>{t}:00</span>
           ))}
@@ -319,7 +319,7 @@ export default function GymAppointmentBookingSoftwarePage() {
                           className={`absolute overflow-hidden rounded-lg bg-gradient-to-br ${block.color} px-2 py-1 text-white shadow-md ${block.pulse ? "ring-2 ring-violet-300 ring-offset-1 ring-offset-neutral-50" : ""}`}
                           style={{ left: block.left, width: block.width, top: block.top }}
                         >
-                          <div className="truncate text-[9px] font-bold leading-tight sm:text-[10px]">{block.label}</div>
+                          <div className="truncate text-xs font-bold leading-tight sm:text-xs">{block.label}</div>
                           <div className="truncate text-[8px] text-white/90">{block.meta}</div>
                         </div>
                       ))}
@@ -336,18 +336,18 @@ export default function GymAppointmentBookingSoftwarePage() {
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                           <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                         </span>
-                        <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500 sm:text-xs">Up next</span>
+                        <span className="text-xs font-bold uppercase tracking-wide text-neutral-500 sm:text-sm">Up next</span>
       </div>
 
                       <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-indigo-600 via-indigo-600 to-violet-600 p-3 text-white shadow-lg shadow-indigo-500/20">
                         <div className="absolute -right-4 -top-4 h-16 w-16 rounded-full bg-white/10 blur-xl" aria-hidden />
                         <div className="relative">
-                          <div className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-indigo-100">
+                          <div className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-xs font-semibold uppercase tracking-wider text-indigo-100">
                             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-300" />
                             Starting in 12 min
                           </div>
                           <div className="mt-1.5 text-sm font-bold sm:text-base">HIIT Circuit</div>
-                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10px] text-indigo-100">
+                          <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-indigo-100">
                             <span>Trainer Alex</span>
                             <span className="opacity-50">·</span>
                             <span>Studio A</span>
@@ -362,12 +362,12 @@ export default function GymAppointmentBookingSoftwarePage() {
                         { time: "13:00", title: "Mobility Reset", trainer: "Jordan L.", status: "5 spots", statusTone: "bg-emerald-50 text-emerald-700 ring-emerald-100" },
                       ].map((session) => (
                         <div key={session.time} className="flex items-center gap-2.5 rounded-xl border border-neutral-100 bg-neutral-50/70 px-2.5 py-2 transition hover:border-indigo-100 hover:bg-white">
-                          <span className="flex w-10 shrink-0 flex-col items-center rounded-lg bg-white py-1 text-[10px] font-bold tabular-nums text-neutral-700 shadow-sm">{session.time}</span>
+                          <span className="flex w-10 shrink-0 flex-col items-center rounded-lg bg-white py-1 text-xs font-bold tabular-nums text-neutral-700 shadow-sm">{session.time}</span>
                           <div className="min-w-0 flex-1">
-                            <div className="truncate text-[11px] font-semibold text-neutral-900">{session.title}</div>
-                            <div className="truncate text-[10px] text-neutral-500">{session.trainer}</div>
+                            <div className="truncate text-xs font-semibold text-neutral-900">{session.title}</div>
+                            <div className="truncate text-xs text-neutral-500">{session.trainer}</div>
                           </div>
-                          <span className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-semibold ring-1 ${session.statusTone}`}>{session.status}</span>
+                          <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ring-1 ${session.statusTone}`}>{session.status}</span>
                         </div>
                       ))}
           </div>
@@ -379,7 +379,7 @@ export default function GymAppointmentBookingSoftwarePage() {
                             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
                               <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                             </span>
-                            <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500 sm:text-xs">Trainer roster</span>
+                            <span className="text-xs font-bold uppercase tracking-wide text-neutral-500 sm:text-sm">Trainer roster</span>
                           </div>
                           <div className="flex -space-x-2">
                             {["AM", "SR"].map((initials, i) => (
@@ -394,16 +394,16 @@ export default function GymAppointmentBookingSoftwarePage() {
                           ].map((trainer) => (
                             <div key={trainer.name} className={`flex items-center gap-2.5 rounded-xl border bg-gradient-to-r p-2 ${trainer.card}`}>
                               <div className="relative">
-                                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-[9px] font-bold text-white shadow-sm">
+                                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-xs font-bold text-white shadow-sm">
                                   {trainer.name.split(" ").map((w) => w[0]).join("")}
                                 </div>
                                 <span className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white ${trainer.dot}`} />
                               </div>
                               <div className="min-w-0 flex-1">
-                                <div className="truncate text-[11px] font-bold text-neutral-900">{trainer.name}</div>
-                                <div className="truncate text-[10px] text-neutral-500">{trainer.role}</div>
+                                <div className="truncate text-xs font-bold text-neutral-900">{trainer.name}</div>
+                                <div className="truncate text-xs text-neutral-500">{trainer.role}</div>
                               </div>
-                              <span className="shrink-0 text-[9px] font-semibold text-neutral-600">{trainer.status}</span>
+                              <span className="shrink-0 text-xs font-semibold text-neutral-600">{trainer.status}</span>
                             </div>
                           ))}
                         </div>
@@ -414,12 +414,12 @@ export default function GymAppointmentBookingSoftwarePage() {
                         <div className="pointer-events-none absolute -bottom-4 -left-4 h-16 w-16 rounded-full bg-emerald-500/20 blur-xl" aria-hidden />
                         <div className="relative flex items-end justify-between gap-3">
                           <div>
-                            <div className="text-[9px] font-semibold uppercase tracking-widest text-neutral-400 sm:text-[10px]">Today at a glance</div>
+                            <div className="text-xs font-semibold uppercase tracking-widest text-neutral-400 sm:text-xs">Today at a glance</div>
                             <div className="mt-1 flex items-baseline gap-1">
                               <span className="text-3xl font-black tabular-nums tracking-tight">91</span>
                               <span className="text-lg font-bold text-indigo-300">%</span>
                             </div>
-                            <div className="mt-1 text-[10px] text-neutral-400">14 sessions · 2 open slots</div>
+                            <div className="mt-1 text-xs text-neutral-400">14 sessions · 2 open slots</div>
                           </div>
                           <div className="relative h-14 w-14 shrink-0">
                             <svg className="h-full w-full -rotate-90" viewBox="0 0 36 36" aria-hidden>
@@ -432,7 +432,7 @@ export default function GymAppointmentBookingSoftwarePage() {
                                 </linearGradient>
                               </defs>
                             </svg>
-                            <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white">91%</span>
+                            <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white">91%</span>
                           </div>
                         </div>
                       </div>
@@ -544,13 +544,13 @@ export default function GymAppointmentBookingSoftwarePage() {
                     <span className="h-2.5 w-2.5 rounded-full bg-rose-400/90" />
                     <span className="h-2.5 w-2.5 rounded-full bg-amber-400/90" />
                     <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/90" />
-                    <span className="ml-2 text-[10px] font-medium text-neutral-400">fitnation · schedule ops</span>
+                    <span className="ml-2 text-xs font-medium text-neutral-400">fitnation · schedule ops</span>
                   </div>
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex min-w-0 items-center gap-3">
                       <div className="min-w-0">
                         <div className="truncate text-base font-bold tracking-tight text-neutral-900">Trainer & class overview</div>
-                        <div className="mt-0.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50/80 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+                        <div className="mt-0.5 inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50/80 px-2 py-0.5 text-xs font-semibold text-emerald-700">
                           <span className="relative flex h-1.5 w-1.5">
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                             <span className="relative h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -561,7 +561,7 @@ export default function GymAppointmentBookingSoftwarePage() {
                     </div>
                     <div className="flex items-center gap-2">
                       <span className="rounded-xl bg-indigo-600 px-2.5 py-1.5 text-center text-white">
-                        <div className="text-xs font-medium uppercase text-white">Show-up</div>
+                        <div className="text-sm font-medium uppercase text-white">Show-up</div>
                         <div className="text-xl font-black text-white">94%</div>
                       </span>
                     </div>
@@ -578,11 +578,11 @@ export default function GymAppointmentBookingSoftwarePage() {
                             <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                           </span>
                           <div>
-                            <div className="text-[11px] font-bold text-neutral-900">Today&apos;s classes</div>
-                            <div className="text-[10px] text-neutral-500">Next 2 hours · Studio floor</div>
+                            <div className="text-xs font-bold text-neutral-900">Today&apos;s classes</div>
+                            <div className="text-xs text-neutral-500">Next 2 hours · Studio floor</div>
                           </div>
                         </div>
-                        <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">Now 17:30</span>
+                        <span className="rounded-full bg-indigo-600 px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-white">Now 17:30</span>
               </div>
 
                       <div className="relative pl-2">
@@ -606,22 +606,22 @@ export default function GymAppointmentBookingSoftwarePage() {
                                   <div className="p-2.5">
                                     <div className="flex items-start gap-2.5">
                                       <div className={`flex w-11 shrink-0 flex-col items-center justify-center rounded-lg bg-gradient-to-br ${row.gradient} py-1.5 text-white shadow-md ${row.glow}`}>
-                                        <span className="text-[9px] font-bold tabular-nums leading-none">{row.time}</span>
+                                        <span className="text-xs font-bold tabular-nums leading-none">{row.time}</span>
                                         {row.active && <span className="mt-0.5 text-[7px] font-bold uppercase opacity-90">Live</span>}
                                       </div>
                                       <div className="min-w-0 flex-1">
                                         <div className="flex items-start justify-between gap-2">
                                           <div className="min-w-0">
-                                            <div className="truncate text-xs font-bold text-neutral-900">{row.name}</div>
-                                            <div className="text-[10px] text-neutral-500">{row.coach} · {row.room}</div>
+                                            <div className="truncate text-sm font-bold text-neutral-900">{row.name}</div>
+                                            <div className="text-xs text-neutral-500">{row.coach} · {row.room}</div>
                                           </div>
-                                          <span className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-semibold ${row.active ? "bg-violet-100 text-violet-700" : row.spots >= row.max ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"}`}>{row.status}</span>
+                                          <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${row.active ? "bg-violet-100 text-violet-700" : row.spots >= row.max ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"}`}>{row.status}</span>
                                         </div>
                                         <div className="mt-2 flex items-center gap-2">
                                           <div className="relative h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-neutral-100">
                                             <div className={`h-full rounded-full bg-gradient-to-r ${row.gradient}`} style={{ width: `${fill}%` }} />
                                           </div>
-                                          <span className="shrink-0 text-[10px] font-bold tabular-nums text-neutral-600">{row.spots}/{row.max}</span>
+                                          <span className="shrink-0 text-xs font-bold tabular-nums text-neutral-600">{row.spots}/{row.max}</span>
                                         </div>
                                       </div>
                                     </div>
@@ -638,7 +638,7 @@ export default function GymAppointmentBookingSoftwarePage() {
                     <div className="space-y-3">
                       <div className="rounded-2xl border border-neutral-100/80 bg-white p-3 shadow-sm">
                         <div className="mb-2.5 flex items-center justify-between">
-                          <span className="text-[10px] font-bold uppercase tracking-wide text-neutral-500">Trainer roster</span>
+                          <span className="text-xs font-bold uppercase tracking-wide text-neutral-500">Trainer roster</span>
                           <div className="flex -space-x-2">
                             {["AM", "SR", "JL"].map((initials, i) => (
                               <span key={initials} className={`flex h-6 w-6 items-center justify-center rounded-full border-2 border-white text-[8px] font-bold text-white ${i === 0 ? "bg-violet-500" : i === 1 ? "bg-indigo-500" : "bg-emerald-500"}`}>{initials}</span>
@@ -653,16 +653,16 @@ export default function GymAppointmentBookingSoftwarePage() {
                           ].map((trainer) => (
                             <div key={trainer.name} className={`flex items-center gap-2.5 rounded-xl border bg-gradient-to-r p-2 ${trainer.card}`}>
                               <div className="relative">
-                                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-[9px] font-bold text-white shadow-sm">
+                                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-xs font-bold text-white shadow-sm">
                                   {trainer.name.split(" ").map((w) => w[0]).join("")}
                                 </div>
                                 <span className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white ${trainer.dot}`} />
                               </div>
                               <div className="min-w-0 flex-1">
-                                <div className="truncate text-[11px] font-bold text-neutral-900">{trainer.name}</div>
-                                <div className="truncate text-[10px] text-neutral-500">{trainer.role}</div>
+                                <div className="truncate text-xs font-bold text-neutral-900">{trainer.name}</div>
+                                <div className="truncate text-xs text-neutral-500">{trainer.role}</div>
                               </div>
-                              <span className="shrink-0 text-[9px] font-semibold text-neutral-600">{trainer.status}</span>
+                              <span className="shrink-0 text-xs font-semibold text-neutral-600">{trainer.status}</span>
       </div>
                           ))}
           </div>
@@ -673,12 +673,12 @@ export default function GymAppointmentBookingSoftwarePage() {
                         <div className="pointer-events-none absolute -bottom-4 -left-4 h-16 w-16 rounded-full bg-emerald-500/20 blur-xl" aria-hidden />
                         <div className="relative flex items-end justify-between gap-3">
                           <div>
-                            <div className="text-[9px] font-semibold uppercase tracking-widest text-neutral-400">Floor utilization</div>
+                            <div className="text-xs font-semibold uppercase tracking-widest text-neutral-400">Floor utilization</div>
                             <div className="mt-1 flex items-baseline gap-1.5">
                               <span className="text-3xl font-black tabular-nums tracking-tight">78</span>
                               <span className="text-lg font-bold text-indigo-300">%</span>
                             </div>
-                            <div className="mt-1 text-[10px] text-neutral-400">14 booked · 2 open slots</div>
+                            <div className="mt-1 text-xs text-neutral-400">14 booked · 2 open slots</div>
                           </div>
                           <div className="relative h-14 w-14 shrink-0">
                             <svg className="h-full w-full -rotate-90" viewBox="0 0 36 36" aria-hidden>
@@ -691,7 +691,7 @@ export default function GymAppointmentBookingSoftwarePage() {
                                 </linearGradient>
                               </defs>
                             </svg>
-                            <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold text-white">78%</span>
+                            <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white">78%</span>
                           </div>
                         </div>
                       </div>
@@ -727,8 +727,8 @@ export default function GymAppointmentBookingSoftwarePage() {
                 {growthRoadmap.map((item) => (
                   <div key={item.phase} className="rounded-2xl border border-slate-100 bg-white p-4 drop-shadow-sm">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-indigo-700">{item.phase}</span>
-                      <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">{item.metric}</span>
+                      <span className="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-indigo-700">{item.phase}</span>
+                      <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">{item.metric}</span>
           </div>
                     <h3 className="mt-2 text-base font-bold text-neutral-900">{item.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-neutral-600">{item.detail}</p>

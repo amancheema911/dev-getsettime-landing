@@ -331,7 +331,7 @@ export default function FeaturesPage() {
 
                     <div className="flex flex-wrap gap-2 text-sm font-medium text-neutral-600">
                         {heroHighlights.map((item) => (
-                        <span key={item.key} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-xs text-neutral-700 drop-shadow-sm">{item.node}</span>
+                        <span key={item.key} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-sm text-neutral-700 drop-shadow-sm">{item.node}</span>
                         ))}
                     </div>
                     
@@ -348,7 +348,7 @@ export default function FeaturesPage() {
                                       <div className="text-sm font-bold text-neutral-900">Online Booking</div>
                                   </div>
                               </div>
-                              <div className="text-xs text-neutral-500">Branded pages &amp; availability rules</div>
+                              <div className="text-sm text-neutral-500">Branded pages &amp; availability rules</div>
                           </div>
 
                           <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -362,7 +362,7 @@ export default function FeaturesPage() {
                                       <div className="text-sm font-bold text-neutral-900">WhatsApp Automation</div>
                                   </div>
                               </div>
-                              <div className="text-xs text-neutral-500">Confirmations &amp; reminder sequences</div>
+                              <div className="text-sm text-neutral-500">Confirmations &amp; reminder sequences</div>
                           </div>
 
                           <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -376,7 +376,7 @@ export default function FeaturesPage() {
                                       <div className="text-sm font-bold text-neutral-900">Calendar Sync</div>
                                   </div>
                               </div>
-                              <div className="text-xs text-neutral-500">Two-way Google Calendar updates</div>
+                              <div className="text-sm text-neutral-500">Two-way Google Calendar updates</div>
                           </div>
                       </div>
                     </ScreenGate>
@@ -398,7 +398,7 @@ export default function FeaturesPage() {
                           </div>
                           <div className="flex items-center gap-1.5 sm:gap-2">
                             <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-600 sm:h-2 sm:w-2"></div>
-                            <span className="text-[10px] font-medium text-neutral-700 sm:text-xs">LIVE</span>
+                            <span className="text-xs font-medium text-neutral-700 sm:text-sm">LIVE</span>
                           </div>
                         </div>
                       </ScreenGate>
@@ -418,7 +418,7 @@ export default function FeaturesPage() {
                                             <path strokeLinecap="round" strokeLinejoin="round" d={stat.icon} />
                                         </svg>
                                     </div>
-                                    <span className={`hidden min-[400px]:inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[9px] font-bold sm:text-[10px] ${stat.up ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}>
+                                    <span className={`hidden min-[400px]:inline-flex shrink-0 items-center gap-0.5 rounded-full px-1.5 py-0.5 text-xs font-bold sm:text-xs ${stat.up ? "bg-emerald-100 text-emerald-700" : "bg-red-100 text-red-700"}`}>
                                         <svg className="h-2 w-2 sm:h-2.5 sm:w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3} aria-hidden>
                                             <path strokeLinecap="round" strokeLinejoin="round" d={stat.up ? "M5 15l7-7 7 7" : "M19 9l-7 7-7-7"} />
                                         </svg>
@@ -436,8 +436,8 @@ export default function FeaturesPage() {
                             <ScreenGate minWidth={1024}>
                               <div className="min-w-0 w-full rounded-xl border border-neutral-100 bg-white p-3 drop-shadow-sm lg:col-span-3">
                                   <div className="flex items-center justify-between gap-2">
-                                      <span className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Bookings this week</span>
-                                      <span className="inline-flex shrink-0 items-center gap-0.5 text-xs font-bold text-emerald-600">
+                                      <span className="text-sm font-semibold uppercase tracking-wide text-neutral-500">Bookings this week</span>
+                                      <span className="inline-flex shrink-0 items-center gap-0.5 text-sm font-bold text-emerald-600">
                                           <svg className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" /></svg>
                                           +18%
                                       </span>
@@ -453,7 +453,7 @@ export default function FeaturesPage() {
                                       <path d="M0,52 L40,40 L80,46 L120,26 L160,32 L200,14 L240,22" fill="none" stroke="rgb(99,102,241)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                                       <circle cx="200" cy="14" r="3"  fill="white" stroke="rgb(99,102,241)" strokeWidth="2" />
                                   </svg>
-                                  <div className="mt-1 flex justify-between text-[9px] font-medium text-neutral-400">
+                                  <div className="mt-1 flex justify-between text-xs font-medium text-neutral-400">
                                       {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => (<span key={i}>{d}</span>))}
                                   </div>
                               </div>
@@ -476,9 +476,9 @@ export default function FeaturesPage() {
                                     </div>
                                 </div>
                                 <div className="shrink text-center lg:w-auto lg:text-left">
-                                    <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500 sm:text-xs">Slot use</div>
+                                    <div className="text-sm font-semibold uppercase tracking-wide text-neutral-500 sm:text-sm">Slot use</div>
                                     <div className="text-sm font-bold text-neutral-900 sm:text-base lg:text-lg">Optimised</div>
-                                    <div className="mt-0.5 text-xs text-neutral-400 sm:text-xs">7 slots open</div>
+                                    <div className="mt-0.5 text-sm text-neutral-400 sm:text-sm">7 slots open</div>
                                 </div>
                             </div>
                         </div>
@@ -497,16 +497,16 @@ export default function FeaturesPage() {
                                 >
                                 <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                                 <div className="flex h-10 w-14 shrink-0 flex-col items-center justify-center rounded-lg bg-white text-center drop-shadow-sm ring-1 ring-neutral-100">
-                                    <span className="text-xs font-medium uppercase text-neutral-400">{item.period}</span>
+                                    <span className="text-sm font-medium uppercase text-neutral-400">{item.period}</span>
                                     <span className="text-sm font-bold text-neutral-800">{item.time}</span>
                                 </div>
                                 <div className="min-w-0 flex-1">
                                     <div className="truncate font-semibold text-neutral-800">{item.title}</div>
-                                    <div className="truncate text-xs text-neutral-600">{item.meta}</div>
+                                    <div className="truncate text-sm text-neutral-600">{item.meta}</div>
                                 </div>
                                 </div>
                                 <span
-                                    className={`w-fit shrink-0 self-start rounded-full px-2.5 py-1 text-xs border font-medium sm:self-auto ${
+                                    className={`w-fit shrink-0 self-start rounded-full px-2.5 py-1 text-sm border font-medium sm:self-auto ${
                                     item.status === "Confirmed"
                                         ? "border-indigo-200 bg-indigo-100 text-indigo-700"
                                         : item.status === "Paid"
@@ -530,7 +530,7 @@ export default function FeaturesPage() {
                                 </svg>
                             </div>
                             <div>
-                                <div className="text-xs text-neutral-500">WhatsApp automation</div>
+                                <div className="text-sm text-neutral-500">WhatsApp automation</div>
                                 <div className="font-bold text-neutral-900">128 sent today</div>
                             </div>
                             </div>
@@ -541,7 +541,7 @@ export default function FeaturesPage() {
                                 </svg>
                             </div>
                             <div>
-                                <div className="text-xs text-neutral-500">Calendar sync</div>
+                                <div className="text-sm text-neutral-500">Calendar sync</div>
                                 <div className="font-bold text-neutral-900">Active • 2-way</div>
                             </div>
                             </div>
@@ -693,7 +693,7 @@ export default function FeaturesPage() {
                         {item.icon}
                       </div>
                       <div className="min-w-0 flex-1 pt-0.5">
-                        <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-indigo-600">
+                        <span className="inline-flex rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-widest text-indigo-600">
                           Step {item.step} · {item.tag}
                         </span>
                         <h3 className="mt-2 text-lg font-bold text-neutral-900">{item.title}</h3>
@@ -730,7 +730,7 @@ export default function FeaturesPage() {
                       wrapperClassName={`group relative flex flex-col overflow-hidden rounded-xl bg-white p-4`}
                       innerClassName="relative space-y-3"
                       iconWrapperClassName={`flex h-12 w-12 items-center justify-center rounded-xl ${card.iconWrap}`}
-                      badgeClassName="rounded-md bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-neutral-500 group-hover:bg-indigo-50 group-hover:text-indigo-600"
+                      badgeClassName="rounded-md bg-neutral-100 px-3 py-1 text-sm font-semibold uppercase tracking-wider text-neutral-500 group-hover:bg-indigo-50 group-hover:text-indigo-600"
                       titleClassName="text-base font-bold text-neutral-900"
                       overlay={<div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${card.gradient}`} />}
                     />
@@ -770,16 +770,16 @@ export default function FeaturesPage() {
                     <div className="bg-gradient-to-br from-indigo-50/50 via-white to-violet-50/30 p-4">
                         <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
                             <div>
-                              <div className="text-xs font-semibold uppercase tracking-widest text-indigo-600">Weekly performance</div>
+                              <div className="text-sm font-semibold uppercase tracking-widest text-indigo-600">Weekly performance</div>
                               <div className="text-xl font-bold text-neutral-900 sm:text-2xl">Total bookings trend</div>
                               <div className="mt-3 flex flex-wrap items-baseline gap-3">
                                   <div className="text-4xl font-bold tracking-tight text-neutral-900">{bookingChart.total}</div>
                                   <span className="text-sm text-neutral-500">bookings this week</span>
-                                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">+18% vs last week</span>
+                                  <span className="rounded-full bg-emerald-50 px-2.5 py-1 text-sm font-semibold text-emerald-700">+18% vs last week</span>
                               </div>
                             </div>
                             <ScreenGate minWidth={768}>
-                            <div className="inline-flex rounded-xl border border-neutral-200 bg-white p-1 text-xs font-semibold drop-shadow-sm">
+                            <div className="inline-flex rounded-xl border border-neutral-200 bg-white p-1 text-sm font-semibold drop-shadow-sm">
                               <span className="rounded-lg bg-indigo-600 px-3 py-1.5 text-white">Week</span>
                               <span className="px-3 py-1.5 text-neutral-500">Month</span>
                             </div>
@@ -789,7 +789,7 @@ export default function FeaturesPage() {
                         <div className="relative rounded-2xl border border-indigo-100/80 bg-white p-4 drop-shadow-sm sm:p-5">
                             <div className="mb-3 flex items-center justify-between gap-2">
                                 <div className="text-sm font-medium text-neutral-700">Daily booking volume</div>
-                                <div className="flex items-center gap-2 text-xs text-neutral-500">
+                                <div className="flex items-center gap-2 text-sm text-neutral-500">
                                     <span className="inline-flex items-center gap-1.5">
                                         <span className="h-1 w-6 rounded-full bg-gradient-to-r from-indigo-500 to-violet-500" />
                                         Total bookings
@@ -823,7 +823,7 @@ export default function FeaturesPage() {
                                     stroke="#e5e7eb"
                                     strokeDasharray="2 2"
                                 />
-                                <text x={8} y={tick.y + 4} className="fill-neutral-400 text-[8px] lg:text-[10px]">
+                                <text x={8} y={tick.y + 4} className="fill-neutral-400 text-[8px] lg:text-xs">
                                     {tick.label}
                                 </text>
                                 </g>
@@ -853,7 +853,7 @@ export default function FeaturesPage() {
                                     x={point.x}
                                     y={point.y - 12}
                                     textAnchor="middle"
-                                    className="fill-indigo-600 text-[8px] lg:text-[10px]"
+                                    className="fill-indigo-600 text-[8px] lg:text-xs"
                                 >
                                     {point.bookings}
                                 </text>
@@ -861,7 +861,7 @@ export default function FeaturesPage() {
                                     x={point.x}
                                     y={bookingChart.height - 10}
                                     textAnchor="middle"
-                                    className="fill-neutral-500 text-[8px] lg:text-[10px] font-medium"
+                                    className="fill-neutral-500 text-[8px] lg:text-xs font-medium"
                                 >
                                     {point.day}
                                 </text>
@@ -880,11 +880,11 @@ export default function FeaturesPage() {
                                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 sm:rounded-xl ${metric.iconWrap}`}>
                                   <span className="scale-90 sm:scale-100">{metric.icon}</span>
                                 </span>
-                                <span className={`hidden max-w-[52%] truncate rounded-full px-1.5 py-0.5 text-[9px] font-semibold sm:inline-flex sm:max-w-none sm:px-2 sm:text-xs ${metric.changeClassName}`}>
+                                <span className={`hidden max-w-[52%] truncate rounded-full px-1.5 py-0.5 text-xs font-semibold sm:inline-flex sm:max-w-none sm:px-2 sm:text-sm ${metric.changeClassName}`}>
                                   {metric.change}
                                 </span>
                               </div>
-                              <div className="mt-1.5 truncate text-[9px] font-semibold uppercase tracking-wide text-neutral-500 sm:mt-2 sm:text-xs sm:tracking-wider">
+                              <div className="mt-1.5 truncate text-xs font-semibold uppercase tracking-wide text-neutral-500 sm:mt-2 sm:text-sm sm:tracking-wider">
                                 {metric.label}
                               </div>
                               <div className="mt-0.5 truncate text-base font-bold tracking-tight text-neutral-900 sm:mt-1 sm:text-xl md:text-2xl">
@@ -897,13 +897,13 @@ export default function FeaturesPage() {
                         <div className="absolute right-2 top-0 z-2 hidden lg:block rounded-xl bg-white px-4 py-4 drop-shadow-sm animate-float  rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 to-white p-5 drop-shadow-sm">
                           <div className="flex items-center justify-between">
                             <div className="text-sm text-neutral-500">Peak booking day</div>
-                            <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-indigo-700">Saturday</span>
+                            <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-sm font-semibold text-indigo-700">Saturday</span>
                           </div>
                           <p className="mt-2 text-3xl font-bold text-neutral-900">{bookingChart.max}</p>
-                          <div className="mt-1 text-xs text-neutral-500">highest single-day volume this week</div>
+                          <div className="mt-1 text-sm text-neutral-500">highest single-day volume this week</div>
                           <div className="mt-4 flex gap-2">
-                            <span className="rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-neutral-600 ring-1 ring-neutral-100">6 providers</span>
-                            <span className="rounded-lg bg-white px-2.5 py-1 text-xs font-medium text-neutral-600 ring-1 ring-neutral-100">38 open slots</span>
+                            <span className="rounded-lg bg-white px-2.5 py-1 text-sm font-medium text-neutral-600 ring-1 ring-neutral-100">6 providers</span>
+                            <span className="rounded-lg bg-white px-2.5 py-1 text-sm font-medium text-neutral-600 ring-1 ring-neutral-100">38 open slots</span>
                           </div>
                         </div>
 
@@ -945,23 +945,23 @@ export default function FeaturesPage() {
 
                     <div className="relative flex flex-wrap items-start justify-between gap-4">
                       <div>
-                        <div className="text-xs font-semibold uppercase tracking-widest text-indigo-600">Starter plan</div>
+                        <div className="text-sm font-semibold uppercase tracking-widest text-indigo-600">Starter plan</div>
                         <div className="mt-2 flex items-end gap-1">
                           <span className="text-5xl font-bold tracking-tight text-neutral-900">
                             <RegionalPrice plan="starter" />
                           </span>
                           <span className="pb-2 text-sm font-medium text-neutral-500">/month</span>
                         </div>
-                        <div className="mt-1 text-xs text-neutral-500">+ 18% GST · billed monthly</div>
+                        <div className="mt-1 text-sm text-neutral-500">+ 18% GST · billed monthly</div>
                       </div>
-                      <span className="rounded-full bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white drop-shadow-md drop-shadow-indigo-200">
+                      <span className="rounded-full bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white drop-shadow-md drop-shadow-indigo-200">
                         Popular
                       </span>
                     </div>
 
                     <div className="relative mt-5 rounded-2xl bg-blue-50 p-4 ring-1 ring-blue-100">
                       <div className="text-sm font-bold text-blue-700">1 seat included</div>
-                      <div className="mt-1 text-xs text-blue-600">First 250 bookings/month included free</div>
+                      <div className="mt-1 text-sm text-blue-600">First 250 bookings/month included free</div>
                     </div>
 
                     <ul className="relative mt-6 space-y-3">

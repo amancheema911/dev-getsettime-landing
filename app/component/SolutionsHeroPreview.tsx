@@ -393,12 +393,12 @@ function CollageCard({
         className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-900/10 to-transparent" />
-      <div className={`absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold backdrop-blur-md transition-colors ${ active ? "bg-[#5B5DFE] text-white shadow-sm" : "bg-white/85 text-[#0F172A]" }`}>
+      <div className={`absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold backdrop-blur-md transition-colors ${ active ? "bg-[#5B5DFE] text-white shadow-sm" : "bg-white/85 text-[#0F172A]" }`}>
         <Icon name={card.icon} className="h-3 w-3" />
         <span>{card.shortLabel}</span>
       </div>
       <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between text-white">
-        <span className="truncate text-xs font-medium opacity-95">{card.provider}</span>
+        <span className="truncate text-sm font-medium opacity-95">{card.provider}</span>
         {active ? <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-400" /> : null}
       </div>
     </button>
@@ -477,8 +477,8 @@ export default function SolutionsHeroPreview() {
                             <Icon name="check-circle" className="h-4 w-4" />
                         </div>
                         <div className="text-left">
-                            <p className="text-[11px] leading-tight font-bold text-[#0F172A]">Calendar synced</p>
-                            <div className="text-xs font-medium text-slate-500">{activeIndustry.timeSlot}</div>
+                            <p className="text-xs leading-tight font-bold text-[#0F172A]">Calendar synced</p>
+                            <div className="text-sm font-medium text-slate-500">{activeIndustry.timeSlot}</div>
                         </div>
                     </div>
 
@@ -487,8 +487,8 @@ export default function SolutionsHeroPreview() {
                             <Icon name="message-circle" className="h-4 w-4" />
                         </div>
                         <div className="text-left">
-                            <p className="text-[11px] leading-tight font-bold text-[#0F172A]">Message status</p>
-                            <div className="text-xs text-emerald-500">Delivered instantly</div>
+                            <p className="text-xs leading-tight font-bold text-[#0F172A]">Message status</p>
+                            <div className="text-sm text-emerald-500">Delivered instantly</div>
                         </div>
                     </div>
                 </ScreenGate>
@@ -526,7 +526,7 @@ export default function SolutionsHeroPreview() {
 
                 <div className="relative z-30 mt-5 w-full sm:absolute sm:bottom-2 sm:left-1/2 sm:mt-0 sm:w-[440px] sm:-translate-x-1/2 md:w-[465px]">
                     <div className="rounded-2xl border border-[#E2E8F0] bg-white/95 p-4 shadow-[0_22px_50px_-12px_rgba(15,23,42,0.18)] backdrop-blur-xl transition-all duration-300 sm:p-5">
-                        <div className="mb-2.5 flex items-center justify-between border-b border-slate-100 pb-2.5 text-[11px] font-medium text-slate-400">
+                        <div className="mb-2.5 flex items-center justify-between border-b border-slate-100 pb-2.5 text-xs font-medium text-slate-400">
                             <span className="inline-flex items-center gap-1.5 font-semibold text-slate-600">
                             <Icon name="sparkles" className="h-3.5 w-3.5 text-[#5B5DFE]" />
                             {activeIndustry.provider}
@@ -542,7 +542,7 @@ export default function SolutionsHeroPreview() {
                                     <span aria-hidden className="animate-cursor ml-0.5 inline-block h-6 w-[2px] bg-[#5B5DFE] align-middle" />
                                     </h2>
                                 </div>
-                                <div className="mt-1.5 flex items-center gap-2 text-xs font-medium text-slate-500 sm:text-sm">
+                                <div className="mt-1.5 flex items-center gap-2 text-sm font-medium text-slate-500 sm:text-sm">
                                     <span className="inline-flex items-center gap-1">
                                         <Icon name="clock" className="h-3.5 w-3.5 text-slate-400" />
                                         {activeIndustry.duration}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Roboto } from "next/font/google";
+import { Roboto, Geist  } from "next/font/google";
 import { BASE_URL, APP_NAME, contactInfo } from "@/lib/config";
 import PageJsonLd from "./component/PageJsonLd";
 import "./globals.css";
@@ -9,6 +9,12 @@ import Footer from "./component/Footer";
 
 const roboto = Roboto({
   variable: "--font-roboto",
+  subsets: ["latin"],
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+});
+
+const geist = Geist({
+  variable: "--font-geist",
   subsets: ["latin"],
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
@@ -74,7 +80,7 @@ export default function RootLayout({ children, }: Readonly<{ children: React.Rea
         <PageJsonLd />
       </head>
 
-      <body className={`${roboto.variable}`}>
+      <body className={`${roboto.variable} ${geist.variable}`}>
         {/* Google Tag Manager (noscript) fallback — first thing under body */}
         <noscript>
           <iframe src={`https://www.googletagmanager.com/ns.html?id=GTM-WBQPQS8H`} height={0} width={0} style={{ display: "none", visibility: "hidden" }} title="Google Tag Manager"/>

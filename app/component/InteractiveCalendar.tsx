@@ -92,7 +92,7 @@ function CalendarMonthPanel() {
         {monthLabel}
       </div>
 
-      <div className="mb-2 grid grid-cols-7 gap-1 text-xs font-medium text-neutral-600">
+      <div className="mb-2 grid grid-cols-7 gap-1 text-sm font-medium text-neutral-600">
         {WEEK_DAYS.map((day) => (
           <div key={day}>{day}</div>
         ))}
@@ -109,7 +109,7 @@ function CalendarMonthPanel() {
                 <div
                   key={cell.date.toISOString()}
                   aria-current={isToday ? "date" : undefined}
-                  className={`flex aspect-square items-center justify-center rounded-lg text-xs sm:rounded-md ${
+                  className={`flex aspect-square items-center justify-center rounded-lg text-sm sm:rounded-md ${
                     isToday
                       ? "bg-indigo-600 text-white drop-shadow-lg drop-shadow-indigo-900/20"
                       : isMuted
@@ -147,7 +147,7 @@ export default function InteractiveCalendar() {
       <div className="mx-auto container px-4 sm:px-6 lg:px-8">
         <div className="relative grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
           {/* Left: Interactive Calendar */}
-          <div className="order-2 lg:order-1 relative xl:pb-12">
+          <div className="order-2 lg:order-1 relative">
             <div className="relative rounded-xl bg-white drop-shadow-xl p-4">
               <div className="relative z-10 mb-4 flex items-center justify-between">
                 <div className="flex items-center gap-2 sm:gap-3">
@@ -160,7 +160,7 @@ export default function InteractiveCalendar() {
                 </div>
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-600 sm:h-2 sm:w-2" />
-                  <span className="text-[10px] font-medium text-neutral-600 sm:text-xs">LIVE</span>
+                  <span className="text-xs font-medium text-neutral-600 sm:text-sm">LIVE</span>
                 </div>
               </div>
               <div className="rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-500 p-4">
@@ -175,9 +175,9 @@ export default function InteractiveCalendar() {
                     <div className="relative rounded-xl bg-white/15 p-4">
                       <div className="mb-3 flex items-center justify-between">
                         <div className="text-sm font-medium text-white">Automation</div>
-                        <span className="rounded-full bg-white text-emerald-700 px-2 py-0.5 text-xs font-medium">Active</span>
+                        <span className="rounded-full bg-white text-emerald-700 px-2 py-0.5 text-sm font-medium">Active</span>
                       </div>
-                      <div className="space-y-2 text-xs font-medium text-neutral-600">
+                      <div className="space-y-2 text-sm font-medium text-neutral-600">
                         <div className="flex items-center justify-between rounded-2xl bg-white px-3 py-2">
                           <span>Instant confirmation</span>
                           <span className="h-2 w-2 rounded-full bg-emerald-600" />
@@ -197,11 +197,11 @@ export default function InteractiveCalendar() {
                         <div className="mb-3 text-sm font-medium text-neutral-900">Upcoming booking</div>
                         <div className="space-y-2">
                           <div className="rounded-xl pb-1">
-                            <div className="text-[12px] font-medium text-neutral-900">Consultation Call</div>
-                            <div className="text-[11px] font-medium text-neutral-600">with Julia Walker</div>
+                            <div className="text-sm font-medium text-neutral-900">Consultation</div>
+                            <div className="text-xs text-neutral-600">with Julia Walker</div>
                           </div>
 
-                          <div className="space-y-2 text-xs text-neutral-600">
+                          <div className="space-y-2 text-sm text-neutral-600">
                             <div className="flex items-center justify-between">
                               <span className="font-medium text-neutral-600">Date</span>
                                 <span className="font-semibold text-neutral-900">{futureDateLabel}</span>
@@ -212,7 +212,7 @@ export default function InteractiveCalendar() {
                             </div>
                             <div className="flex items-center justify-between">
                               <span className="font-medium text-neutral-600">Status</span>
-                              <span className="rounded-full text-emerald-700 px-2 py-0.5 text-xs font-semibold">Confirmed</span>
+                              <span className="rounded-full text-emerald-700 px-2 py-0.5 text-sm font-semibold">Confirmed</span>
                             </div>
                           </div>
                         </div>

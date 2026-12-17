@@ -135,7 +135,7 @@ const faqItems = [
                       />
       
                       <div className="flex gap-2 max-[425px]:flex-col flex-row flex-wrap">
-                          <Link href={`${REGISTER_GOOGLE_URL}`} target="_blank" aria-label="Sign up with Google" className="bg-indigo-600 text-white text-xs sm:text-sm px-4 py-3 rounded-xl flex items-center justify-center gap-3">
+                          <Link href={`${REGISTER_GOOGLE_URL}`} target="_blank" aria-label="Sign up with Google" className="bg-indigo-600 text-white text-sm sm:text-sm px-4 py-3 rounded-xl flex items-center justify-center gap-3">
                           <svg viewBox="0 0 48 48" className="w-5 h-5 sm:w-6 sm:h-6 inline-block rounded-sm bg-white p-1">
                           <g>
                               <path fill="#4285F4" d="M43.6 20.5H42V20.4H24v7.2h11.2C33.9 32.1 29.4 35 24 35c-6.1 0-11-4.9-11-11s4.9-11 11-11c2.6 0 5 .9 6.9 2.5l5.8-5.8C33.5 7.1 28.9 5 24 5 12.9 5 4 13.9 4 25s8.9 20 20 20c11 0 20-8.9 20-20 0-1.3-.1-2.7-.4-4z"/>
@@ -146,7 +146,7 @@ const faqItems = [
                           </svg>
                               Sign up with Google
                           </Link>
-                          <Link href={`${REGISTER_URL}`} aria-label="Contact Us - Real Estate Appointment Booking Software" className="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-xs sm:text-sm text-white drop-shadow-lg transition">Get Started for Free</Link>
+                          <Link href={`${REGISTER_URL}`} aria-label="Contact Us - Real Estate Appointment Booking Software" className="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm sm:text-sm text-white drop-shadow-lg transition">Get Started for Free</Link>
                       </div>
       
 
@@ -160,10 +160,10 @@ const faqItems = [
                                 </span>
                                 <div>
                                     <div className="text-lg font-bold text-neutral-900">On the listing</div>
-                                    <div className="text-xs font-semibold text-neutral-800">Site visits</div>
+                                    <div className="text-sm font-semibold text-neutral-800">Site visits</div>
                                 </div>
                             </div>
-                            <div className="text-xs text-neutral-500">Buyers book a viewing from the link on your listing, WhatsApp, or website</div>
+                            <div className="text-sm text-neutral-500">Buyers book a viewing from the link on your listing, WhatsApp, or website</div>
                         </div>
 
                         <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -175,10 +175,10 @@ const faqItems = [
                                 </span>
                                 <div>
                                     <div className="text-lg font-bold text-neutral-900">3 hrs</div>
-                                    <div className="text-xs font-semibold text-neutral-800">Time Saved</div>
+                                    <div className="text-sm font-semibold text-neutral-800">Time Saved</div>
                                 </div>
                             </div>
-                            <div className="text-xs text-neutral-500">Daily admin time back for your team</div>
+                            <div className="text-sm text-neutral-500">Daily admin time back for your team</div>
                         </div>
 
                         <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -190,10 +190,10 @@ const faqItems = [
                                 </span>
                                 <div>
                                     <div className="text-lg font-bold text-neutral-900">On Teams</div>
-                                    <div className="text-xs font-semibold text-neutral-800">Remote consults</div>
+                                    <div className="text-sm font-semibold text-neutral-800">Remote consults</div>
                                 </div>
                             </div>
-                            <div className="text-xs text-neutral-500">Buyers book a video call when they can&apos;t visit the property</div>
+                            <div className="text-sm text-neutral-500">Buyers book a video call when they can&apos;t visit the property</div>
                         </div>
                       </div>
                   </div>
@@ -213,7 +213,7 @@ const faqItems = [
                             <div className="p-5">
                                 <div className="flex items-center justify-between">
                                   <div>
-                                      <div className="text-xs uppercase text-indigo-600">Live schedule</div>
+                                      <div className="text-sm uppercase text-indigo-600">Live schedule</div>
                                       <div className="text-2xl font-bold text-neutral-900">Premium Property</div>
                                   </div>
                                 </div>
@@ -227,9 +227,9 @@ const faqItems = [
                                     <div key={time} className="flex items-center justify-between rounded-2xl bg-indigo-50/50 px-4 py-3">
                                       <div>
                                           <div className="text-sm font-semibold text-neutral-900">{time}</div>
-                                          <div className="text-xs text-neutral-600">{title}</div>
+                                          <div className="text-sm text-neutral-600">{title}</div>
                                       </div>
-                                      <div className={`rounded-full px-3 py-1 text-xs font-medium ${badgeClass}`}>{status}</div>
+                                      <div className={`rounded-full px-3 py-1 text-sm font-medium ${badgeClass}`}>{status}</div>
                                     </div>
                                 ))}
                                 </div>
@@ -247,14 +247,14 @@ const faqItems = [
                                 loading="lazy"
                                 />
                                 <div className="p-5">
-                                  <div className="text-xs uppercase text-indigo-600">Remote consultations</div>
+                                  <div className="text-sm uppercase text-indigo-600">Remote consultations</div>
                                   <div className="text-2xl font-bold text-neutral-900">Book property calls on Teams</div>
                                   <div className="text-neutral-600">Let clients schedule remote discussions, document reviews, and virtual walkthroughs.</div>
                                 </div>
                             </div>
           
                             <div className="rounded-2xl bg-neutral-900 p-5 text-white shadow-xl">
-                                <div className="text-xs uppercase text-indigo-300">Smart intake form</div>
+                                <div className="text-sm uppercase text-indigo-300">Smart intake form</div>
                                 <div className="mt-4 space-y-3">
                                 {[
                                     "Property type",
@@ -319,7 +319,7 @@ const faqItems = [
               </div>
               <div className="flex items-center gap-1.5">
                 <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                <span className="text-[10px] font-semibold uppercase tracking-wide text-neutral-600">Live</span>
+                <span className="text-xs font-semibold uppercase tracking-wide text-neutral-600">Live</span>
               </div>
             </div>
 
@@ -343,11 +343,11 @@ const faqItems = [
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-sky-700">Agency schedule</span>
-                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-600">Horizon Realty</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-sky-700">Agency schedule</span>
+                    <span className="rounded-md bg-slate-100 px-1.5 py-0.5 text-xs font-semibold text-slate-600">Horizon Realty</span>
                   </div>
                   <div className="truncate text-base font-bold text-neutral-900 sm:text-lg">Kyle Grant</div>
-                  <div className="truncate text-xs text-neutral-500">Lead consultant · West &amp; Central zone</div>
+                  <div className="truncate text-sm text-neutral-500">Lead consultant · West &amp; Central zone</div>
                 </div>
               </div>
 
@@ -359,9 +359,9 @@ const faqItems = [
                   { label: "Open leads", value: "28", hint: "in pipeline", tone: "text-indigo-700 bg-indigo-50 border-indigo-100" },
                 ].map((kpi) => (
                   <div key={kpi.label} className={`rounded-xl border px-2.5 py-2.5 ${kpi.tone}`}>
-                    <div className="text-[10px] font-semibold uppercase tracking-wide opacity-80">{kpi.label}</div>
+                    <div className="text-xs font-semibold uppercase tracking-wide opacity-80">{kpi.label}</div>
                     <div className="mt-0.5 text-lg font-bold leading-none text-neutral-900 sm:text-xl">{kpi.value}</div>
-                    <div className="mt-1 text-[10px] font-medium text-neutral-500">{kpi.hint}</div>
+                    <div className="mt-1 text-xs font-medium text-neutral-500">{kpi.hint}</div>
                   </div>
                 ))}
               </div>
@@ -378,27 +378,27 @@ const faqItems = [
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/45 to-transparent" />
                 <div className="absolute left-3 top-3 flex items-center gap-2">
-                  <span className="rounded-full bg-white/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-white backdrop-blur">
+                  <span className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white backdrop-blur">
                     Next viewing
                   </span>
-                  <span className="rounded-full bg-emerald-500/90 px-2.5 py-1 text-[10px] font-bold text-white">
+                  <span className="rounded-full bg-emerald-500/90 px-2.5 py-1 text-xs font-bold text-white">
                     In 18 min
                   </span>
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-3.5 sm:p-4">
                   <div className="flex items-end justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="text-xs font-medium text-white/70">10:30 AM · Gavin Spencer</div>
+                      <div className="text-sm font-medium text-white/70">10:30 AM · Gavin Spencer</div>
                       <div className="mt-0.5 truncate text-base font-semibold text-white sm:text-lg">Green Valley Residences</div>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-white/75">
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-white/75">
                         <span>3 BHK site visit</span>
                         <span className="h-1 w-1 rounded-full bg-white/40" />
                         <span>Tower B · Floor 12</span>
                       </div>
                     </div>
                     <div className="hidden shrink-0 rounded-lg border border-white/15 bg-white/10 px-2.5 py-1.5 text-center backdrop-blur sm:block">
-                      <div className="text-[10px] font-medium text-white/70">Agent</div>
-                      <div className="text-xs font-semibold text-white">Kyle Grant</div>
+                      <div className="text-xs font-medium text-white/70">Agent</div>
+                      <div className="text-sm font-semibold text-white">Kyle Grant</div>
                     </div>
                   </div>
                 </div>
@@ -409,7 +409,7 @@ const faqItems = [
                 <div className="rounded-xl border border-slate-100 bg-white p-3 drop-shadow-sm sm:col-span-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="text-sm font-semibold text-neutral-900">Today&apos;s itinerary</div>
-                    <span className="text-[11px] font-medium text-sky-700">3 remaining</span>
+                    <span className="text-xs font-medium text-sky-700">3 remaining</span>
                   </div>
                   <div className="mt-3 space-y-2">
                     {[
@@ -424,11 +424,11 @@ const faqItems = [
                         <div className="min-w-0 flex-1">
                           <div className="flex items-start justify-between gap-2">
                             <div className="truncate text-sm font-semibold text-neutral-900">{item.title}</div>
-                            <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${item.statusClass}`}>
+                            <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-xs font-semibold ${item.statusClass}`}>
                               {item.status}
                             </span>
                           </div>
-                          <div className="mt-0.5 truncate text-[11px] text-neutral-500">{item.meta}</div>
+                          <div className="mt-0.5 truncate text-xs text-neutral-500">{item.meta}</div>
                         </div>
                       </div>
                     ))}
@@ -437,7 +437,7 @@ const faqItems = [
 
                 <div className="rounded-xl border border-slate-100 bg-white p-3 drop-shadow-sm sm:col-span-2">
                   <div className="text-sm font-semibold text-neutral-900">Availability</div>
-                  <div className="mt-1 text-[11px] text-neutral-500">Shareable booking windows</div>
+                  <div className="mt-1 text-xs text-neutral-500">Shareable booking windows</div>
                   <div className="mt-3 grid grid-cols-2 gap-1.5">
                     {[
                       { label: "11:00", open: false },
@@ -449,7 +449,7 @@ const faqItems = [
                     ].map((slot) => (
                       <span
                         key={slot.label}
-                        className={`rounded-lg px-2 py-1.5 text-center text-[11px] font-semibold ${
+                        className={`rounded-lg px-2 py-1.5 text-center text-xs font-semibold ${
                           slot.open
                             ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
                             : "border border-red-200 bg-red-50 text-red-700 line-through"
@@ -462,9 +462,9 @@ const faqItems = [
                   <div className="mt-3 rounded-lg border border-slate-100 bg-slate-50 px-2.5 py-2">
                     <div className="flex items-center gap-1.5">
                       <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-emerald-700">Active link</span>
+                      <span className="text-xs font-bold uppercase tracking-wide text-emerald-700">Active link</span>
                     </div>
-                    <div className="mt-1 text-[11px] font-medium leading-snug text-neutral-700">
+                    <div className="mt-1 text-xs font-medium leading-snug text-neutral-700">
                       Shared on listings, WhatsApp &amp; website
                     </div>
                   </div>
@@ -495,13 +495,13 @@ const faqItems = [
 
             <div className="grid grid-cols-2 gap-4">
               <div className="relative rounded-2xl bg-white p-5 shadow-xl">
-                <div className="text-xs uppercase text-indigo-600">Best for</div>
+                <div className="text-sm uppercase text-indigo-600">Best for</div>
                 <div className="mt-2 text-xl font-bold text-neutral-900">Property consultants</div>
                 <p>Manage buyer calls, project visits, follow-ups, and document meetings from one place.</p>
               </div>
               
               <div className="relative rounded-2xl bg-indigo-50 p-5 shadow-xl">
-                <div className="text-xs uppercase text-indigo-600">Includes</div>
+                <div className="text-sm uppercase text-indigo-600">Includes</div>
                 <div className="mt-2 text-xl font-bold text-neutral-900">Teams + calendar workflows</div>
                 <p>Ideal for firms offering both office visits and remote advisory meetings.</p>
               </div>
@@ -544,10 +544,10 @@ const faqItems = [
             <div className="relative overflow-hidden rounded-2xl border border-white/70 bg-white/95 p-4 drop-shadow-2xl backdrop-blur sm:p-5">
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-[0.14em] text-indigo-600">Today · May 16</div>
+                  <div className="text-sm font-semibold uppercase tracking-[0.14em] text-indigo-600">Today · May 16</div>
                   <div className="mt-1 text-lg font-bold text-neutral-900">Agency schedule</div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
                   Live
                 </span>
@@ -565,11 +565,11 @@ const faqItems = [
                 <div className="absolute bottom-0 left-0 right-0 p-4">
                   <div className="flex items-end justify-between gap-3">
                     <div>
-                      <div className="text-xs font-medium text-white/70">Next up · 10:00 AM</div>
+                      <div className="text-sm font-medium text-white/70">Next up · 10:00 AM</div>
                       <div className="mt-0.5 text-base font-semibold text-white">Green Valley Residences</div>
-                      <div className="mt-1 text-xs text-white/75">Site visit · Agent: Priya Mehta</div>
+                      <div className="mt-1 text-sm text-white/75">Site visit · Agent: Priya Mehta</div>
                     </div>
-                    <span className="shrink-0 rounded-lg bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur">
+                    <span className="shrink-0 rounded-lg bg-white/15 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur">
                       In 18 min
                     </span>
                   </div>
@@ -581,7 +581,7 @@ const faqItems = [
                 <div className="rounded-xl border border-neutral-100 bg-neutral-50/80 p-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="text-sm font-semibold text-neutral-900">Availability</div>
-                    <span className="text-[11px] font-medium text-emerald-600">6 open</span>
+                    <span className="text-xs font-medium text-emerald-600">6 open</span>
                   </div>
                   <div className="mt-3 grid grid-cols-3 gap-1.5">
                     {[
@@ -617,7 +617,7 @@ const faqItems = [
                 <div className="rounded-xl border border-neutral-100 bg-neutral-50/80 p-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="text-sm font-semibold text-neutral-900">Bookings</div>
-                    <span className="text-xs font-medium text-indigo-600">3 today</span>
+                    <span className="text-sm font-medium text-indigo-600">3 today</span>
                   </div>
                   <div className="mt-3 space-y-2">
                     {[
@@ -628,11 +628,11 @@ const faqItems = [
                       <div key={item.time} className="rounded-lg border border-neutral-100 bg-white px-2.5 py-2">
                         <div className="flex items-center justify-between gap-2">
                           <div className="text-sm font-bold text-neutral-900">{item.time}</div>
-                          <span className={`rounded-md px-1.5 py-0.5 text-xs font-semibold ${item.statusClass}`}>
+                          <span className={`rounded-md px-1.5 py-0.5 text-sm font-semibold ${item.statusClass}`}>
                             {item.status}
                           </span>
                         </div>
-                        <div className="mt-1 truncate text-xs font-medium text-neutral-700">{item.title}</div>
+                        <div className="mt-1 truncate text-sm font-medium text-neutral-700">{item.title}</div>
                       </div>
                     ))}
                   </div>
@@ -665,7 +665,7 @@ const faqItems = [
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
                         <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-5">
-                          <div className="text-xs font-semibold uppercase tracking-[0.14em] text-white/70">Agency growth</div>
+                          <div className="text-sm font-semibold uppercase tracking-[0.14em] text-white/70">Agency growth</div>
                           <div className="mt-1 text-lg font-bold text-white sm:text-xl">Confirm more viewings in 30 days</div>
                         </div>
                       </div>
@@ -678,14 +678,14 @@ const faqItems = [
                         ].map((stat) => (
                           <div key={stat.label} className="rounded-xl bg-indigo-50 px-2.5 py-3 text-center">
                             <div className="text-base font-bold text-indigo-700 sm:text-lg">{stat.value}</div>
-                            <div className="mt-0.5 text-[10px] font-medium text-indigo-500 sm:text-[11px]">{stat.label}</div>
+                            <div className="mt-0.5 text-xs font-medium text-indigo-500 sm:text-xs">{stat.label}</div>
                           </div>
                         ))}
                       </div>
                   </div>
 
                   <div className="absolute right-0 -top-10 hidden lg:block w-50 rounded-xl bg-white p-4 drop-shadow-md animate-float">
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">Weekly pipeline</div>
+                      <div className="text-xs font-semibold uppercase tracking-wider text-neutral-400">Weekly pipeline</div>
                       <div className="mt-1 text-sm font-bold text-neutral-900">Viewings confirmed</div>
                       <div className="mt-3 flex items-end gap-2">
                       <div className="h-5 w-3 rounded-full bg-indigo-200" />
@@ -700,9 +700,9 @@ const faqItems = [
                   </div>
 
                   <div className="absolute -bottom-5 left-0 hidden max-w-[16rem] rounded-xl border border-indigo-100 bg-white p-3.5 drop-shadow-xl animate-float lg:block">
-                      <div className="text-[11px] font-semibold uppercase tracking-wider text-indigo-500">New viewing</div>
+                      <div className="text-xs font-semibold uppercase tracking-wider text-indigo-500">New viewing</div>
                       <div className="mt-1 text-sm font-bold text-neutral-900">Green Valley · 11:30 AM</div>
-                      <div className="mt-0.5 text-xs text-neutral-600">Assigned to Priya Mehta · Reminder sent</div>
+                      <div className="mt-0.5 text-sm text-neutral-600">Assigned to Priya Mehta · Reminder sent</div>
                   </div>
               </div>
 
@@ -728,10 +728,10 @@ const faqItems = [
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                              <span className="rounded-md bg-indigo-50 px-2 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-700">
+                              <span className="rounded-md bg-indigo-50 px-2 py-1 text-sm font-semibold uppercase tracking-wider text-indigo-700">
                                 {point.phase}
                               </span>
-                              <span className="rounded-md bg-emerald-50 px-2 py-1 text-xs font-semibold text-emerald-700">
+                              <span className="rounded-md bg-emerald-50 px-2 py-1 text-sm font-semibold text-emerald-700">
                                 {point.metric}
                               </span>
                             </div>

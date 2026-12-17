@@ -204,10 +204,10 @@ export default async function PricingPage() {
                       plan="extraSeat"
                       prefix="Extra seats "
                       suffix="/month + GST"
-                      className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-xs text-neutral-700 drop-shadow-sm"
+                      className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-sm text-neutral-700 drop-shadow-sm"
                     />
                   ) : (
-                    <span key={item.key} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-xs text-neutral-700 drop-shadow-sm">
+                    <span key={item.key} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-sm text-neutral-700 drop-shadow-sm">
                       {item.node}
                     </span>
                   )
@@ -224,11 +224,10 @@ export default async function PricingPage() {
                               </svg>
                           </span>
                           <div>
-                              <div className="text-lg font-bold text-neutral-900">250</div>
-                              <div className="text-xs font-semibold text-neutral-800">Free Bookings</div>
+                              <div className="text-sm font-bold text-neutral-900">250 Free Bookings</div>                              
                           </div>
                       </div>
-                      <div className="text-xs text-neutral-500">Included every month on Starter</div>
+                      <div className="text-sm text-neutral-500">Included every month on Starter</div>
                   </div>
 
                   <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -242,7 +241,7 @@ export default async function PricingPage() {
                               <div className="text-sm font-bold text-neutral-900">Seat-Based Plans</div>
                           </div>
                       </div>
-                      <div className="text-xs text-neutral-500">Add providers anytime you grow</div>
+                      <div className="text-sm text-neutral-500">Add providers anytime you grow</div>
                   </div>
 
                   <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -256,7 +255,7 @@ export default async function PricingPage() {
                               <div className="text-sm font-bold text-neutral-900">Transparent INR</div>
                           </div>
                       </div>
-                      <div className="text-xs text-neutral-500">No per-booking fees on Starter</div>
+                      <div className="text-sm text-neutral-500">No per-booking fees on Starter</div>
                   </div>
               </div>
               </ScreenGate>
@@ -362,7 +361,7 @@ export default async function PricingPage() {
 
                     <div className="mt-5 flex flex-wrap gap-2">
                       {["Add anytime", "No platform switch", "Works on all plans"].map((chip) => (
-                        <span key={chip} className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-white">{chip}</span>
+                        <span key={chip} className="rounded-full border border-white/15 bg-white/10 px-3 py-1 text-sm font-medium text-white">{chip}</span>
                       ))}
                     </div>
 
@@ -384,7 +383,7 @@ export default async function PricingPage() {
                         <div key={point.title} className={`group flex gap-3 rounded-2xl border bg-white p-3.5 drop-shadow-sm transition duration-300 hover:-translate-y-0.5 hover:drop-shadow-md sm:gap-4 sm:p-4 ${point.border}`}>
                             <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition group-hover:scale-105 ${point.iconBg}`}>{point.icon}</div>
                             <div className="min-w-0">
-                            <p className="font-semibold text-neutral-900">{point.title}</p>
+                            <div className="font-semibold text-neutral-900">{point.title}</div>
                             <p className="mt-0.5 text-sm text-neutral-500">{point.detail}</p>
                             </div>
                         </div>

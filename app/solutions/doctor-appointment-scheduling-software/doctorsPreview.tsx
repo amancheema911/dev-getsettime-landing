@@ -30,7 +30,7 @@ const SCHEDULE_ROWS = [
     reason: "+ Quick Book",
     mode: "20 min",
     status: "open",
-    statusLabel: "Open",
+    statusLabel: "open",
   },
   {
     id: "t-1200",
@@ -49,8 +49,8 @@ const SCHEDULE_ROWS = [
     initials: "+",
     reason: "+ Quick Book",
     mode: "20 min",
-    status: "open",
-    statusLabel: "Open",
+    status: "pending",
+    statusLabel: "pending",
   },
 ] as const;
 
@@ -84,10 +84,10 @@ export default function DoctorsPreview() {
         </div>
 
         <div className="inline-flex items-center rounded-xl border border-slate-200/85 bg-slate-50/90 p-1">
-            <div className="rounded-lg px-2.5 py-1 text-[11px] font-semibold bg-white text-[#111827] shadow-2xs ring-1 ring-slate-200/70">
+            <div className="rounded-lg px-2.5 py-1 text-xs font-semibold bg-white text-[#111827] shadow-2xs ring-1 ring-slate-200/70">
             Today, Dec 9
             </div>
-            <div className="rounded-lg px-2.5 py-1 text-[11px] font-semibold text-slate-500">
+            <div className="rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-500">
             Tomorrow, Dec 10
             </div>
         </div>
@@ -110,150 +110,108 @@ export default function DoctorsPreview() {
                 }`}
             >
                 <div className="flex items-center gap-3 min-w-0">
-                <span
-                    className={`w-[64px] shrink-0 text-[11.5px] font-bold tabular-nums ${
-                    isActive ? "text-[#5B5DFE]" : "text-slate-500"
-                    }`}
-                >
-                    {row.time}
-                </span>
-
-                <span
-                    className={`hidden sm:block h-5 w-[2px] rounded-full ${
-                    isActive
-                        ? "bg-[#5B5DFE]"
-                        : isOpen
-                        ? "bg-slate-200"
-                        : "bg-slate-200/80"
-                    }`}
-                />
-
-                <div
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[11px] font-bold ${
-                    isOpen
-                        ? "border border-dashed border-slate-300 bg-white text-slate-400"
-                        : isActive
-                        ? "bg-[#5B5DFE] text-white"
-                        : "bg-slate-100 text-slate-700"
-                    }`}
-                >
-                    {isOpen ? (
-                    <svg
-                        className="h-3.5 w-3.5"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path d="M5 12h14" />
-                        <path d="M12 5v14" />
-                    </svg>
-                    ) : (
-                    row.initials
-                    )}
-                </div>
-
-                <div className="min-w-0">
-                    <div className="flex items-center gap-2">
                     <span
-                        className={`truncate text-[13px] font-bold ${
-                        isOpen ? "text-slate-500" : "text-[#111827]"
+                        className={`w-[64px] shrink-0 text-[11.5px] font-bold tabular-nums ${
+                        isActive ? "text-[#5B5DFE]" : "text-slate-500"
                         }`}
                     >
-                        {row.patient}
+                        {row.time}
                     </span>
-                    </div>
-                    <div className="mt-0.5 flex items-center gap-1.5 text-[11px] text-slate-500">
+
                     <span
-                        className={`font-medium ${
+                        className={`hidden sm:block h-5 w-[2px] rounded-full ${
+                        isActive
+                            ? "bg-[#5B5DFE]"
+                            : isOpen
+                            ? "bg-slate-200"
+                            : "bg-slate-200/80"
+                        }`}
+                    />
+
+                    <div
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold ${
                         isOpen
-                            ? "text-[#5B5DFE] font-semibold"
-                            : "text-slate-500"
+                            ? "border border-dashed border-slate-300 bg-white text-slate-400"
+                            : isActive
+                            ? "bg-[#5B5DFE] text-white"
+                            : "bg-slate-100 text-slate-700"
                         }`}
                     >
-                        {row.reason}
-                    </span>
-                    <span className="text-slate-300">·</span>
-                    <span className="truncate text-slate-400">
-                        {row.mode}
-                    </span>
+                        {isOpen ? (
+                        <svg
+                            className="h-3.5 w-3.5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M5 12h14" />
+                            <path d="M12 5v14" />
+                        </svg>
+                        ) : (
+                        row.initials
+                        )}
                     </div>
-                </div>
+
+                    <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                        <span
+                            className={`truncate text-[13px] font-bold ${
+                            isOpen ? "text-slate-500" : "text-[#111827]"
+                            }`}
+                        >
+                            {row.patient}
+                        </span>
+                        </div>
+                        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500">
+                        <span
+                            className={`font-medium ${
+                            isOpen
+                                ? "text-[#5B5DFE] font-semibold"
+                                : "text-slate-500"
+                            }`}
+                        >
+                            {row.reason}
+                        </span>
+                        <span className="text-slate-300">·</span>
+                        <span className="truncate text-slate-400">
+                            {row.mode}
+                        </span>
+                        </div>
+                    </div>
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
                 {row.status === "checked_in" && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100/90 px-2.5 py-0.5 text-[10.5px] font-semibold text-slate-700">
-                    <svg
-                        className="h-3 w-3 text-emerald-600"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                    >
-                        <circle cx="12" cy="12" r="10" />
-                        <path d="m9 12 2 2 4-4" />
-                    </svg>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100/90 px-2.5 py-0.5 text-xs font-semibold text-slate-700">                       
                     <span>{row.statusLabel}</span>
                     </span>
                 )}
 
                 {row.status === "up_next" && (
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#5B5DFE] px-2.5 py-0.5 text-[10.5px] font-semibold text-white shadow-2xs">
-                    <svg
-                        className="h-2.5 w-2.5"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" />
-                    </svg>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#5B5DFE] px-2.5 py-0.5 text-xs font-semibold text-white shadow-2xs">                    
                     <span>{row.statusLabel}</span>
                     </span>
                 )}
 
                 {row.status === "open" && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50/80 px-2.5 py-0.5 text-[10.5px] font-semibold text-emerald-700">
-                    <span>Open</span>
-                    <svg
-                        className="h-3 w-3 opacity-75"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path d="m9 18 6-6-6-6" />
-                    </svg>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50/80 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                    <span>Open</span>                    
+                    </span>
+                )}
+
+                {row.status === "pending" && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50/80 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
+                    <span>Pending</span>                    
                     </span>
                 )}
 
                 {row.status === "confirmed" && (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/90 bg-emerald-50/90 px-2.5 py-0.5 text-[10.5px] font-semibold text-emerald-700">
-                    <svg
-                        className="h-3 w-3 text-emerald-600"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        aria-hidden="true"
-                    >
-                        <path d="M20 6 9 17l-5-5" />
-                    </svg>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/90 bg-emerald-50/90 px-2.5 py-0.5 text-xs font-semibold text-emerald-700">
+                    
                     <span>{row.statusLabel}</span>
                     </span>
                 )}
@@ -264,12 +222,12 @@ export default function DoctorsPreview() {
         </div>
 
         <div className="mt-4 pt-3.5 border-t border-slate-100">
-        <div className="flex items-center justify-between text-xs">
+        <div className="flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
             <span className="font-bold text-[#111827] tabular-nums">
                 {UTILIZATION.percentage}% Daily Utilisation
             </span>
-            <span className="hidden sm:inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700">
+            <span className="hidden sm:inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
                 Optimal Flow
             </span>
             </div>

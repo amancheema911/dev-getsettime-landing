@@ -16,7 +16,7 @@ function FooterLinkList({ links }: { links: readonly FooterNavLink[] }) {
           <Link
             href={link.href}
             aria-label={link.label}
-            className="group flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-slate-600 transition-colors duration-200 hover:text-indigo-700"
+            className="group flex items-center gap-2 rounded-lg px-2 py-1.5 text-[15px] text-slate-600 transition-colors duration-200 hover:text-indigo-700"
           >
             <span
               className="h-1 w-1 shrink-0 rounded-full bg-slate-300 transition-colors group-hover:bg-indigo-500"
@@ -187,7 +187,7 @@ export default function Footer() {
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
               <div>
                   <div className="font-semibold text-neutral-900">Stay Updated</div>
-                  <div>Get the latest updates, tips, and scheduling best practices delivered to your inbox.</div>
+                  <p>Get the latest updates, tips, and scheduling best practices delivered to your inbox.</p>
               </div>
               <Newsletter className="flex flex-col sm:flex-row gap-3" />
             </div>
@@ -196,7 +196,7 @@ export default function Footer() {
           {/* Bottom Bar */}
           <div className="py-4 border-t border-neutral-200 text-sm">
             <div className="flex flex-col sm:flex-row gap-4">
-              <div>© 2026 {APP_NAME}. All rights reserved.</div>
+              <p>© 2026 {APP_NAME}. All rights reserved.</p>
             </div>
           </div>
         </div>

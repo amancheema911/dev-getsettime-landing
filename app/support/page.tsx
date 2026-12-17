@@ -167,9 +167,9 @@ export default function ContactUs() {
                           <div key={item.time} className="flex items-center justify-between rounded-lg bg-neutral-50 px-3 sm:px-4 py-2 sm:py-3">
                             <div>
                               <div className="text-sm sm:text-base font-medium text-neutral-900">{item.title}</div>
-                              <div className="text-xs sm:text-sm text-neutral-600">{item.time}</div>
+                              <div className="text-sm sm:text-sm text-neutral-600">{item.time}</div>
                             </div>
-                            <span className="rounded-md bg-emerald-50 px-2 sm:px-3 py-1 text-xs sm:text-sm font-medium text-emerald-700">Confirmed</span>
+                            <span className="rounded-md bg-emerald-50 px-2 sm:px-3 py-1 text-sm sm:text-sm font-medium text-emerald-700">Confirmed</span>
                           </div>
                         ))}
                       </div>

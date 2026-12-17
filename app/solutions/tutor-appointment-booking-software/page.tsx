@@ -268,7 +268,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                         <div className="text-sm font-bold text-neutral-900">Self-Scheduling</div>
                                     </div>
                                 </div>
-                                <div className="text-xs text-neutral-500">Student books a session; the system manages itself</div>
+                                <div className="text-sm text-neutral-500">Student books a session; the system manages itself</div>
                             </div>
 
                             <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -282,7 +282,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                         <div className="text-sm font-bold text-neutral-900">Session Management</div>
                                     </div>
                                 </div>
-                                <div className="text-xs text-neutral-500">Create sessions, make booking rules</div>
+                                <div className="text-sm text-neutral-500">Create sessions, make booking rules</div>
                             </div>
 
                             <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -296,7 +296,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                         <div className="text-sm font-bold text-neutral-900">Great Experience</div>
                                     </div>
                                 </div>
-                                <div className="text-xs text-neutral-500">Minimum admin tasks, getting more time for tutoring</div>
+                                <div className="text-sm text-neutral-500">Minimum admin tasks, getting more time for tutoring</div>
                             </div>
                         </div>
                         </ScreenGate>
@@ -318,7 +318,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                 </div>
                                 <div className="flex items-center gap-1.5 sm:gap-2">
                                     <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-green-600 animate-pulse"></div>
-                                    <span className="text-[10px] sm:text-xs font-medium text-neutral-700">LIVE</span>
+                                    <span className="text-xs sm:text-sm font-medium text-neutral-700">LIVE</span>
                                 </div>
                             </div>
                             </ScreenGate>
@@ -328,11 +328,11 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                     {/* Header */}
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="min-w-0">
-                                            <div className="text-xs font-medium text-neutral-500">Good morning, Sarah</div>
+                                            <div className="text-sm font-medium text-neutral-500">Good morning, Sarah</div>
                                             <div className="truncate text-base font-bold tracking-tight text-neutral-900 sm:text-lg">Your teaching day at a glance</div>
                                         </div>
                                         <div className="flex shrink-0 items-center flex-row flex-wrap justify-end gap-2">
-                                            <span className="hidden rounded-xl border border-neutral-200/80 bg-white px-2.5 py-1.5 text-xs font-semibold text-neutral-600 shadow-sm sm:inline">Thu, Mar 19</span>
+                                            <span className="hidden rounded-xl border border-neutral-200/80 bg-white px-2.5 py-1.5 text-sm font-semibold text-neutral-600 shadow-sm sm:inline">Thu, Mar 19</span>
                                         </div>
                                     </div>
                                     
@@ -342,10 +342,10 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                             <div className="flex items-center gap-2">
                                                 <div>
                                                     <div className="text-sm font-bold text-neutral-900">Today&apos;s lesson runway</div>
-                                                    <div className="text-xs text-neutral-500">4 sessions · online & in-person</div>
+                                                    <div className="text-sm text-neutral-500">4 sessions · online & in-person</div>
                                                 </div>
                                             </div>
-                                            <span className="rounded-full bg-indigo-600 px-3 py-1 text-xs font-semibold uppercase text-white">Now 09:00</span>
+                                            <span className="rounded-full bg-indigo-600 px-3 py-1 text-xs uppercase text-white">Now 09:00</span>
                                         </div>
                                         <div className="relative overflow-hidden rounded-xl border border-neutral-200/80 h-24">
                                             <div className="absolute inset-0 flex">
@@ -353,7 +353,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                                     <div key={i} className={`flex-1 border-r border-neutral-200/60 ${i === 4 ? "border-r-0" : ""}`} />
                                                 ))}
                                             </div>
-                                            <div className="absolute inset-x-0 top-0 flex justify-between px-2 pt-1.5 text-xs font-semibold tabular-nums text-neutral-400">
+                                            <div className="absolute inset-x-0 top-0 flex justify-between px-2 pt-1.5 text-xs tabular-nums text-neutral-400">
                                                 {["09", "11", "13", "15", "17"].map((t) => (
                                                     <span key={t}>{t}:00</span>
                                                 ))}
@@ -364,7 +364,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                                 { label: "Python", left: "58%", width: "18%", top: "30%", color: "from-emerald-500 to-teal-600", meta: "Trial" },
                                             ].map((block) => (
                                                 <div key={block.label}
-                                                    className={`absolute overflow-hidden rounded-lg bg-gradient-to-br ${block.color} px-2 py-1 text-white shadow-md ${block.pulse ? "ring-2 ring-indigo-500 ring-offset-1 ring-offset-neutral-50" : ""}`}
+                                                    className={`absolute overflow-hidden rounded-lg bg-gradient-to-br ${block.color} px-2 py-1 text-xs text-white shadow-md ${block.pulse ? "ring-2 ring-indigo-500 ring-offset-1 ring-offset-neutral-50" : ""}`}
                                                     style={{ left: block.left, width: block.width, top: block.top }}
                                                 >
                                                     <div className="truncate text-xs font-bold leading-tight">{block.label}</div>
@@ -408,20 +408,20 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                             {/* Next lesson — under schedule column */}
                                             <div className="relative overflow-hidden rounded-2xl border border-indigo-200/60 bg-gradient-to-br from-indigo-600 via-indigo-600 to-sky-500 p-3 text-white shadow-lg">
                                                 <div className="relative space-y-2.5">
-                                                    <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide">
+                                                    <div className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs uppercase tracking-wide">
                                                         Next · 12 min
                                                     </div>
                                                     <div className="space-y-1">
-                                                        <div className="text-sm font-bold leading-snug sm:text-base">SAT Math with Ava Chen</div>
-                                                        <div className="text-xs leading-relaxed text-indigo-100">09:00 – 09:55 · Google Meet</div>
-                                                        <div className="text-xs text-indigo-200/90">Weekly series · 12 sessions</div>
+                                                        <div className="text-sm font-bold leading-snug">SAT Math with Ava Chen</div>
+                                                        <div className="text-sm leading-relaxed text-indigo-100">09:00 – 09:55 · Google Meet</div>
+                                                        <div className="text-sm text-indigo-200/90">Weekly series · 12 sessions</div>
                                                     </div>
                                                     <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-1">
                                                         {["Meet option", "Reminder on", "Seat held"].map((chip) => (
-                                                            <span key={chip} className="rounded-lg border border-white/15 bg-white/10 px-1 py-1 text-center text-xs leading-tight">{chip}</span>
+                                                            <span key={chip} className="rounded-lg border border-white/15 bg-white/10 px-1 py-1 text-center text-sm leading-tight">{chip}</span>
                                                         ))}
                                                     </div>
-                                                    <span className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-xs font-bold text-indigo-700 shadow-sm">
+                                                    <span className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-bold text-indigo-700 shadow-sm">
                                                         <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
                                                         Join Google Meet
                                                     </span>
@@ -506,10 +506,10 @@ export default function TutorAppointmentBookingSoftwarePage() {
                             <div className="rounded-xl border border-slate-100 bg-white p-3 drop-shadow-sm md:p-3">
                                 <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                                     <div className="flex items-start gap-2">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-indigo-600 text-xs font-semibold text-white">01</span>
+                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-indigo-600 text-sm font-semibold text-white">01</span>
                                         <div className="min-w-0">
                                             <div className="text-sm font-semibold text-neutral-900">Today&apos;s lessons</div>
-                                            <div className="truncate text-xs text-neutral-500">Schedule · Google Meet · conflicts cleared</div>
+                                            <div className="truncate text-sm text-neutral-500">Schedule · Google Meet · conflicts cleared</div>
                                         </div>
                                     </div>
                                 </div>
@@ -521,14 +521,14 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                     ].map((item, index) => (
                                         <div key={item.time} className={`flex gap-2 flex-col rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 min-[450px]:flex-row sm:items-start sm:gap-3 ${index >= 2 ? "hidden sm:flex" : ""}`}>
                                             <div className="shrink-0 min-[450px]:w-11 sm:pt-0.5 sm:text-center">
-                                                <div className="text-xs font-bold text-neutral-900">{item.time}</div>
+                                                <div className="text-sm font-bold text-neutral-900">{item.time}</div>
                                             </div>
                                             <div className="min-w-0 flex-1">
                                                 <div className="flex flex-wrap gap-1 flex-row sm:items-start justify-between sm:gap-2">
                                                     <div className="truncate text-sm font-semibold text-neutral-900">{item.title}</div>
-                                                    <span className={`w-fit shrink-0 rounded-full border px-2 py-1 text-xs font-semibold ${item.statusClass}`}>{item.status}</span>
+                                                    <span className={`w-fit shrink-0 rounded-full border px-2 py-1 text-sm font-semibold ${item.statusClass}`}>{item.status}</span>
                                                 </div>
-                                                <div className="truncate text-xs text-neutral-500">{item.meta}</div>
+                                                <div className="truncate text-sm text-neutral-500">{item.meta}</div>
                                             </div>
                                         </div>
                                     ))}
@@ -539,10 +539,10 @@ export default function TutorAppointmentBookingSoftwarePage() {
                             <div className="grid gap-3 sm:grid-cols-5">
                                 <div className="rounded-xl md:border md:border-slate-100 md:bg-white md:p-3 md:drop-shadow-sm sm:col-span-3">
                                     <div className="flex items-start gap-2">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-600 text-xs font-bold text-white">02</span>
+                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-600 text-sm font-bold text-white">02</span>
                                         <div>
                                             <div className="text-sm font-semibold text-neutral-900">Students &amp; bookings</div>
-                                            <div className="text-xs text-neutral-500">Status from the calendar</div>
+                                            <div className="text-sm text-neutral-500">Status from the calendar</div>
                                         </div>
                                     </div>
 
@@ -556,9 +556,9 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                                 <div className="flex items-center justify-between gap-2">
                                                     <div className="min-w-0">
                                                         <div className="truncate text-sm font-semibold text-neutral-900">{student.name}</div>
-                                                        <div className="truncate text-xs text-neutral-500">{student.pkg}</div>
+                                                        <div className="truncate text-sm text-neutral-500">{student.pkg}</div>
                                                     </div>
-                                                    <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${student.statusClass}`}>{student.status}</span>
+                                                    <span className={`shrink-0 rounded-full border px-2 py-0.5 text-xs font-semibold ${student.statusClass}`}>{student.status}</span>
                                                 </div>
                                             </div>
                                         ))}
@@ -568,10 +568,10 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                 <ScreenGate minWidth={640}>
                                 <div className="rounded-xl md:border md:border-slate-100 md:bg-white md:p-3 md:drop-shadow-sm sm:col-span-2">
                                     <div className="flex items-start gap-2">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-600 text-xs font-bold text-white">03</span>
+                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-600 text-sm font-bold text-white">03</span>
                                         <div>
                                             <div className="text-sm font-semibold text-neutral-900">Availability</div>
-                                            <div className="text-xs text-neutral-500">Shareable booking windows</div>
+                                            <div className="text-sm text-neutral-500">Shareable booking windows</div>
                                         </div>
                                     </div>
                                     <div className="mt-3 grid grid-cols-2 gap-1.5">
@@ -585,7 +585,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                         ].map((slot) => (
                                             <span
                                                 key={slot.label}
-                                                className={`rounded-lg px-2 py-1.5 text-center text-[11px] font-semibold ${
+                                                className={`rounded-lg px-2 py-1.5 text-center text-xs font-semibold ${
                                                     slot.open
                                                         ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
                                                         : "border border-red-200 bg-red-50 text-red-700 line-through"
@@ -598,9 +598,9 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                     <div className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-2">
                                         <div className="flex items-center gap-1.5">
                                             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                                            <span className="text-xs font-bold uppercase tracking-wide text-emerald-700">Active link</span>
+                                            <span className="text-sm font-bold uppercase tracking-wide text-emerald-700">Active link</span>
                                         </div>
-                                        <div className="mt-1 text-xs font-medium text-neutral-700">Shared on website, WhatsApp &amp; email</div>
+                                        <div className="mt-1 text-sm font-medium text-neutral-700">Shared on website, WhatsApp &amp; email</div>
                                     </div>
                                 </div>
                                 </ScreenGate>

@@ -233,7 +233,7 @@ export default function Eventtype() {
               <div className="relative overflow-hidden rounded-2xl bg-white/95 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.09),0_4px_16px_-2px_rgba(15,23,42,0.04),0_0_0_1px_rgba(15,23,42,0.05)] backdrop-blur-md">
                 <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6">
                   <h2 className="text-sm font-bold tracking-tight text-slate-900 sm:text-base">Select meeting type</h2>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-600">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
                     <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
                     Interactive
                   </span>
@@ -263,13 +263,13 @@ export default function Eventtype() {
                             <span className="flex flex-wrap items-center gap-2">
                               <span className={`text-sm font-bold ${item.titleStyle}`}>{item.label}</span>
                               {item.badge ? (
-                                <span className="rounded-md bg-emerald-100/90 px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-emerald-700 uppercase">
+                                <span className="rounded-md bg-emerald-100/90 px-1.5 py-0.5 text-xs font-semibold tracking-wider text-emerald-700 uppercase">
                                   {item.badge}
                                 </span>
                               ) : null}
                             </span>
-                            <span className="mt-1 block text-xs font-medium text-slate-700 sm:text-[13px]">{item.audience}</span>
-                            <span className="mt-0.5 block truncate text-[11px] text-slate-500">{item.detail}</span>
+                            <span className="mt-1 block text-sm font-medium text-slate-700 sm:text-[13px]">{item.audience}</span>
+                            <span className="mt-0.5 block truncate text-xs text-slate-500">{item.detail}</span>
                           </span>
                         </span>
                         <span
@@ -285,7 +285,7 @@ export default function Eventtype() {
                 </div>
 
                 <div className="border-t border-slate-100 bg-slate-50/90 px-4 py-3.5 sm:px-6">
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                     <span className="font-medium text-slate-500">Preset:</span>
                     <div key={selected} className="animate-fade-in flex flex-wrap items-center gap-2">
                       <MetaPill icon={<Icon name="clock" className="h-3.5 w-3.5 text-slate-400" />} value={preset.duration} />

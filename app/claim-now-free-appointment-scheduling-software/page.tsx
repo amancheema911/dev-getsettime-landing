@@ -421,7 +421,7 @@ export default function FreeBookingPage() {
                           
                           <div className="free-booking-feature flex flex-wrap gap-1">
                               {trustItems.map((t) => (
-                              <span key={t.label} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-xs text-neutral-700 drop-shadow-sm">
+                              <span key={t.label} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-sm text-neutral-700 drop-shadow-sm">
                                   <TrustIcon type={t.icon} />
                                   {t.label}
                               </span>
@@ -455,7 +455,7 @@ export default function FreeBookingPage() {
                                   <span className="text-[#3D3AF3]">{s.icon}</span>
                                   <div className="flex flex-col items-center sm:items-start sm:justify-center text-center sm:text-left">
                                     <span className="text-xl font-bold text-indigo-700">{s.value}</span>
-                                    <span className="text-xs text-neutral-500">{s.label}</span>
+                                    <span className="text-sm text-neutral-500">{s.label}</span>
                                   </div>
                               </div>
                               ))}
@@ -488,7 +488,7 @@ export default function FreeBookingPage() {
                         <div className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full ${item.bg}`}>
                           <span className={`${item.color}`} dangerouslySetInnerHTML={{ __html: item.icon }} />
                         </div>
-                        <div className="text-xs sm:text-sm font-semibold text-slate-700">{item.title}</div>
+                        <div className="text-sm sm:text-sm font-semibold text-slate-700">{item.title}</div>
                       </div>
                     );
                   })}
@@ -553,7 +553,7 @@ export default function FreeBookingPage() {
                       <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white drop-shadow-lg transition-all duration-300 group-hover:-translate-y-1 group-hover:drop-shadow-lg sm:h-20 sm:w-20">
                         <span className={item.color} dangerouslySetInnerHTML={{ __html: item.icon }}/>
                       </div>
-                      <span className="mt-4 text-xs font-semibold uppercase tracking-wide text-indigo-600 sm:mt-6 sm:text-sm sm:normal-case sm:tracking-normal">{item.step}</span>
+                      <span className="mt-4 text-sm font-semibold uppercase tracking-wide text-indigo-600 sm:mt-6 sm:text-sm sm:normal-case sm:tracking-normal">{item.step}</span>
                       <div className="mt-2 text-md font-semibold text-neutral-900">{item.title}</div>
                       <p>{item.description}</p>
                     </div>
@@ -701,7 +701,7 @@ export default function FreeBookingPage() {
                       </Link>
                     </div>
 
-                    <div className="flex flex-wrap gap-2 text-xs text-white/90">
+                    <div className="flex flex-wrap gap-2 text-sm text-white/90">
                       <div className="flex items-center gap-1">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-3 w-3 shrink-0">
                           <circle cx="12" cy="12" r="10" />

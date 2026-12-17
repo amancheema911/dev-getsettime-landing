@@ -188,7 +188,7 @@ export function BlogList({ posts, postsPerPage = 12 }: BlogListProps) {
             ) : (
               <>
                 <span>Load More</span>
-                <span className="px-2.5 py-1 text-xs bg-white/20 rounded-full">{remainingPosts} remaining</span>
+                <span className="px-2.5 py-1 text-sm bg-white/20 rounded-full">{remainingPosts} remaining</span>
                 <svg className="w-5 h-5 transition-transform duration-300 group-hover:translate-y-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
                 </svg>

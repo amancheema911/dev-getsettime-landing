@@ -192,15 +192,15 @@ export default function AvailabilityFeature() {
                     </span>
                     <div className="min-w-0">
                       <div className="flex items-center gap-1.5">
-                        <span className="text-[11px] font-bold text-slate-900 sm:text-xs">Availability</span>
+                        <span className="text-xs font-bold text-slate-900 sm:text-sm">Availability</span>
                         <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                       </div>
-                      <div className="truncate text-[9px] font-medium text-slate-500 sm:text-[10px]">
+                      <div className="truncate text-xs font-medium text-slate-500 sm:text-xs">
                         Working Hours (EST) • 3 Calendars Synced
                       </div>
                     </div>
                   </div>
-                  <span className="shrink-0 rounded-md border border-indigo-200/70 bg-indigo-50 px-1.5 py-0.5 text-[9px] font-semibold text-indigo-700 sm:px-2 sm:text-[10px]">
+                  <span className="shrink-0 rounded-md border border-indigo-200/70 bg-indigo-50 px-1.5 py-0.5 text-xs font-semibold text-indigo-700 sm:px-2 sm:text-xs">
                     Default
                   </span>
                 </div>
@@ -209,14 +209,14 @@ export default function AvailabilityFeature() {
                   <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5 sm:mb-3 sm:pb-3">
                     <div className="flex min-w-0 items-center gap-2">
                       <Clock className="h-3.5 w-3.5 shrink-0 text-indigo-600" />
-                      <span className="truncate text-[11px] font-bold text-slate-800 sm:text-xs">Weekly Hours</span>
+                      <span className="truncate text-xs font-bold text-slate-800 sm:text-sm">Weekly Hours</span>
                     </div>
-                    <span className="hidden shrink-0 text-[10px] font-medium text-slate-400 min-[380px]:inline">
+                    <span className="hidden shrink-0 text-xs font-medium text-slate-400 min-[380px]:inline">
                       Recurring schedule
                     </span>
                   </div>
 
-                  <div className="space-y-1.5 text-[10px] sm:space-y-2 sm:text-[11px]">
+                  <div className="space-y-1.5 text-xs sm:space-y-2 sm:text-xs">
                     {WEEKLY_HOURS.map((row) => {
                       if (!row.enabled) {
                         return (
@@ -293,13 +293,13 @@ export default function AvailabilityFeature() {
                         <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-amber-50 text-amber-600">
                           <CalendarX className="h-3 w-3" />
                         </span>
-                        <span className="truncate text-[11px] font-bold text-slate-900">Date Exceptions</span>
+                        <span className="truncate text-xs font-bold text-slate-900">Date Exceptions</span>
                       </div>
-                      <span className="shrink-0 rounded bg-amber-50 px-1.5 py-0.5 text-[9px] font-semibold tracking-wider text-amber-700 uppercase">
+                      <span className="shrink-0 rounded bg-amber-50 px-1.5 py-0.5 text-xs font-semibold tracking-wider text-amber-700 uppercase">
                         Override
                       </span>
                     </div>
-                    <div className="space-y-1.5 text-[10px]">
+                    <div className="space-y-1.5 text-xs">
                       <div className="flex items-center justify-between gap-2 rounded-lg border border-slate-100 bg-slate-50 px-2 py-1">
                         <span className="font-semibold text-slate-700">Dec 24 – 26</span>
                         <span className="shrink-0 font-semibold text-rose-600">Closed</span>
@@ -317,13 +317,13 @@ export default function AvailabilityFeature() {
                         <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-sky-50 text-sky-600">
                           <Sliders className="h-3 w-3" />
                         </span>
-                        <span className="truncate text-[11px] font-bold text-slate-900">Booking Rules</span>
+                        <span className="truncate text-xs font-bold text-slate-900">Booking Rules</span>
                       </div>
-                      <span className="shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-700">
+                      <span className="shrink-0 rounded bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-700">
                         Active
                       </span>
                     </div>
-                    <div className="flex flex-wrap gap-1.5 text-[10px]">
+                    <div className="flex flex-wrap gap-1.5 text-xs">
                       <span className="inline-flex items-center gap-1 rounded-md border border-slate-200/80 bg-slate-50 px-2 py-1 font-medium text-slate-700">
                         <Hourglass className="h-2.5 w-2.5 text-sky-500" /> 15m Buffer
                       </span>

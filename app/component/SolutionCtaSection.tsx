@@ -59,7 +59,7 @@ export default function SolutionCtaSection({
                       </div>
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-white sm:text-base">{item.title}</p>
-                        <p className="text-xs text-white/85 sm:text-sm">{item.description}</p>
+                        <p className="text-sm text-white/85 sm:text-sm">{item.description}</p>
                       </div>
                     </div>
                   ))}
@@ -73,7 +73,7 @@ export default function SolutionCtaSection({
                           {item.icon}
                           <div className="min-w-0">
                             <div className="text-sm font-bold text-indigo-950">{item.title}</div>
-                            <div className="text-xs text-slate-500">{item.description}</div>
+                            <div className="text-sm text-slate-500">{item.description}</div>
                           </div>
                         </div>
                       ))}

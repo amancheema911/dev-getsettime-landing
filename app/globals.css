@@ -7,15 +7,15 @@ html {
 
 body {
   color: var(--color-neutral-700);
-  font-family: var(--font-roboto);
-  letter-spacing: .4px;
-  word-spacing: 1px;
-  font-size: 15px;
-  overflow-x: clip;
+  font-family: var(--font-geist);
+  font-size: 16px;  
 }
 
 p{
-  font-size: 15px;
+  font-size: 16px;
+  letter-spacing: .2px;
+  word-spacing: 1px;
+  font-weight: 300;
 }
 
 /* Animations */
@@ -289,8 +289,12 @@ p{
   .pricing-slide { width: calc((100% - 1.5rem) / 2); }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .pricing-slide { width: calc((100% - 3rem) / 3); }
+}
+
+@media (min-width: 1280px) {
+  .pricing-slide { width: calc((100% - 4.5rem) / 4); }
 }
 
 /* Pricing carousel controls follow the same breakpoints as the card widths. */
@@ -303,8 +307,12 @@ p{
   .pricing-slider-controls[data-tier-count="2"] { display: none; }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .pricing-slider-controls[data-tier-count="3"] { display: none; }
+}
+
+@media (min-width: 1280px) {
+  .pricing-slider-controls[data-tier-count="4"] { display: none; }
 }
 
 .pricing-slider-arrow {
@@ -319,8 +327,12 @@ p{
   .pricing-slider-arrow[data-tier-count="2"] { display: none; }
 }
 
-@media (min-width: 1280px) {
+@media (min-width: 1024px) {
   .pricing-slider-arrow[data-tier-count="3"] { display: none; }
+}
+
+@media (min-width: 1280px) {
+  .pricing-slider-arrow[data-tier-count="4"] { display: none; }
 }
 
 /* FeatureHero product stage */

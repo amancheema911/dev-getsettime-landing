@@ -1,7 +1,7 @@
 "use client";
-
 import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
+import Heading from "./Heading";
 
 export interface TestimonialItem {
   id: number | string;
@@ -64,8 +64,8 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
       <p className="mt-3 flex-1 text-neutral-600">{review}</p>
       <div className="mt-6 flex items-center gap-3">
         <div className="min-w-0 text-left">
-          <p className="font-bold text-neutral-900">{item.name}</p>
-          <p className="text-sm text-neutral-500">{item.role}</p>
+          <div className="font-medium text-neutral-900">{item.name}</div>
+          <div className="text-sm text-neutral-500">{item.role}</div>
         </div>
       </div>
     </article>
@@ -133,13 +133,12 @@ export const TestimonialSlider = ({
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="space-y-3 text-center">
-          <div className="inline-flex items-center gap-3 rounded-full border border-indigo-200 bg-white/80 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-indigo-600 drop-shadow-sm backdrop-blur">
-            <span className="h-2 w-2 rounded-full bg-indigo-500" />
-            {badgeLabel}
-          </div>
-          <h2 className="text-3xl font-bold text-neutral-900 md:text-5xl">{title}</h2>
-          <p>{description}</p>
+        <div className="space-y-3 text-center">          
+          <Heading
+            badge={badgeLabel}
+            title={title}
+            description={description}
+          />
         </div>
 
         <div

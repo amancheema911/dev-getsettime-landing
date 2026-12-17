@@ -141,7 +141,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                     </div>
                     <div className="flex-1">
                       <div className="text-xs font-medium text-neutral-500 uppercase tracking-wider mb-1">Previous</div>
-                      <p className="font-semibold text-neutral-900 group-hover:text-indigo-600">{prevPost.title}</p>
+                      <h2 className="font-semibold text-neutral-900 group-hover:text-indigo-600">{prevPost.title}</h2>
                     </div>
                   </Link>
                 ) : (
@@ -152,7 +152,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                       </svg>
                     </div>
                     <div className="flex-1">
-                      <div className="text-xs font-medium text-neutral-500 uppercase tracking-wider">Back to</div>
+                      <div className="text-sm font-medium text-neutral-500 uppercase tracking-wider">Back to</div>
                       <p className="font-semibold text-neutral-900 group-hover:text-indigo-600">All Articles</p>
                     </div>
                   </Link>
@@ -162,7 +162,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                   <Link href={`/blog/${nextPost.slug}`} aria-label="Next Post - Blog" className="group flex items-center gap-4 p-5 bg-gradient-to-r from-indigo-600 to-blue-500 rounded-2xl drop-shadow-md hover:drop-shadow-xl transition-all duration-300 hover:-translate-y-1 text-white">
                     <div className="flex-1 text-right">
                       <div className="text-xs font-medium text-white/70 uppercase tracking-wider">Next</div>
-                      <p className="font-semibold text-white">{nextPost.title}</p>
+                      <h2 className="font-semibold text-white">{nextPost.title}</h2>
                     </div>
                     <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
                       <svg className="w-5 h-5 text-white group-hover:translate-x-0.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -173,7 +173,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
                 ) : (
                   <Link href="/blog" aria-label="More Posts - Blog" className="group flex items-center gap-4 p-5 bg-gradient-to-r from-indigo-600 to-blue-500 rounded-2xl drop-shadow-md hover:drop-shadow-xl transition-all duration-300 hover:-translate-y-1 text-white">
                     <div className="flex-1 text-right">
-                      <div className="text-xs font-medium text-white/70 uppercase tracking-wider">Explore</div>
+                      <div className="text-sm font-medium text-white/70 uppercase tracking-wider">Explore</div>
                       <p className="font-semibold text-white">More Articles</p>
                     </div>
                     <div className="flex-shrink-0 w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">

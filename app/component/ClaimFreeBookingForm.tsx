@@ -40,7 +40,7 @@ const preferredTimes = [
 
 function FieldLabel({ children, required = true }: { children: React.ReactNode; required?: boolean }) {
   return (
-    <label className="mb-1.5 block text-xs font-medium text-neutral-700">
+    <label className="mb-1.5 block text-sm font-medium text-neutral-700">
       {children}
       {required && <span className="text-red-500"> *</span>}
     </label>
@@ -358,7 +358,7 @@ export default function ClaimFreeBookingForm() {
               placeholder="Phone"
               value={formData.phone}
               onChange={handlePhoneChange}
-              className="text-xs"
+              className="text-sm"
             />
           </div>
 
@@ -481,7 +481,7 @@ export default function ClaimFreeBookingForm() {
           </div>
         )}
 
-        <div className="flex items-start gap-2 text-xs leading-relaxed text-neutral-400 sm:items-center">
+        <div className="flex items-start gap-2 text-sm leading-relaxed text-neutral-400 sm:items-center">
           <svg className="mt-0.5 h-3.5 w-3.5 shrink-0 sm:mt-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <rect x="3" y="11" width="18" height="11" rx="2" />
             <path d="M7 11V7a5 5 0 0 1 10 0v4" />

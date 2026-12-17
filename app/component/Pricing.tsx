@@ -2,7 +2,7 @@
 import { REGISTER_URL } from "@/lib/config";
 import { formatPrice } from "@/utils/currency";
 import { plansRequestCurrency, tiersForRegion } from "@/lib/pricing-data";
-import { annualDiscountForTier, discountedPrice, toPricingTier } from "@/lib/public-plans";
+import { annualDiscountForTier, discountedPrice, isFreePricingTier, toPricingTier } from "@/lib/public-plans";
 import { usePlans } from "./usePlans";
 import { useRegionalPricing } from "./useRegionalPricing";
 import Button from "./ui/button/Button";
@@ -12,7 +12,8 @@ import Heading from "./Heading";
 import type { PricingTier } from "@/lib/pricing-data";
 
 function getSlidesPerView(width: number) {
-  if (width >= 1280) return 3;
+  if (width >= 1280) return 4;
+  if (width >= 1024) return 3;
   if (width >= 800) return 2;
   return 1;
 }
@@ -76,31 +77,32 @@ export const PricingCard: FC<{
   pricingSource?: string;
 }> = ({ tier, isAnnual, pricingSource }) => {
   const currency = tier.currency || "INR";
+  const free = isFreePricingTier(tier);
   const discountPercent = annualDiscountForTier(tier.name, tier.annualDiscountPercent);
   const monthlyPrice = Number(tier.price);
   const annualPrice = discountedPrice(monthlyPrice, discountPercent, true);
-  const displayPrice = tier.price === "Free" ? "Free" : isAnnual ? annualPrice : monthlyPrice;
-  const showDiscount = tier.price !== "Free" && isAnnual && discountPercent > 0 && annualPrice !== monthlyPrice;
+  const displayPrice = free ? "Free" : isAnnual ? annualPrice : monthlyPrice;
+  const showDiscount = !free && isAnnual && discountPercent > 0 && annualPrice !== monthlyPrice;
 
   return (
     <div className={`pricing-card relative flex h-full flex-col rounded-2xl bg-white px-4 py-6 transition-transform duration-300 hover:-translate-y-2 hover:drop-shadow-xl ${tier.popular ? "border-indigo-300 drop-shadow-xl drop-shadow-indigo-200/70 ring-2 ring-indigo-200" : "drop-shadow-xl drop-shadow-slate-200/70"}`}>
       {tier.popular && (
         <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-          <div className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white drop-shadow-lg">{tier.badge || "Most Popular"}</div>
+          <div className="rounded-xl bg-indigo-600 px-4 py-2 text-sm text-white drop-shadow-lg">{tier.badge || "Most Popular"}</div>
         </div>
       )}
 
       <div className="relative shrink-0 space-y-3">
         <div className="flex flex-row items-start justify-between gap-2">
           <div className="min-w-0 flex-1">
-            <div className="text-xs font-semibold uppercase tracking-widest text-indigo-600">{tier.name}</div>
-            <div className="min-h-5 text-sm">{tier.subtitle}</div>
+            <div className="text-sm font-medium uppercase tracking-widest text-indigo-600">{tier.name}</div>
+            <div className="text-sm">{tier.subtitle}</div>
           </div>
           <span className="shrink-0 text-right">
-            {tier.price === "Free" || !tier.taxLabel ? (
+            {free || !tier.taxLabel ? (
               null
             ) : (
-              <span className="inline-block rounded-lg border border-indigo-200 bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-600">
+              <span className="inline-block rounded-lg border border-indigo-200 bg-indigo-50 px-2 py-1 text-sm text-indigo-600">
                 {tier.taxLabel}
               </span>
             )}
@@ -110,9 +112,9 @@ export const PricingCard: FC<{
         <div className="relative min-h-11">
           <div className="flex items-baseline whitespace-nowrap">
             <span className="text-4xl font-bold tabular-nums text-neutral-900">
-              {tier.price === "Free" ? displayPrice : formatPrice(Number(displayPrice), currency)}
+              {free ? displayPrice : formatPrice(Number(displayPrice), currency)}
             </span>
-            <span className={`ml-1 text-neutral-600 ${tier.price === "Free" ? "invisible" : ""}`}>
+            <span className={`ml-1 text-neutral-600 ${free ? "invisible" : ""}`}>
               /{tier.period}
             </span>
           </div>
@@ -124,13 +126,13 @@ export const PricingCard: FC<{
           )}
         </div>
 
-        <div>{tier.description}</div>
+        <p>{tier.description}</p>
 
         {tier.seatTitle && tier.seatDescription && (
           <div className="space-y-1 rounded-xl bg-indigo-50 p-4">
-            <div className="text-md font-semibold text-indigo-700">{tier.seatTitle}</div>
+            <div className="text-md font-medium text-indigo-700">{tier.seatTitle}</div>
             <div className="text-sm text-indigo-600">{tier.seatDescription}</div>
-            {tier.extraSeatPrice && tier.extraSeatPrice > 0 ? (
+            {!free && tier.extraSeatPrice && tier.extraSeatPrice > 0 ? (
               <div className="text-sm text-indigo-600">Extra seat {formatPrice(tier.extraSeatPrice, currency)}/{tier.period}</div>
             ) : null}
           </div>
@@ -139,15 +141,13 @@ export const PricingCard: FC<{
 
       <div className="mt-4 grid flex-1 grid-cols-1 content-start gap-1">
         {tier.features.map((feature, index) => (
-          <div key={index} className="flex items-center justify-start gap-3">
-            <div className="mt-0.5 shrink-0">
-              <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-100 text-indigo-700">
-                <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden="true">
-                  <path fillRule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.2 7.2a1 1 0 01-1.415 0l-3-3a1 1 0 111.414-1.41l2.293 2.29 6.493-6.49a1 1 0 011.415 0z" clipRule="evenodd" />
-                </svg>
-              </div>
-            </div>
-            <span className="text-sm text-neutral-600">{feature}</span>
+          <div key={index} className="flex items-start justify-start gap-3">            
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-100 text-indigo-700">
+              <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+                <path fillRule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.2 7.2a1 1 0 01-1.415 0l-3-3a1 1 0 111.414-1.41l2.293 2.29 6.493-6.49a1 1 0 011.415 0z" clipRule="evenodd" />
+              </svg>
+            </span>            
+            <p className="text-sm text-neutral-600">{feature}</p>
           </div>
         ))}
       </div>
@@ -169,7 +169,7 @@ export const BillingToggle: FC<{ isAnnual: boolean; onChange: (annual: boolean) 
     <div className="relative">
       {savePercent > 0 && (
       <div className="pointer-events-none absolute -right-2 -top-3 z-20 sm:-right-5 sm:-top-3.5" aria-hidden>
-        <div className="flex items-center gap-1 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-lg shadow-emerald-500/25 ring-2 ring-white sm:px-3 sm:text-[11px]">
+        <div className="flex items-center gap-1 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-lg shadow-emerald-500/25 ring-2 ring-white sm:px-3 sm:text-xs">
           <svg className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
             <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clipRule="evenodd" />
           </svg>
@@ -355,7 +355,7 @@ export default function Pricing({
   const isPage = variant === "page";
   const region = useRegionalPricing();
   const { plans, status } = usePlans(plansRequestCurrency(region));
-  const priceCurrency = region.currency;
+  const priceCurrency = plans?.priceCurrency || region.currency;
   const discountPercent = useMemo(() => {
     const percents = (plans?.plans ?? []).map((plan) => annualDiscountForTier(plan.name, plan.annualDiscountPercent));
     return percents.length ? Math.max(...percents) : 0;
@@ -378,12 +378,13 @@ export default function Pricing({
     descriptionClassName: headerContent?.descriptionClassName,
   };
 
-  const tiers = useMemo(
-    () => tiersForRegion(plans?.plans.length ? plans.plans.map(toPricingTier) : [], region),
-    [plans, region]
-  );
-  const extraSeatPrice = region.fromTable ? region.extraSeat.starter : plans?.extraSeatPrice ?? 0;
-  const extraSeatCurrency = region.currency;
+  const tiers = useMemo(() => {
+    const apiPlans = plans?.plans ?? [];
+    const mapped = apiPlans.length ? apiPlans.map(toPricingTier) : [];
+    return tiersForRegion(mapped, region);
+  }, [plans, region]);
+  const extraSeatPrice = plans?.extraSeatPrice ?? 0;
+  const extraSeatCurrency = priceCurrency;
 
   return (
     <section id="pricing" className={`relative bg-[#f6f7fb] scroll-mt-20 py-14 sm:py-20`}>
@@ -412,20 +413,20 @@ export default function Pricing({
                   titleClassName="text-2xl sm:text-3xl font-bold text-white md:text-4xl lg:text-[40px] capitalize"
                   descriptionClassName="text-indigo-50"
                 />
-                <div className="mt-6 flex flex-wrap gap-3 text-sm font-semibold text-white">
+                <div className="mt-6 flex flex-wrap gap-3 text-sm text-white">
                   <span className="rounded-xl bg-white/15 px-4 py-2 ring-1 ring-white/20">Free for every workspace</span>
                   <span className="rounded-xl bg-white/15 px-4 py-2 ring-1 ring-white/20">Upgrade only when you grow</span>
                   <span className="rounded-xl bg-white/15 px-4 py-2 ring-1 ring-white/20">Plans based on seats</span>
                 </div>
               </div>
-              <div className="rounded-3xl bg-white p-4 drop-shadow-2xl sm:p-6 space-y-3">
-                <div className="text-sm font-semibold uppercase tracking-widest text-neutral-500">Included Free</div>
+              <div className="rounded-3xl bg-white p-4 drop-shadow-2xl space-y-3">
+                <div className="text-sm uppercase tracking-widest text-neutral-500">Included Free</div>
                 <div className="flex items-end gap-2">
                   <span className="text-5xl font-black tracking-tight text-neutral-900">{includedBookings ?? "—"}</span>
-                  <span className="pb-2 text-sm font-bold text-neutral-600">bookings {includedPeriod}</span>
+                  <span className="pb-1 text-sm text-neutral-600">bookings {includedPeriod}</span>
                 </div>
                 <div className="rounded-2xl bg-indigo-50 p-4">
-                  <div className="text-sm">Start accepting appointments without payment. Upgrade when your workspace needs more seats or more capacity.</div>
+                  <p>Start accepting appointments without payment. Upgrade when your workspace needs more seats or more capacity.</p>
                 </div>
                 <Button buttonLink={`${REGISTER_URL}`} buttonText="Start Free Now" ariaLabel="Start Free Now" source={pricingSource} tone="primary" className="w-full" />
               </div>
@@ -457,7 +458,7 @@ export default function Pricing({
         <div className="mt-10 rounded-2xl bg-white p-6 drop-shadow-sm">
           <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
             <div className="space-y-2">
-              <h3 className="text-xl text-neutral-900 font-bold">Need more service providers?</h3>
+              <div className="text-xl text-neutral-900 font-bold">Need more service providers?</div>
               <p>Add extra seats anytime as your team grows. Your pricing can scale based on the number of providers using GetSetTime.</p>
             </div>
             <div className="rounded-xl bg-neutral-900 px-6 py-4 text-white">

@@ -164,11 +164,10 @@ export default function SolutionsPage() {
                                 </svg>
                             </span>
                             <div>
-                                <div className="text-lg font-bold text-neutral-900">24/7</div>
-                                <div className="text-xs font-semibold text-neutral-800">Online booking</div>
+                                <div className="text-sm font-bold text-neutral-900">24/7 Online Booking</div>
                             </div>
                         </div>
-                        <div className="text-xs text-neutral-500">Book a visit without calling</div>
+                        <div className="text-sm text-neutral-500">Book a visit without calling</div>
                     </div>
 
                     <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -179,11 +178,10 @@ export default function SolutionsPage() {
                                 </svg>
                             </span>
                             <div>
-                                <div className="text-lg font-bold text-neutral-900">3 hrs</div>
-                                <div className="text-xs font-semibold text-neutral-800">Time Saved</div>
+                                <div className="text-sm font-bold text-neutral-900">3 hrs Time Saved</div>
                             </div>
                         </div>
-                        <div className="text-xs text-neutral-500">Daily admin time back for your team</div>
+                        <div className="text-sm text-neutral-500">Daily admin time back for your team</div>
                     </div>
 
                     <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -194,11 +192,10 @@ export default function SolutionsPage() {
                               </svg>
                           </span>
                           <div>
-                              <div className="text-lg font-bold text-neutral-900">60%</div>
-                              <div className="text-xs font-semibold text-neutral-800">Fewer no-shows</div>
+                              <div className="text-sm font-bold text-neutral-900">60% Fewer no-shows</div>
                           </div>
                       </div>
-                      <div className="text-xs text-neutral-500">Reminders go out before every patient visit</div>
+                      <div className="text-sm text-neutral-500">Reminders go out before every patient visit</div>
                   </div>
                   </div>
                 </ScreenGate>

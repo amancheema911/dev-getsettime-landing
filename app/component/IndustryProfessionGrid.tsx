@@ -343,9 +343,9 @@ export default function IndustryProfessionGrid() {
               <span className={`mb-3 flex h-11 w-11 items-center justify-center rounded-xl [&_svg]:h-6 [&_svg]:w-6 ${tones[index % tones.length]}`}>
                 {details?.icon ?? initial}
               </span>
-              <span className="block text-md font-semibold leading-tight text-neutral-900">{profession.name}</span>
+              <h3 className="block text-md font-semibold leading-tight text-neutral-900">{profession.name}</h3>
               {description ? (
-                <span className="mt-1 block text-sm leading-snug text-neutral-500">{description}</span>
+                <p>{description}</p>
               ) : null}
             </Link>
           </li>

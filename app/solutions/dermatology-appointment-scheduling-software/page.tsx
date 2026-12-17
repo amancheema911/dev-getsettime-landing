@@ -281,17 +281,17 @@ export default function DermatologyAppointmentSchedulingSoftware() {
 
                         <div className="mt-3">
                           <div className="mb-2 flex items-center justify-center">
-                              <span className="text-xs font-semibold text-slate-800">{calendarMonthLabel}</span>
+                              <span className="text-sm font-semibold text-slate-800">{calendarMonthLabel}</span>
                           </div>
 
-                          <div className="grid grid-cols-7 gap-y-0.5 text-center text-[10px] text-slate-400">
+                          <div className="grid grid-cols-7 gap-y-0.5 text-center text-xs text-slate-400">
                               {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => (
                               <span key={d} className="py-0.5 font-medium">{d}</span>
                               ))}
                               {calendarDays.map((day, i) => (
                               <span
                                   key={`${day}-${i}`}
-                                  className={`mx-auto flex h-6 w-6 items-center justify-center rounded-md text-[10px] ${
+                                  className={`mx-auto flex h-6 w-6 items-center justify-center rounded-md text-xs ${
                                   day === currentDay
                                       ? "bg-indigo-600 font-semibold text-white"
                                       : day
@@ -306,12 +306,12 @@ export default function DermatologyAppointmentSchedulingSoftware() {
                         </div>
 
                         <div className="mt-3">
-                          <p className="mb-2 text-xs font-semibold text-slate-800">Available Slots</p>
+                          <p className="mb-2 text-sm font-semibold text-slate-800">Available Slots</p>
                           <div className="flex flex-wrap gap-1.5">
                               {timeSlots.map((slot) => (
                               <span
                                   key={slot}
-                                  className={`rounded-md px-2.5 py-1.5 text-[10px] font-medium ${
+                                  className={`rounded-md px-2.5 py-1.5 text-xs font-medium ${
                                   slot === "11:30 AM"
                                       ? "bg-indigo-600 text-white"
                                       : "border border-indigo-200 bg-white text-slate-700"
@@ -323,7 +323,7 @@ export default function DermatologyAppointmentSchedulingSoftware() {
                           </div>
                         </div>
 
-                        <span className="block mt-3.5 w-full rounded-lg bg-indigo-600 py-2.5 text-xs font-semibold text-center text-white">Confirm Appointment</span>
+                        <span className="block mt-3.5 w-full rounded-lg bg-indigo-600 py-2.5 text-sm font-semibold text-center text-white">Confirm Appointment</span>
                     </div>
 
                     {/* Confirmation — bottom-right of image */}
@@ -332,12 +332,12 @@ export default function DermatologyAppointmentSchedulingSoftware() {
                         <Image src="/dermatology-patient-1.png" alt="Dr. Sarah Johnson" width={40} height={40} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="h-10 w-10 rounded-full object-cover"/>
                         <div className="min-w-0">
                             <p className="truncate text-sm font-semibold text-slate-900">Sarah Johnson</p>
-                            <div className="text-xs text-slate-500">Follow-up Visit</div>
+                            <div className="text-sm text-slate-500">Follow-up Visit</div>
                         </div>
                         </div>
-                        <div className="mt-2 text-xs text-slate-400">{selectedDateLabel} · 11:30 AM</div>
+                        <div className="mt-2 text-sm text-slate-400">{selectedDateLabel} · 11:30 AM</div>
                         <div className="mt-2.5">
-                        <span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">Confirmed</span>
+                        <span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">Confirmed</span>
                         </div>
                     </div>
                 </div>

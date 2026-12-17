@@ -75,7 +75,10 @@ export function normalizePlans(payload: unknown, priceCurrency: string): PublicP
     const bookingLimit =
       typeof limit === "string" && limit.toLowerCase() === "unlimited" ? "unlimited" : amount(limit);
     const badge = text(content?.badge_label);
-    const enabled = (key: string) => row[key] === true;
+    const enabled = (key: string) => {
+      const value = row[key];
+      return value === true || value === 1 || value === "1" || value === "true";
+    };
 
     return {
       name: text(row.name),
@@ -114,7 +117,10 @@ export function normalizePlans(payload: unknown, priceCurrency: string): PublicP
 }
 
 export function findPublicPlan(catalog: PublicPlans | null | undefined, slug: string) {
-  return catalog?.plans.find((plan) => plan.slug === slug.toLowerCase()) ?? null;
+  const key = slug.trim().toLowerCase();
+  return (
+    catalog?.plans.find((plan) => plan.slug === key || plan.name.trim().toLowerCase() === key) ?? null
+  );
 }
 
 export function bookingSummary(plan: PublicPlan) {
@@ -123,12 +129,8 @@ export function bookingSummary(plan: PublicPlan) {
   return `${plan.bookingLimit} bookings/${plan.bookingLimitPeriod} included`;
 }
 
-const ANNUAL_DISCOUNT_TIERS = new Set(["professional", "enterprise"]);
-
-/** Annual billing discount applies only to Professional and Enterprise. */
-export function annualDiscountForTier(tierName: string, percent: number | undefined) {
-  const name = tierName.trim().toLowerCase();
-  if (!ANNUAL_DISCOUNT_TIERS.has(name)) return 0;
+/** Annual billing discount from the plans API for this tier. */
+export function annualDiscountForTier(_tierName: string, percent: number | undefined) {
   return percent && percent > 0 ? percent : 0;
 }
 
@@ -149,11 +151,27 @@ function includedFeatures(plan: PublicPlan) {
   ].filter(Boolean);
 }
 
+export function isFreePlan(plan: PublicPlan) {
+  const name = plan.name.trim().toLowerCase();
+  const slug = plan.slug.trim().toLowerCase();
+  return plan.price <= 0 || name === "free" || slug === "free";
+}
+
+export function isFreePricingTier(tier: PricingTier) {
+  const amount = Number(tier.price);
+  return (
+    tier.price === "Free" ||
+    tier.name.trim().toLowerCase() === "free" ||
+    (Number.isFinite(amount) && amount <= 0)
+  );
+}
+
 export function toPricingTier(plan: PublicPlan): PricingTier {
+  const free = isFreePlan(plan);
   return {
     name: plan.name,
     subtitle: plan.subtitle,
-    price: String(plan.price),
+    price: free ? "Free" : String(plan.price),
     period: plan.period,
     description: plan.description,
     seatTitle: plan.seats > 0 ? `${plan.seats} seat${plan.seats === 1 ? "" : "s"} included` : undefined,
@@ -161,7 +179,7 @@ export function toPricingTier(plan: PublicPlan): PricingTier {
     features: includedFeatures(plan),
     popular: plan.popular,
     badge: plan.badge,
-    buttonText: plan.ctaLabel || "Get Started",
+    buttonText: plan.ctaLabel || (free ? "Start Free" : "Get Started"),
     buttonLink: REGISTER_URL ?? "",
     annualDiscountPercent: plan.annualDiscountPercent,
     currency: plan.currency,

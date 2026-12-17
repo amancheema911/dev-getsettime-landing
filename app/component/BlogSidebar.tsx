@@ -75,7 +75,7 @@ export function BlogSidebar({ currentPostSlug, relatedPosts = [] }: BlogSidebarP
           <div className="space-y-3">
             {relatedPosts.map((post) => (
               <Link key={post.id} href={`${BASE_URL}/blog/${post.slug}`} aria-label="Related Post - Blog" className="group block p-4 bg-white rounded-xl drop-shadow-sm hover:drop-shadow-md transition-all duration-200 hover:-translate-y-0.5">
-                <span className="inline-block px-2.5 py-1 text-xs font-medium bg-indigo-100 text-indigo-600 rounded-full mb-2">{post.category}</span>
+                <span className="inline-block px-2.5 py-1 text-sm font-medium bg-indigo-100 text-indigo-600 rounded-full mb-2">{post.category}</span>
                 <h4 className="text-sm font-semibold text-neutral-900 group-hover:text-indigo-600 transition-colors">{post.title}</h4>
               </Link>
             ))}

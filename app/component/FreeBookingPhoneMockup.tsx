@@ -48,7 +48,7 @@ export default function FreeBookingPhoneMockup() {
 
         <div className="overflow-hidden rounded-[1.6rem] bg-neutral-50">
           {/* Status bar */}
-          <div className="flex items-center justify-between px-4 py-1.5 text-xs text-neutral-500">
+          <div className="flex items-center justify-between px-4 py-1.5 text-sm text-neutral-500">
             <span>9:41</span>
             <div className="mx-auto h-4 w-16 rounded-full bg-neutral-900" />
             <span className="flex gap-0.5">
@@ -63,7 +63,7 @@ export default function FreeBookingPhoneMockup() {
             {/* Stepper */}
             <div className="flex flex-col gap-3">
               <div className="text-sm text-center font-semibold text-neutral-800">Book Your Appointment</div>
-              <div className="flex items-center justify-between text-xs relative">
+              <div className="flex items-center justify-between text-sm relative">
                 {["Service", "Time", "Details", "Confirm"].map((step, i) => (
                   <div key={step} className="flex flex-col items-center gap-0.5 relative z-10">
                     <span
@@ -93,7 +93,7 @@ export default function FreeBookingPhoneMockup() {
                 {services.map((s) => (
                   <div
                     key={s.name}
-                    className={`flex items-center justify-between rounded-md border drop-shadow-sm px-2 py-3 text-xs ${
+                    className={`flex items-center justify-between rounded-md border drop-shadow-sm px-2 py-3 text-sm ${
                       s.selected
                         ? "border-[#3D3AF3] bg-[#3D3AF3]/5"
                         : "border-neutral-100 bg-neutral-50"
@@ -110,23 +110,23 @@ export default function FreeBookingPhoneMockup() {
                   </div>
                 ))}
               </div>
-              {/* <div className="mt-4 text-xs text-indigo-600">View More Services</div> */}
+              {/* <div className="mt-4 text-sm text-indigo-600">View More Services</div> */}
             </div>
 
             {/* Calendar */}
             <div className="mb-1 text-sm font-semibold text-neutral-800">Select Date &amp; Time</div>
             <div className="rounded-lg bg-white p-2 drop-shadow-sm">
-              <div className="mb-1 flex items-center justify-between text-xs font-semibold text-neutral-700">
+              <div className="mb-1 flex items-center justify-between text-sm font-semibold text-neutral-700">
                 <span>‹</span>
                 <span>{monthLabel}</span>
                 <span>›</span>
               </div>
-              <div className="grid grid-cols-7 gap-0.5 text-center text-xs text-neutral-400">
+              <div className="grid grid-cols-7 gap-0.5 text-center text-sm text-neutral-400">
                 {days.map((d, i) => (
                   <span key={i}>{d}</span>
                 ))}
               </div>
-              <div className="mt-0.5 grid grid-cols-7 gap-1 text-center text-xs">
+              <div className="mt-0.5 grid grid-cols-7 gap-1 text-center text-sm">
                 {calendarDays.map((d, i) => (
                   <span
                     key={i}
@@ -149,7 +149,7 @@ export default function FreeBookingPhoneMockup() {
               {timeSlots.map((t, i) => (
                 <span
                   key={t}
-                  className={`rounded-md py-3 text-xs text-center font-medium ${
+                  className={`rounded-md py-3 text-sm text-center font-medium ${
                     i === 0
                       ? "bg-[#3D3AF3] text-white"
                       : "border border-neutral-200 bg-white text-neutral-600"
@@ -176,7 +176,7 @@ export default function FreeBookingPhoneMockup() {
           </span>
           <div className="text-center">
             <div className="text-sm font-bold text-neutral-900">Booking Confirmed!</div>
-            <div className="text-xs text-neutral-500">You&apos;re all set.</div>
+            <div className="text-sm text-neutral-500">You&apos;re all set.</div>
           </div>
         </div>
       </div>

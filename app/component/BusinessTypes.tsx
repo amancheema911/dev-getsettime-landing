@@ -5,7 +5,7 @@ import { useState } from "react";
 
 const SectionTitle: FC<{ eyebrow: string; title: string; desc?: string }> = ({ eyebrow, title, desc }) => (
   <div className="mx-auto max-w-3xl">
-    <div className="text-xs font-semibold tracking-widest text-indigo-600 uppercase">{eyebrow}</div>
+    <div className="text-sm font-semibold tracking-widest text-indigo-600 uppercase">{eyebrow}</div>
     <h2 className="mt-2 text-2xl sm:text-3xl lg:text-4xl font-bold text-neutral-900">{title}</h2>
     {desc ? (
       <p className="mt-3 text-neutral-600">{desc}</p>
@@ -24,7 +24,7 @@ const BusinessTabs: FC<{ tabs: string[]; active: string; onChange: (v: string) =
         id={`tab-${t.toLowerCase()}`}
         type="button"
         onClick={() => onChange(t)}
-        className={`px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium transition-all ${
+        className={`px-3 sm:px-4 py-2 rounded-xl text-sm sm:text-sm font-medium transition-all ${
           active === t
             ? "bg-neutral-900 text-white drop-shadow"
             : "text-neutral-700 hover:bg-white/70"
@@ -44,7 +44,7 @@ const BusinessCard: FC<{ title: string; points: string[]; icon: string }> = ({ t
     </div>
     <ul className="mt-3 space-y-2 list-none">
       {points.map((p, i) => (
-        <li key={i} className="text-xs text-neutral-600 flex items-start gap-2">
+        <li key={i} className="text-sm text-neutral-600 flex items-start gap-2">
           <span className="mt-0.5 text-indigo-500" aria-hidden="true">•</span>
           <span>{p}</span>
         </li>

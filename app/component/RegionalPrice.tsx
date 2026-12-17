@@ -17,7 +17,7 @@ type RegionalPriceProps = {
   suffixClassName?: string;
 };
 
-/** Starter price and extra-seat price for the selected country. INR comes from the plans API. USD, GBP, and EUR come from pricing-data. */
+/** Plan and extra-seat amounts for the visitor currency, loaded from the plans API. */
 export default function RegionalPrice({
   plan = "extraSeat",
   prefix,
@@ -28,11 +28,6 @@ export default function RegionalPrice({
 }: RegionalPriceProps) {
   const region = useRegionalPricing();
   const { plans, status } = usePlans(plansRequestCurrency(region));
-  const regionalAmount = region.fromTable
-    ? plan === "extraSeat"
-      ? region.extraSeat.starter
-      : region.prices[plan]
-    : null;
   const apiPlan = plan === "extraSeat" ? null : findPublicPlan(plans, plan);
   const apiAmount = !plans
     ? null
@@ -41,8 +36,8 @@ export default function RegionalPrice({
       : apiPlan
         ? apiPlan.price
         : null;
-  const currency = region.currency;
-  const resolvedAmount = region.fromTable ? regionalAmount : apiAmount;
+  const currency = plans?.priceCurrency || region.currency;
+  const resolvedAmount = apiAmount;
   const amount = resolvedAmount == null || resolvedAmount <= 0 ? null : formatPrice(resolvedAmount, currency);
 
   if (plan === "extraSeat" && !amount) return null;

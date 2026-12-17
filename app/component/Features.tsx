@@ -7,25 +7,13 @@ import Card from "./Card";
 export const TimelineItem: FC<{ step: number; title: string; desc: string }> = ({ step, title, desc }) => (
   <div className="relative pl-8 pb-2 last:pb-0">
     <div className="absolute left-2 top-0 h-full w-px bg-gradient-to-b from-indigo-500 to-transparent" />
-    <div className="absolute left-[-4px] top-1 w-6 h-6 rounded-full bg-indigo-600 flex items-center justify-center text-xs font-bold text-white drop-shadow-lg">
+    <div className="absolute left-[-4px] top-1 w-6 h-6 rounded-full bg-indigo-600 flex items-center justify-center text-sm font-bold text-white drop-shadow-lg">
       {step}
     </div>
     <div className="font-semibold text-neutral-900">{title}</div>
     <p>{desc}</p>
   </div>
 );
-
-// export const TrustBar: FC = () => (
-//   <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-6">
-//     <p>Trusted by teams scheduling over <span className="font-semibold text-indigo-600">2M+</span> appointments</p>
-//     <div className="flex flex-wrap items-center justify-center sm:justify-end gap-2">
-//       <span className="px-3 py-1 rounded-md bg-white drop-shadow-sm">DKIM/DMARC</span>
-//       <span className="px-3 py-1 rounded-md bg-white drop-shadow-sm">PCI-DSS</span>
-//       <span className="px-3 py-1 rounded-md bg-white drop-shadow-sm">GDPR</span>
-//       <span className="px-3 py-1 rounded-md bg-white drop-shadow-sm">99.9% Uptime</span>
-//     </div>
-//   </div>
-// );
 
 export const Tabs: FC<{ tabs: string[]; active: string; onChange: (v: string) => void }> = ({ tabs, active, onChange }) => (
   <div className="flex items-center justify-center overflow-x-auto py-2 hide-scrollbar">

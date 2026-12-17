@@ -164,14 +164,14 @@ export default function WorkspaceTeam() {
                             {/* App Top Bar: Workspace Identity & Live Mode Pill */}
                             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/70 px-4 py-3.5 sm:px-5">
                                 <div className="flex items-center gap-2.5 rounded-xl border border-slate-200/90 bg-white px-2.5 py-1.5 text-left shadow-2xs">
-                                    <span className={`flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br ${INITIAL_WORKSPACE.accent} text-xs font-bold tracking-tight text-white shadow-xs`} >
+                                    <span className={`flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br ${INITIAL_WORKSPACE.accent} text-sm font-bold tracking-tight text-white shadow-xs`} >
                                         {INITIAL_WORKSPACE.logoText}
                                     </span>
                                     <div className="pr-1">
-                                        <span className="text-xs sm:text-sm font-semibold text-slate-900 tracking-tight">
+                                        <span className="text-sm sm:text-sm font-semibold text-slate-900 tracking-tight">
                                             {INITIAL_WORKSPACE.name}
                                         </span>
-                                        <div className="text-xs text-slate-500 leading-none mt-0.5">
+                                        <div className="text-sm text-slate-500 leading-none mt-0.5">
                                         {INITIAL_WORKSPACE.slug}
                                         </div>
                                     </div>
@@ -185,14 +185,14 @@ export default function WorkspaceTeam() {
                                         <h3 className="text-sm font-semibold text-slate-900">
                                             {INITIAL_WORKSPACE.name}
                                         </h3>
-                                        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium ${INITIAL_WORKSPACE.badgeBg}`}>
+                                        <span className={`inline-flex items-center rounded-full border px-2 py-0.5 text-sm font-medium ${INITIAL_WORKSPACE.badgeBg}`}>
                                             {INITIAL_WORKSPACE.plan}
                                         </span>
                                     </div>
-                                    <div className="text-xs text-slate-500 mt-0.5">Book a member directly · Central managed rules active</div>
+                                    <div className="text-sm text-slate-500 mt-0.5">Book a member directly · Central managed rules active</div>
                                 </div>
 
-                                <div className="hidden sm:flex items-center gap-1.5 rounded-lg border border-slate-200/70 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600">
+                                <div className="hidden sm:flex items-center gap-1.5 rounded-lg border border-slate-200/70 bg-slate-50 px-2.5 py-1 text-sm font-medium text-slate-600">
                                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                     <span>
                                     {
@@ -218,7 +218,7 @@ export default function WorkspaceTeam() {
                                             {/* Top Row: Avatar, Name, Duration & Interactive Role Pill */}
                                             <div className="flex items-start justify-between gap-2">
                                                 <div className="flex items-center gap-2.5">
-                                                    <div className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${member.avatarGradient} text-xs font-bold ring-2 ring-white shadow-xs`}>
+                                                    <div className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${member.avatarGradient} text-sm font-bold ring-2 ring-white shadow-xs`}>
                                                         {member.initials}
                                                         <span className={`absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2 ring-white ${
                                                             member.active
@@ -229,9 +229,9 @@ export default function WorkspaceTeam() {
                                                     </div>
                                                     <div>
                                                         <div className="flex items-center gap-1.5">
-                                                        <h4 className="text-xs font-semibold text-slate-900 leading-tight">{member.name}</h4>
+                                                        <h4 className="text-sm font-semibold text-slate-900 leading-tight">{member.name}</h4>
                                                         </div>
-                                                        <div className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-500">
+                                                        <div className="mt-0.5 flex items-center gap-1.5 text-sm text-slate-500">
                                                         <Clock className="h-3 w-3 text-slate-400" />
                                                         <span>{member.duration}</span>
                                                         <span>·</span>
@@ -244,7 +244,7 @@ export default function WorkspaceTeam() {
 
                                                 {/* Clickable Role Badge (Demonstrating RBAC) */}
                                                 <span
-                                                className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs font-semibold transition-colors ${
+                                                className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-sm font-semibold transition-colors ${
                                                     member.role === 'Admin'
                                                     ? 'border-violet-200 bg-violet-50 text-violet-700'
                                                     : member.role === 'Provider'
@@ -259,7 +259,7 @@ export default function WorkspaceTeam() {
                                             {/* Services / Managed Event Template Section */}
                                             <div className="mt-3.5 border-t border-slate-100 pt-3">
                                                 <div className="flex items-center justify-between">
-                                                    <span className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                                                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                                                         Services
                                                     </span>
 
@@ -270,7 +270,7 @@ export default function WorkspaceTeam() {
                                                             ? 'Managed template locked by admin'
                                                             : 'Member can edit services'
                                                         }
-                                                        className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium transition-colors ${
+                                                        className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-sm font-medium transition-colors ${
                                                         member.templateLocked
                                                             ? 'bg-amber-50 text-amber-700 border border-amber-200/70 hover:bg-amber-100/70'
                                                             : 'bg-slate-100 text-slate-600 border border-slate-200/70 hover:bg-slate-200/60'
@@ -295,11 +295,11 @@ export default function WorkspaceTeam() {
                                                         {member.services.map((service) => (
                                                         <li
                                                             key={service}
-                                                            className="flex items-center justify-between text-xs text-slate-600"
+                                                            className="flex items-center justify-between text-sm text-slate-600"
                                                         >
                                                             <span className="truncate">{service}</span>
                                                             {member.templateLocked && (
-                                                            <span className="text-xs text-slate-400">
+                                                            <span className="text-sm text-slate-400">
                                                                 Synced
                                                             </span>
                                                             )}
@@ -307,7 +307,7 @@ export default function WorkspaceTeam() {
                                                         ))}
                                                     </ul>
                                                 ) : (
-                                                <div className="mt-2 space-y-1.5 rounded-lg bg-slate-50 p-2 border border-slate-100 text-[11px]">
+                                                <div className="mt-2 space-y-1.5 rounded-lg bg-slate-50 p-2 border border-slate-100 text-xs">
                                                     <div className="flex items-center justify-between text-slate-600">
                                                         <span>Duration & Buffer</span>
                                                         <span className="font-medium text-slate-900">
@@ -331,7 +331,7 @@ export default function WorkspaceTeam() {
 
                                         {/* Bottom Interactive Control Bar: Live Booking Status Toggle */}
                                         <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-2.5">
-                                            <span className="text-xs font-medium text-slate-500">
+                                            <span className="text-sm font-medium text-slate-500">
                                                 {member.active
                                                 ? 'Accepting bookings'
                                                 : 'New bookings paused'}
@@ -354,7 +354,7 @@ export default function WorkspaceTeam() {
                                 </div>
 
                                 {/* Interactive Prompt Hint Strip */}
-                                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-100/80 bg-indigo-50/50 px-3.5 py-2 text-xs text-indigo-900/80">
+                                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-100/80 bg-indigo-50/50 px-3.5 py-2 text-sm text-indigo-900/80">
                                     <span className="flex items-center gap-1.5 font-medium">
                                     <Settings2 className="h-3.5 w-3.5 text-indigo-600" />
                                     Interactive preview: toggle locks, roles, or pause bookings
@@ -363,7 +363,7 @@ export default function WorkspaceTeam() {
                             </div>
 
                             {/* Subtle Clean Footer Attribution */}
-                            <div className="flex items-center justify-between border-t border-slate-100 bg-white px-5 py-2.5 text-xs text-slate-400">
+                            <div className="flex items-center justify-between border-t border-slate-100 bg-white px-5 py-2.5 text-sm text-slate-400">
                                 <span className="flex items-center gap-1.5">
                                     <ShieldCheck className="h-3.5 w-3.5 text-indigo-500" />
                                     SOC2 Type II · Role-Based Access Control

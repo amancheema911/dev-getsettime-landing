@@ -15,78 +15,41 @@ type ComparisonViewRow = {
   category?: string;
 };
 
-/** Same feature Prices stay on the plans API. */
-const LIVE_COMPARISON: {
+const API_CAPABILITY_ROWS: {
   feature: string;
   category?: string;
-  values: Record<string, ComparisonCell>;
+  key: keyof Pick<
+    PublicPlan,
+    | "publicBookingPage"
+    | "emailNotifications"
+    | "googleCalendarSync"
+    | "whatsappAutomation"
+    | "onlinePayments"
+    | "additionalLocations"
+  >;
 }[] = [
-  {
-    category: "Booking & calendar",
-    feature: "Online booking page",
-    values: { starter: true, professional: true, enterprise: true },
-  },
-  {
-    feature: "Google Calendar sync",
-    values: { starter: "Basic", professional: "Advanced", enterprise: "Advanced" },
-  },
-  {
-    feature: "WhatsApp reminders",
-    values: { starter: false, professional: true, enterprise: true },
-  },
-  {
-    feature: "Email notifications",
-    values: { starter: true, professional: true, enterprise: true },
-  },
-  {
-    category: "Automation & brand",
-    feature: "Custom branding",
-    values: { starter: false, professional: true, enterprise: true },
-  },
-  {
-    feature: "Payment processing",
-    values: { starter: false, professional: true, enterprise: true },
-  },
-  {
-    feature: "Staff management",
-    values: { starter: "Basic", professional: true, enterprise: true },
-  },
-  {
-    category: "Team & analytics",
-    feature: "Advanced analytics",
-    values: { starter: false, professional: true, enterprise: true },
-  },
-  {
-    feature: "API access",
-    values: { starter: false, professional: true, enterprise: true },
-  },
-  {
-    category: "Enterprise scale",
-    feature: "Multi-location",
-    values: { starter: false, professional: false, enterprise: true },
-  },
-  {
-    feature: "SSO & custom integrations",
-    values: { starter: false, professional: false, enterprise: true },
-  },
-  {
-    feature: "Support",
-    values: { starter: "Community", professional: "Priority", enterprise: "24/7" },
-  },
+  { category: "Booking & calendar", feature: "Online booking page", key: "publicBookingPage" },
+  { feature: "Email notifications", key: "emailNotifications" },
+  { feature: "Google Calendar sync", key: "googleCalendarSync" },
+  { feature: "WhatsApp reminders", key: "whatsappAutomation" },
+  { category: "Automation & payments", feature: "Payment processing", key: "onlinePayments" },
+  { category: "Enterprise scale", feature: "Multi-location", key: "additionalLocations" },
 ];
 
-const PLAN_ORDER = ["starter", "professional", "enterprise"];
-
-function planKey(plan: PublicPlan) {
-  return (plan.slug || plan.name).trim().toLowerCase();
-}
-
-function orderedPublicPlans(plans: PublicPlan[]) {
-  return [...plans].sort((a, b) => {
-    const aIndex = PLAN_ORDER.indexOf(planKey(a));
-    const bIndex = PLAN_ORDER.indexOf(planKey(b));
-    return (aIndex === -1 ? PLAN_ORDER.length : aIndex) - (bIndex === -1 ? PLAN_ORDER.length : bIndex);
-  });
+function uniqueApiFeatures(plans: PublicPlan[]) {
+  const seen = new Set<string>();
+  const features: string[] = [];
+  for (const plan of plans) {
+    for (const feature of plan.features) {
+      const key = feature.trim();
+      if (!key) continue;
+      const lookup = key.toLowerCase();
+      if (seen.has(lookup)) continue;
+      seen.add(lookup);
+      features.push(key);
+    }
+  }
+  return features;
 }
 
 /** "+ GST" / "+ VAT" / "" — derived from the region's tax label */
@@ -147,8 +110,8 @@ function CellValue({
   if (emphasized || isPrice) {
     return (
       <span
-        className={`shrink-0 whitespace-nowrap font-bold tabular-nums tracking-tight text-slate-900 ${
-          compact ? "text-lg" : "text-xl sm:text-2xl"
+        className={`shrink-0 whitespace-nowrap font-medium tabular-nums tracking-tight text-slate-900 ${
+          compact ? "text-base" : "text-lg sm:text-xl"
         }`}
       >
         {value}
@@ -171,7 +134,7 @@ function CellValue({
 
   return (
     <span
-      className={`inline-flex max-w-full shrink-0 items-center justify-center rounded-lg px-2.5 py-1 text-xs font-semibold ring-1 sm:px-3 sm:text-sm ${tone}`}
+      className={`inline-flex max-w-full shrink-0 items-center justify-center rounded-lg px-2.5 py-1 text-sm font-semibold ring-1 sm:px-3 sm:text-sm ${tone}`}
     >
       {value}
     </span>
@@ -182,7 +145,7 @@ function CategoryBanner({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-3 bg-slate-100/90 px-4 py-2.5 sm:px-5">
       <span className="h-4 w-1 rounded-full bg-indigo-500" aria-hidden />
-      <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-700 sm:text-xs">
+      <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-700 sm:text-sm">
         {label}
       </span>
     </div>
@@ -216,11 +179,17 @@ function bookingFeatureLabel(plans: PublicPlan[]) {
   return "Bookings";
 }
 
-function buildComparisonRows(catalog: PublicPlans, region: RegionalPricing): ComparisonViewRow[] {
-  const plans = orderedPublicPlans(catalog.plans);
+function buildComparisonRows(catalog: PublicPlans): ComparisonViewRow[] {
+  const plans = catalog.plans;
+  const currency = catalog.priceCurrency || "INR";
   const rows: ComparisonViewRow[] = [
     {
       category: "Plans & capacity",
+      feature: "Price",
+      cells: plans.map((plan) => (plan.price <= 0 ? "Free" : `${formatPrice(plan.price, plan.currency || currency)} / ${plan.period || "month"}`)),
+      highlight: true,
+    },
+    {
       feature: "Seats included",
       cells: plans.map((plan) => (plan.seats > 0 ? String(plan.seats) : "—")),
     },
@@ -228,13 +197,31 @@ function buildComparisonRows(catalog: PublicPlans, region: RegionalPricing): Com
       feature: bookingFeatureLabel(plans),
       cells: plans.map((plan) => (plan.bookingLimit === "unlimited" ? "Unlimited" : bookingSummary(plan))),
     },
+    {
+      feature: "Extra seat",
+      cells: plans.map((plan) =>
+        plan.extraSeatPrice > 0 ? `${formatPrice(plan.extraSeatPrice, plan.currency || currency)} / ${plan.period || "month"}` : "—"
+      ),
+    },
   ];
 
-  for (const item of LIVE_COMPARISON) {
+  const apiFeatures = uniqueApiFeatures(plans);
+  if (apiFeatures.length) {
+    apiFeatures.forEach((feature, index) => {
+      rows.push({
+        category: index === 0 ? "Plan features" : undefined,
+        feature,
+        cells: plans.map((plan) => plan.features.some((item) => item.trim().toLowerCase() === feature.toLowerCase())),
+      });
+    });
+    return rows;
+  }
+
+  for (const item of API_CAPABILITY_ROWS) {
     rows.push({
       category: item.category,
       feature: item.feature,
-      cells: plans.map((plan) => item.values[planKey(plan)] ?? false),
+      cells: plans.map((plan) => plan[item.key] === true),
     });
   }
 
@@ -253,7 +240,7 @@ function planColumnClass(index: number, popularIndex: number, part: "head" | "bo
 function ComparisonLegend({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-slate-200 bg-slate-50 px-4 py-3.5 text-xs text-slate-600 sm:justify-start sm:px-6 ${className}`}
+      className={`flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-slate-200 bg-slate-50 px-4 py-3.5 text-sm text-slate-600 sm:justify-start sm:px-6 ${className}`}
     >
       <span className="inline-flex items-center gap-2">
         <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-white">
@@ -276,7 +263,7 @@ function ComparisonLegend({ className = "" }: { className?: string }) {
         Not on plan
       </span>
       <span className="inline-flex items-center gap-2">
-        <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-800 ring-1 ring-indigo-200">
+        <span className="rounded-md bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-800 ring-1 ring-indigo-200">
           Label
         </span>
         Plan-specific level
@@ -288,11 +275,11 @@ function ComparisonLegend({ className = "" }: { className?: string }) {
 export default function PricingComparison() {
   const region = useRegionalPricing();
   const { plans: catalog, status } = usePlans(plansRequestCurrency(region));
-  const tiers = useMemo(
-    () => tiersForRegion(catalog ? orderedPublicPlans(catalog.plans).map(toPricingTier) : [], region),
-    [catalog, region]
-  );
-  const rows = useMemo(() => (catalog ? buildComparisonRows(catalog, region) : []), [catalog, region]);
+  const tiers = useMemo(() => {
+    if (!catalog) return [];
+    return tiersForRegion(catalog.plans.map(toPricingTier), region);
+  }, [catalog, region]);
+  const rows = useMemo(() => (catalog ? buildComparisonRows(catalog) : []), [catalog]);
   const popularIndex = useMemo(() => {
     const index = tiers.findIndex((tier) => tier.popular);
     if (index >= 0) return index;
@@ -314,7 +301,7 @@ export default function PricingComparison() {
               {/* Mobile & tablet: plan tabs + feature list */}
               <div className="relative">
                 <div className="border-b border-slate-200 bg-slate-50 p-3 sm:p-4">
-                  <p className="mb-3 text-center text-xs font-medium text-slate-500">
+                  <p className="mb-3 text-center text-sm font-medium text-slate-500">
                     Tap a plan to compare features
                   </p>
                   <div
@@ -326,7 +313,7 @@ export default function PricingComparison() {
                       const plan = tier.name;
                       const isActive = activePlan === i;
                       const isPopular = i === popularIndex;
-                      const priceLabel = tierPriceLabel(tier, region.currency);
+                      const priceLabel = tierPriceLabel(tier, catalog?.priceCurrency || region.currency);
                       return (
                         <button
                           key={plan}
@@ -344,7 +331,7 @@ export default function PricingComparison() {
                         >
                           {isPopular && (
                             <span
-                              className={`mb-1.5 inline-block text-[9px] font-bold uppercase tracking-wider ${
+                              className={`mb-1.5 inline-block text-xs font-bold uppercase tracking-wider ${
                                 isActive && isPopular ? "text-indigo-100" : "text-indigo-600"
                               }`}
                             >
@@ -352,7 +339,7 @@ export default function PricingComparison() {
                             </span>
                           )}
                           <span
-                            className={`block text-xs font-bold uppercase tracking-wide ${
+                            className={`block text-sm font-bold uppercase tracking-wide ${
                               isActive && isPopular ? "text-white" : "text-indigo-700"
                             }`}
                           >
@@ -366,7 +353,7 @@ export default function PricingComparison() {
                             {priceLabel}
                           </span>
                           <span
-                            className={`mt-0.5 block text-[10px] ${
+                            className={`mt-0.5 block text-xs ${
                               isActive && isPopular ? "text-indigo-100" : "text-slate-500"
                             }`}
                           >
@@ -419,14 +406,14 @@ export default function PricingComparison() {
                     <thead>
                       <tr>
                         <th className="sticky left-0 z-20 border-b border-r border-slate-200 bg-slate-50 px-5 py-5 text-left align-bottom">
-                          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-400">
+                          <span className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">
                             Compare
                           </span>
                           <p className="mt-1 text-base font-bold text-slate-900">What&apos;s included</p>
                         </th>
                         {tiers.map((tier, i) => {
                           const isPopular = i === popularIndex;
-                          const priceLabel = tierPriceLabel(tier, region.currency);
+                          const priceLabel = tierPriceLabel(tier, catalog?.priceCurrency || region.currency);
                           return (
                             <th
                               key={tier.name}
@@ -437,28 +424,28 @@ export default function PricingComparison() {
                               )} ${isPopular ? "" : ""}`}
                             >
                               {isPopular && (
-                                <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white ring-1 ring-white/25">
+                                <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-white ring-1 ring-white/25">
                                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
                                   {tier.badge || "Most popular"}
                                 </span>
                               )}
-                              <p
-                                className={`text-sm font-bold uppercase tracking-wide ${
+                              <div
+                                className={`text-sm uppercase tracking-wide ${
                                   isPopular ? "text-white" : "text-indigo-700"
                                 }`}
                               >
                                 {tier.name}
-                              </p>
-                              <p
-                                className={`mt-2 text-2xl font-black tracking-tight xl:text-3xl ${
+                              </div>
+                              <div
+                                className={`mt-2 text-2xl font-semibold tracking-tight ${
                                   isPopular ? "text-white" : "text-slate-900"
                                 }`}
                               >
                                 {priceLabel}
-                              </p>
-                              <p className={`mt-0.5 text-xs ${isPopular ? "text-indigo-100" : "text-slate-500"}`}>
+                              </div>
+                              <div className={`mt-0.5 text-sm ${isPopular ? "text-indigo-100" : "text-slate-500"}`}>
                                 {priceLabel === "Free" ? "No credit card required" : `/month${taxSuffix(region)}`}
-                              </p>
+                              </div>
                             </th>
                           );
                         })}
@@ -473,7 +460,7 @@ export default function PricingComparison() {
                             {row.category && <CategoryRow label={row.category} colSpan={tiers.length + 1} />}
                             <tr className={`border-b border-slate-100 last:border-b-0 ${zebra}`}>
                               <td className={`sticky left-0 z-10 border-r border-slate-100 px-5 py-4 ${zebra}`}>
-                                <span className="block text-sm font-semibold leading-5 text-slate-800">
+                                <span className="block text-sm font-medium leading-5 text-neutral-900">
                                   {row.feature}
                                 </span>
                               </td>

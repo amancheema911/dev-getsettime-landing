@@ -41,7 +41,7 @@ export default function Heading({
         {title} {highlightText && <span className={highlightClassName}>{highlightText}</span>}
       </HeadingTag>
       {description && (
-        <p className={`text-pretty ${descriptionClassName}`}>{description}</p>
+        <p className={`${descriptionClassName}`}>{description}</p>
       )}
     </div>
   );

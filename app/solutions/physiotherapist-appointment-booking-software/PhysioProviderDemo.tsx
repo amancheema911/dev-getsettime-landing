@@ -75,12 +75,12 @@ export default function PhysioProviderDemo() {
                   />
                 </svg>
               </span>
-              <span className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+              <span className="text-xs font-bold tracking-wider text-slate-400 uppercase">
                 Booked online · 10:40 PM
               </span>
             </div>
             <div className="text-sm leading-tight font-bold text-slate-900 sm:text-base">10:40 PM</div>
-            <div className="mt-0.5 text-xs text-slate-500">While the clinic was shut</div>
+            <div className="mt-0.5 text-sm text-slate-500">While the clinic was shut</div>
           </div>
         </div>
         </ScreenGate>
@@ -101,13 +101,13 @@ export default function PhysioProviderDemo() {
           <div className="w-full rounded-3xl border border-slate-200/80 bg-white p-4 shadow-[0_16px_36px_-6px_rgba(15,23,42,0.09)] sm:w-[310px] sm:p-5">
             <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-3.5">
               <div className="flex items-center gap-2.5">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-xs font-bold tracking-tight text-indigo-700">BR</div>
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-indigo-100 text-sm font-bold tracking-tight text-indigo-700">BR</div>
                 <div>
                   <div className="text-sm leading-none font-bold text-slate-900">Blu Rehab</div>
-                  <div className="mt-0.5 text-[11px] text-slate-400">Dr. Maya Lin · Clinic 1</div>
+                  <div className="mt-0.5 text-xs text-slate-400">Dr. Maya Lin · Clinic 1</div>
                 </div>
               </div>
-              <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-[11px] font-semibold text-indigo-600">Book online</span>
+              <span className="rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-600">Book online</span>
             </div>
 
             <div className="space-y-2">
@@ -118,12 +118,12 @@ export default function PhysioProviderDemo() {
                   <span key={key} className={`flex w-full items-center justify-between rounded-2xl p-2.5 text-left transition-all ${ selected ? "border-2 border-indigo-600 bg-indigo-50/40" : "border border-slate-200/80 bg-white hover:border-indigo-300" }`}>
                     <div>
                       <div className="flex items-center gap-1.5">
-                        <span className="text-xs font-semibold text-slate-900 sm:text-sm">{item.name}</span>
+                        <span className="text-sm font-semibold text-slate-900 sm:text-sm">{item.name}</span>
                         {selected ? <span className="h-1.5 w-1.5 rounded-full bg-indigo-600" /> : null}
                       </div>
-                      <div className="mt-0.5 text-[11px] text-slate-500">{item.meta}</div>
+                      <div className="mt-0.5 text-xs text-slate-500">{item.meta}</div>
                     </div>
-                    <div className="text-xs font-bold text-slate-900 sm:text-sm">{item.price}</div>
+                    <div className="text-sm font-bold text-slate-900 sm:text-sm">{item.price}</div>
                   </span>
                 );
               })}
@@ -135,17 +135,17 @@ export default function PhysioProviderDemo() {
                 }`}
               >
                 <div>
-                  <div className="text-xs font-semibold text-slate-900 sm:text-sm">Back class</div>
-                  <div className="mt-0.5 text-[11px] text-slate-500">
+                  <div className="text-sm font-semibold text-slate-900 sm:text-sm">Back class</div>
+                  <div className="mt-0.5 text-xs text-slate-500">
                     Tue 5 PM · {classSpotsBooked} of {CLASS_MAX} spots
                   </div>
                 </div>
-                <span className={`shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-semibold text-white shadow-xs transition-all active:scale-95 ${ classBooked ? "bg-emerald-600 hover:bg-emerald-700" : "bg-indigo-600 hover:bg-indigo-700" }`}>Book</span>
+                <span className={`shrink-0 rounded-xl px-3.5 py-1.5 text-sm font-semibold text-white shadow-xs transition-all active:scale-95 ${ classBooked ? "bg-emerald-600 hover:bg-emerald-700" : "bg-indigo-600 hover:bg-indigo-700" }`}>Book</span>
               </div>
             </div>
 
             <div className="mt-3.5 border-t border-slate-100 pt-3">
-              <div className="mb-2 flex items-center justify-between text-[11px]">
+              <div className="mb-2 flex items-center justify-between text-xs">
                 <span className="font-medium text-slate-400">Next</span>
                 <span className="font-semibold text-slate-700">{selectedSlot} · Plinth 2</span>
               </div>
@@ -153,7 +153,7 @@ export default function PhysioProviderDemo() {
                 {TIME_SLOTS.map((slot) => {
                   const selected = slot === selectedSlot;
                   return (
-                    <span key={slot} className={`rounded-full px-2 py-1.5 text-[11px] font-semibold transition-all ${ selected ? "border border-indigo-600 bg-indigo-600 text-white shadow-xs" : "border border-slate-200 text-slate-700 hover:border-indigo-300" }`}>
+                    <span key={slot} className={`rounded-full px-2 py-1.5 text-xs font-semibold transition-all ${ selected ? "border border-indigo-600 bg-indigo-600 text-white shadow-xs" : "border border-slate-200 text-slate-700 hover:border-indigo-300" }`}>
                       {slot}
                     </span>
                   );
@@ -164,10 +164,10 @@ export default function PhysioProviderDemo() {
 
           <div className="ppd-glass rounded-2xl p-4 sm:mb-2 sm:w-[225px]">
             <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+              <span className="text-xs font-bold tracking-wider text-slate-400 uppercase">
                 Paid class booking
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/70 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
+              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/70 bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-700">
                 <svg className="h-2.5 w-2.5 text-emerald-600" fill="currentColor" viewBox="0 0 20 20">
                   <path
                     fillRule="evenodd"
@@ -179,7 +179,7 @@ export default function PhysioProviderDemo() {
               </span>
             </div>
             <div className="text-xl font-extrabold tracking-tight text-slate-900">{service.price}</div>
-            <div className="mt-0.5 text-xs leading-snug text-slate-500">
+            <div className="mt-0.5 text-sm leading-snug text-slate-500">
               {service.label} · {paidSuffix}
             </div>
           </div>
@@ -187,7 +187,7 @@ export default function PhysioProviderDemo() {
       </div>
 
       <div className={`pointer-events-none absolute right-3 bottom-3 z-40 transition-all duration-300 ${ toast ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0" }`}>
-        <div className="flex items-center gap-2.5 rounded-2xl border border-slate-700/80 bg-slate-900 px-4 py-3 text-xs font-medium text-white shadow-xl sm:text-sm">
+        <div className="flex items-center gap-2.5 rounded-2xl border border-slate-700/80 bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-xl sm:text-sm">
           <span className="h-2 w-2 rounded-full bg-indigo-400" />
           <span>{toast ?? "Action confirmed"}</span>
         </div>

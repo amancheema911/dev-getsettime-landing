@@ -190,11 +190,10 @@ const growthRoadmap = [
                               </svg>
                           </span>
                           <div>
-                              <div className="text-lg font-bold text-neutral-900">4–12</div>
-                              <div className="text-xs font-semibold text-neutral-800">Session packages</div>
+                              <div className="text-sm font-bold text-neutral-900">4–12 Session Packages</div>
                           </div>
                       </div>
-                      <div className="text-xs text-neutral-500">Repeat daily, weekly, or monthly with the same physiotherapist</div>
+                      <div className="text-sm text-neutral-500">Repeat daily, weekly, or monthly with the same physiotherapist</div>
                   </div>
 
                   <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -205,11 +204,10 @@ const growthRoadmap = [
                               </svg>
                           </span>
                           <div>
-                              <div className="text-lg font-bold text-neutral-900">3 hrs</div>
-                              <div className="text-xs font-semibold text-neutral-800">Time Saved</div>
+                              <div className="text-sm font-bold text-neutral-900">3 hrs Time Saved</div>
                           </div>
                       </div>
-                      <div className="text-xs text-neutral-500">Daily admin time back for your team</div>
+                      <div className="text-sm text-neutral-500">Daily admin time back for your team</div>
                   </div>
 
                   <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
@@ -220,11 +218,10 @@ const growthRoadmap = [
                               </svg>
                           </span>
                           <div>
-                              <div className="text-lg font-bold text-neutral-900">98%</div>
-                              <div className="text-xs font-semibold text-neutral-800">Reminders delivered</div>
+                              <div className="text-sm font-bold text-neutral-900">98% Reminders Sent</div>
                           </div>
                       </div>
-                      <div className="text-xs text-neutral-500">Better attendance for scheduled physiotherapy visits</div>
+                      <div className="text-sm text-neutral-500">Better attendance for scheduled physiotherapy visits</div>
                   </div>
               </div>
               </ScreenGate>
@@ -320,7 +317,7 @@ const growthRoadmap = [
                   </div>
                   <div className="flex items-center gap-1.5 sm:gap-2">
                     <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-green-600 sm:h-2 sm:w-2" />
-                    <span className="text-[10px] font-medium text-neutral-700 sm:text-xs">LIVE</span>
+                    <span className="text-xs font-medium text-neutral-700 sm:text-sm">LIVE</span>
                   </div>
                 </div>
                 </ScreenGate>
@@ -338,11 +335,11 @@ const growthRoadmap = [
                         </span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <span className="text-xs font-bold uppercase tracking-wider text-indigo-500">Physiotherapy Dashboard</span>
+                      <span className="text-sm font-bold uppercase tracking-wider text-indigo-500">Physiotherapy Dashboard</span>
                       <div className="truncate text-lg font-bold text-neutral-900">Camille Dubois</div>
-                      <div className="truncate text-xs text-neutral-500">Physiotherapist · Booking overview</div>
+                      <div className="truncate text-sm text-neutral-500">Physiotherapist · Booking overview</div>
                     </div>
-                    <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-neutral-500 ring-1 ring-neutral-100 sm:inline-flex">
+                    <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-sm font-semibold text-neutral-500 ring-1 ring-neutral-100 sm:inline-flex">
                       <svg className="h-3 w-3 text-indigo-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
                       This week
                     </span>
@@ -355,10 +352,10 @@ const growthRoadmap = [
                     <div className="relative overflow-hidden rounded-xl border border-neutral-100 bg-white p-4 drop-shadow-sm sm:col-span-3">
                       <div className="flex items-start justify-between">
                         <div>
-                          <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Bookings this week</div>
+                          <div className="text-sm font-semibold uppercase tracking-wide text-neutral-500">Bookings this week</div>
                           <div className="mt-1 flex items-baseline gap-1.5">
                             <span className="text-2xl font-black tabular-nums text-neutral-900">312</span>
-                            <span className="inline-flex items-center gap-0.5 text-xs font-bold text-emerald-600">
+                            <span className="inline-flex items-center gap-0.5 text-sm font-bold text-emerald-600">
                               <svg className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" /></svg>
                               18%
                             </span>
@@ -376,14 +373,14 @@ const growthRoadmap = [
                         <path d="M0,60 L40,46 L80,52 L120,30 L160,38 L200,18 L240,26" fill="none" stroke="rgb(99,102,241)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                         <circle cx="200" cy="18" r="3" fill="white" stroke="rgb(99,102,241)" strokeWidth="2" />
                       </svg>
-                      <div className="mt-1 flex justify-between text-xs font-medium text-neutral-400">
+                      <div className="mt-1 flex justify-between text-sm font-medium text-neutral-400">
                         {["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((d) => (<span key={d}>{d}</span>))}
                       </div>
                     </div>
 
                     {/* Utilisation ring */}
                     <div className="relative flex flex-col items-center justify-center rounded-xl border border-neutral-100 bg-white p-4 drop-shadow-sm sm:col-span-2">
-                      <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Slot use</div>
+                      <div className="text-sm font-semibold uppercase tracking-wide text-neutral-500">Slot use</div>
                       <div className="relative mt-2 h-30 w-30">
                         <svg viewBox="0 0 100 100" className="h-30 w-30 -rotate-90" aria-hidden>
                           <circle cx="50" cy="50" r="40" fill="none" stroke="rgb(238,242,255)" strokeWidth="12" />
@@ -397,7 +394,7 @@ const growthRoadmap = [
                         </svg>
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
                           <span className="text-2xl font-black text-neutral-900">86%</span>
-                          <span className="text-xs font-medium text-neutral-400">booked</span>
+                          <span className="text-sm font-medium text-neutral-400">booked</span>
                         </div>
                       </div>
                     </div>
@@ -409,13 +406,13 @@ const growthRoadmap = [
                     <div className="relative h-full overflow-hidden rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 p-4 text-white drop-shadow-md drop-shadow-indigo-500/20">
                       <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-white/10" aria-hidden />
                       <div className="relative space-y-1">
-                        <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-white/80">
+                        <div className="flex items-center gap-1.5 text-sm font-medium uppercase tracking-wide text-white/80">
                           <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                           Next appointment
                         </div>
                         <div className="text-base font-bold">Lina Wagner · 11:00 AM</div>
-                        <div className="text-xs text-white/80">Consultation</div>
-                        <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-medium">
+                        <div className="text-sm text-white/80">Consultation</div>
+                        <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-sm font-medium">
                           <span className="h-1.5 w-1.5 rounded-full bg-white" />
                           Check-in in 20 mins
                         </div>
@@ -424,8 +421,8 @@ const growthRoadmap = [
 
                     <div className="h-full rounded-xl md:border border-neutral-100 md:bg-white md:p-4 md:drop-shadow-sm">
                       <div className="mb-3 flex items-center justify-between">
-                        <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Availability</div>
-                        <div className="flex items-center gap-2 text-xs font-medium text-neutral-500">
+                        <div className="text-sm font-semibold uppercase tracking-wide text-neutral-500">Availability</div>
+                        <div className="flex items-center gap-2 text-sm font-medium text-neutral-500">
                           <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-400" />Open</span>
                           <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-400" />Booked</span>
                         </div>
@@ -434,7 +431,7 @@ const growthRoadmap = [
                         {["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30"].map((time, i) => (
                           <span
                             key={i}
-                            className={`rounded-lg border px-1 py-1.5 text-center text-xs font-semibold transition hover:-translate-y-0.5 ${
+                            className={`rounded-lg border px-1 py-1.5 text-center text-sm font-semibold transition hover:-translate-y-0.5 ${
                               time === "11:00"
                                 ? "border-red-200 bg-red-50 text-red-400 line-through decoration-red-300"
                                 : "border-emerald-200 bg-emerald-50 text-emerald-700"
@@ -457,7 +454,7 @@ const growthRoadmap = [
                       "Referrals",
                       "Reports",
                     ].map((tag, i) => (
-                      <span key={i} className="rounded-full border border-indigo-100 bg-indigo-50 px-2.5 py-1 text-xs font-semibold text-indigo-700">{tag}</span>
+                      <span key={i} className="rounded-full border border-indigo-100 bg-indigo-50 px-2.5 py-1 text-sm font-semibold text-indigo-700">{tag}</span>
                     ))}
                   </div>
                 </div>
@@ -470,11 +467,11 @@ const growthRoadmap = [
       {/* DAY-TO-DAY USE SECTION */}
       <section className="relative bg-slate-50 py-14 lg:py-20">
        <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid items-center grid-cols-1 lg:grid-cols-2 gap-6">
             <ScreenGate minWidth={768}>
             {/* LEFT COLUMN */}
-            <div className="relative rounded-2xl overflow-hidden bg-white p-3 drop-shadow-xl">
-              <Image src="/physiotherapy-services.webp" alt="physiotherapy services available" className="h-full w-full object-cover rounded-xl" width={500} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" />
+            <div className="relative">
+              <Image src="/physiotherapy-services-day-bt-day.webp" alt="physiotherapy services available" className="h-full w-full object-cover rounded-xl" width={500} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
             </ScreenGate>
             {/* RIGHT COLUMN */}
@@ -486,7 +483,7 @@ const growthRoadmap = [
               />
               <div className="mt-6 flex flex-wrap gap-2">
                 {services.map((service, index) => (
-                  <span key={index} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-xs text-neutral-700 drop-shadow-sm">
+                  <span key={index} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-sm text-neutral-700 drop-shadow-sm">
                     {service}
                   </span>
                 ))}
@@ -525,7 +522,7 @@ const growthRoadmap = [
                       <span className={`flex h-10 w-10 items-center justify-center rounded-xl text-white drop-shadow-md ${stat.iconBg}`}>
                         <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d={stat.icon} /></svg>
                       </span>
-                      <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-600">
+                      <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-50 px-2 py-1 text-sm font-bold text-emerald-600">
                         <svg className="h-2.5 w-2.5" fill="none" stroke="currentColor" strokeWidth={3} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M5 15l7-7 7 7" /></svg>
                         {stat.delta}
                       </span>
@@ -538,7 +535,7 @@ const growthRoadmap = [
                     <div className="relative h-1 w-full overflow-hidden rounded-full bg-neutral-100">
                       <div className={`h-full rounded-full bg-gradient-to-r ${stat.bar}`} style={{ width: `${stat.value}%` }} />
                     </div>
-                    <div className="relative text-xs text-neutral-600">{stat.desc}</div>
+                    <div className="relative text-sm text-neutral-600">{stat.desc}</div>
                   </div>
                 ))}
               </div>
@@ -584,7 +581,7 @@ const growthRoadmap = [
                     "Follow-up Appointment",
                     "Rehabilitation Program",
                   ].map((tag) => (
-                    <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1 text-xs text-neutral-700 drop-shadow-sm">
+                    <span key={tag} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1 text-sm text-neutral-700 drop-shadow-sm">
                       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4"><path d="M20 6 9 17l-5-5"/></svg>
                       {tag}
                     </span>
@@ -631,14 +628,14 @@ const growthRoadmap = [
                 </div>
                 <div className="relative overflow-hidden rounded-2xl border border-neutral-200">
                   <Image src="/physiotherapy-realty.webp" alt="physiotherapy appointment schedule interface" width={700} height={700} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="h-full w-full object-cover" />
-                  <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-xs uppercase tracking-widest text-white">Smart slots</div>
+                  <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-sm uppercase tracking-widest text-white">Smart slots</div>
                 </div>
               </div>
               </ScreenGate>
 
               <div className="md:mt-4 flex flex-wrap items-center justify-between">
                 <div className="font-semibold text-neutral-900">Physiotherapy Operations Board</div>
-                <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">Live Overview</span>
+                <span className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700">Overview</span>
               </div>
               <div className="mt-4 grid gap-3 grid-cols-2">
                 <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
@@ -693,8 +690,8 @@ const growthRoadmap = [
               <ScreenGate minWidth={768}>
               {/* RIGHT FEATURES GRID */}
               <div className="relative">
-                  <div className="rounded-xl bg-white p-3 drop-shadow-xl">
-                      <Image src="/physiotherapy-grow.webp" alt="Physiotherapy growth roadmap" width={600} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover" />
+                  <div className="relative">
+                      <Image src="/physiotherapy-getting-started.webp" alt="Physiotherapy growth roadmap" width={600} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover" />
                   </div>                                    
               </div>
               </ScreenGate>
