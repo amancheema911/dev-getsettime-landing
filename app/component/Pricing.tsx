@@ -85,7 +85,7 @@ export const PricingCard: FC<{
   const showDiscount = !free && isAnnual && discountPercent > 0 && annualPrice !== monthlyPrice;
 
   return (
-    <div className={`pricing-card relative flex h-full flex-col rounded-2xl bg-white px-4 py-6 transition-transform duration-300 hover:-translate-y-2 hover:drop-shadow-xl ${tier.popular ? "border-indigo-300 drop-shadow-xl drop-shadow-indigo-200/70 ring-2 ring-indigo-200" : "drop-shadow-xl drop-shadow-slate-200/70"}`}>
+    <div className={`pricing-card relative flex h-full flex-col rounded-2xl bg-white px-4 py-6 transition-transform duration-300 hover:-translate-y-2 ${tier.popular ? "border-indigo-300 drop-shadow-md ring-2 ring-indigo-200" : "drop-shadow-md"}`}>
       {tier.popular && (
         <div className="absolute -top-4 left-1/2 -translate-x-1/2">
           <div className="rounded-xl bg-indigo-600 px-4 py-2 text-sm text-white drop-shadow-lg">{tier.badge || "Most Popular"}</div>
@@ -141,13 +141,13 @@ export const PricingCard: FC<{
 
       <div className="mt-4 grid flex-1 grid-cols-1 content-start gap-1">
         {tier.features.map((feature, index) => (
-          <div key={index} className="flex items-start justify-start gap-3">            
+          <div key={index} className="flex items-center justify-start gap-3">            
             <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-indigo-100 text-indigo-700">
               <svg viewBox="0 0 20 20" fill="currentColor" className="h-4 w-4" aria-hidden="true">
                 <path fillRule="evenodd" d="M16.704 5.29a1 1 0 010 1.42l-7.2 7.2a1 1 0 01-1.415 0l-3-3a1 1 0 111.414-1.41l2.293 2.29 6.493-6.49a1 1 0 011.415 0z" clipRule="evenodd" />
               </svg>
             </span>            
-            <p className="text-sm text-neutral-600">{feature}</p>
+            <div className="text-sm text-neutral-600">{feature}</div>
           </div>
         ))}
       </div>
@@ -389,17 +389,17 @@ export default function Pricing({
   return (
     <section id="pricing" className={`relative bg-[#f6f7fb] scroll-mt-20 py-14 sm:py-20`}>
       
-      <div className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block" aria-hidden>
+      {/* <div className="pointer-events-none absolute inset-0 hidden overflow-hidden sm:block" aria-hidden>
         <div className="absolute left-1/2 top-10 h-80 w-80 -translate-x-1/2 rounded-full bg-violet-600/10 blur-3xl" />
         <div className="absolute left-10 top-1/3 h-80 w-80 rounded-full bg-emerald-600/10 blur-3xl" />
         <div className="absolute bottom-0 right-0 h-80 w-80 rounded-full bg-indigo-600/10 blur-3xl" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(99,102,241,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(99,102,241,0.04)_1px,transparent_1px)] bg-[size:52px_52px]" />
-      </div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(99,102,241,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(99,102,241,0.04)_1px,transparent_1px)] bg-[size:52px_52px]" />        
+      </div> */}
 
       <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
 
         {!isPage && (
-          <div className="relative mb-12 overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 p-4 drop-shadow-xl drop-shadow-indigo-600/20 sm:p-8 md:p-10 max-w-7xl mx-auto">
+          <div className="relative mb-12 overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-600 to-cyan-500 p-4 drop-shadow-xl sm:p-8 md:p-10 max-w-7xl mx-auto">
             <div className="absolute -right-20 -top-20 h-60 w-60 rounded-full bg-white/20 blur-3xl" />
             <div className="absolute -bottom-24 -left-20 h-60 w-60 rounded-full bg-white/10 blur-3xl" />
             <div className="relative grid gap-8 lg:grid-cols-[1fr_320px] lg:items-center">

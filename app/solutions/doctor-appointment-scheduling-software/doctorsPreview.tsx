@@ -62,35 +62,33 @@ export default function DoctorsPreview() {
   return (
     <div className="relative z-20 rounded-2xl border border-slate-200/80 bg-white/80 p-5 sm:p-6 shadow-xl backdrop-blur-xl">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
-        <div className="flex items-center gap-3">
-            <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5B5DFE] to-[#4338CA] text-sm font-bold tracking-tight text-white shadow-[0_8px_18px_-4px_rgba(91,93,254,0.45)]">
-            MJ
-            <span
-                title="Clinic Live"
-                className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500"
-            />
+            <div className="flex items-center gap-3">
+                <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#5B5DFE] to-[#4338CA] text-sm font-bold tracking-tight text-white shadow-[0_8px_18px_-4px_rgba(91,93,254,0.45)]">
+                MJ
+                <span
+                    title="Clinic Live"
+                    className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-white bg-emerald-500"
+                />
+                </div>
+                <div>
+                <div className="flex items-center gap-2">
+                    <div className="text-sm font-medium tracking-tight text-[#111827]">Dr. Michael Johnson · General Clinic</div>
+                </div>
+                <div className="mt-0.5 flex items-center gap-2 text-[11.5px] font-medium text-slate-500">                    
+                    <span>·</span>
+                    <span>{VISIT_MODE} default</span>
+                </div>
+                </div>
             </div>
-            <div>
-            <div className="flex items-center gap-2">
-                <h2 className="text-[14.5px] sm:text-[15px] font-bold tracking-tight text-[#111827]">
-                Dr. Michael Johnson · General Clinic
-                </h2>
-            </div>
-            <div className="mt-0.5 flex items-center gap-2 text-[11.5px] font-medium text-slate-500">                    
-                <span>·</span>
-                <span>{VISIT_MODE} default</span>
-            </div>
-            </div>
-        </div>
 
-        <div className="inline-flex items-center rounded-xl border border-slate-200/85 bg-slate-50/90 p-1">
-            <div className="rounded-lg px-2.5 py-1 text-xs font-semibold bg-white text-[#111827] shadow-2xs ring-1 ring-slate-200/70">
-            Today, Dec 9
+            <div className="inline-flex items-center rounded-xl border border-slate-200/85 bg-slate-50/90 p-1">
+                <div className="rounded-lg px-2.5 py-1 text-xs font-semibold bg-white text-[#111827] shadow-2xs ring-1 ring-slate-200/70">
+                Today, Dec 9
+                </div>
+                <div className="rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-500">
+                Tomorrow, Dec 10
+                </div>
             </div>
-            <div className="rounded-lg px-2.5 py-1 text-xs font-semibold text-slate-500">
-            Tomorrow, Dec 10
-            </div>
-        </div>
         </div>
 
         <div className="mt-4 space-y-2">
@@ -222,26 +220,26 @@ export default function DoctorsPreview() {
         </div>
 
         <div className="mt-4 pt-3.5 border-t border-slate-100">
-        <div className="flex items-center justify-between text-sm">
-            <div className="flex items-center gap-2">
-            <span className="font-bold text-[#111827] tabular-nums">
-                {UTILIZATION.percentage}% Daily Utilisation
-            </span>
-            <span className="hidden sm:inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
-                Optimal Flow
-            </span>
+            <div className="flex items-center justify-between text-sm">
+                <div className="flex items-center gap-2">
+                <span className="font-bold text-[#111827] tabular-nums">
+                    {UTILIZATION.percentage}% Daily Utilisation
+                </span>
+                <span className="hidden sm:inline-block rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+                    Optimal Flow
+                </span>
+                </div>
+                <span className="font-semibold text-slate-500 tabular-nums">
+                {UTILIZATION.filled}/{UTILIZATION.total} slots filled
+                </span>
             </div>
-            <span className="font-semibold text-slate-500 tabular-nums">
-            {UTILIZATION.filled}/{UTILIZATION.total} slots filled
-            </span>
-        </div>
 
-        <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-            <div
-            className="h-full rounded-full bg-gradient-to-r from-[#5B5DFE] via-[#567DFC] to-[#38BDF8]"
-            style={{ width: `${UTILIZATION.percentage}%` }}
-            />
-        </div>
+            <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                <div
+                className="h-full rounded-full bg-gradient-to-r from-[#5B5DFE] via-[#567DFC] to-[#38BDF8]"
+                style={{ width: `${UTILIZATION.percentage}%` }}
+                />
+            </div>
         </div>
     </div>            
   );

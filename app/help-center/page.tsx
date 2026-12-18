@@ -40,15 +40,9 @@ export const metadata: Metadata = {
 export default function HelpCenterPage() {
   return (
     <>
-      <section className="relative py-14 sm:py-20">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-20 left-10 h-72 w-72 rounded-full bg-indigo-400/20 blur-3xl animate-pulse" />
-          <div className="absolute bottom-10 right-10 h-96 w-96 rounded-full bg-emerald-300/15 blur-3xl animate-pulse [animation-delay:2s]" />
-        </div>
-
+      <section className="relative py-14 sm:py-20">        
         <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
           <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-
             <Heading
               badge="Help Center"
               title="How can we help you?"

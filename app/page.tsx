@@ -217,7 +217,7 @@ export default function Home() {
               description="The same booking page, shaped around the appointments your clients already expect."
             />
           </div>
-          <ul className="mx-auto grid w-full max-w-md grid-cols-2 justify-items-center gap-4 sm:max-w-2xl sm:grid-cols-3 sm:gap-5 lg:max-w-3xl lg:grid-cols-3 lg:gap-4 xl:max-w-none xl:grid-cols-6">
+          <ul className="mx-auto grid w-full max-w-md grid-cols-2 justify-items-center sm:max-w-2xl sm:grid-cols-3 lg:max-w-3xl lg:grid-cols-3 xl:max-w-none xl:grid-cols-6">
             {industries.map((item, index) => {
               const tones = [
                 "bg-rose-50 text-rose-600",
@@ -228,12 +228,12 @@ export default function Home() {
                 "bg-violet-50 text-violet-600",
               ];
               return (
-                <li key={item.label} className="w-full max-w-[11.5rem] lg:max-w-none">
-                  <Link href={item.href} aria-label={`${item.label} scheduling software`} className="flex h-full flex-col items-center rounded-2xl border border-white bg-white p-4 text-center shadow-sm shadow-slate-200/70 transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
+                <li key={item.label} className="w-full lg:max-w-none p-2">
+                  <Link href={item.href} aria-label={`${item.label} scheduling software`} className="flex h-full flex-col items-center rounded-2xl border border-white bg-white p-4 text-center shadow-md transition hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600">
                     <span className={`mb-3 flex h-11 w-11 items-center justify-center rounded-xl [&_svg]:h-5 [&_svg]:w-5 ${tones[index % tones.length]}`}>
                       {item.icon}
                     </span>
-                    <span className="block text-base font-semibold leading-tight text-neutral-900">{item.label}</span>
+                    <span className="block text-sm font-medium leading-tight text-neutral-900">{item.label}</span>
                   </Link>
                 </li>
               );
@@ -253,7 +253,6 @@ export default function Home() {
         <div className="absolute inset-0 hidden sm:block">
           <div className="absolute left-[-120px] top-[-120px] h-80 w-80 rounded-full bg-indigo-200/40 blur-3xl" />
           <div className="absolute right-[-80px] top-20 h-72 w-72 rounded-full bg-violet-200/40 blur-3xl" />
-          <div className="absolute bottom-[-120px] left-1/3 h-80 w-80 rounded-full bg-emerald-300/20 blur-3xl" />
         </div>
         <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-6 lg:gap-10 lg:grid-cols-2">
@@ -384,14 +383,7 @@ export default function Home() {
 
       <Pricing pricingSource="home-pricing" />
 
-      <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">
-        
-        <div className="absolute inset-0 pointer-events-none hidden sm:block">
-          <div className="absolute left-[-6rem] top-20 h-56 w-56 rounded-full bg-violet-400/20 blur-3xl" />
-          <div className="absolute right-[-3rem] top-10 h-44 w-44 rounded-full bg-indigo-400/20 blur-3xl" />
-          <div className="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/20 blur-3xl" />
-        </div>
-
+      <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">              
         <div className="relative mx-auto grid container gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12 px-4 sm:px-6 lg:px-8">
           {/* left: Title */}
           <div className="space-y-3">

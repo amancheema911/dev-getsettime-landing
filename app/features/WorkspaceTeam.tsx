@@ -153,7 +153,7 @@ export default function WorkspaceTeam() {
   return (    
     <section className="relative overflow-hidden py-14 sm:py-20">   
         <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">        
-            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
                 {/* Left Column */}
                 <div className="relative lg:col-span-6">                   
                     <div className="relative">
@@ -192,7 +192,7 @@ export default function WorkspaceTeam() {
                                     <div className="text-sm text-slate-500 mt-0.5">Book a member directly · Central managed rules active</div>
                                 </div>
 
-                                <div className="hidden sm:flex items-center gap-1.5 rounded-lg border border-slate-200/70 bg-slate-50 px-2.5 py-1 text-sm font-medium text-slate-600">
+                                <div className="hidden sm:flex items-center gap-1.5 rounded-lg border border-slate-200/70 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600">
                                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                                     <span>
                                     {
@@ -206,7 +206,7 @@ export default function WorkspaceTeam() {
 
                             {/* Interactive Member Cards Grid */}
                             <div className="p-4 sm:p-5 bg-slate-50/40">
-                                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                                     {INITIAL_WORKSPACE.members.map((member) => (
                                     <div key={member.id} className={`group relative flex flex-col justify-between rounded-xl border p-4 transition-all duration-200 ${
                                         member.active
@@ -216,7 +216,7 @@ export default function WorkspaceTeam() {
                                     >
                                         <div>
                                             {/* Top Row: Avatar, Name, Duration & Interactive Role Pill */}
-                                            <div className="flex items-start justify-between gap-2">
+                                            <div className="flex flex-wrap items-start justify-between gap-2">
                                                 <div className="flex items-center gap-2.5">
                                                     <div className={`relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${member.avatarGradient} text-sm font-bold ring-2 ring-white shadow-xs`}>
                                                         {member.initials}
@@ -229,15 +229,15 @@ export default function WorkspaceTeam() {
                                                     </div>
                                                     <div>
                                                         <div className="flex items-center gap-1.5">
-                                                        <h4 className="text-sm font-semibold text-slate-900 leading-tight">{member.name}</h4>
+                                                            <h4 className="text-sm font-semibold text-slate-900 leading-tight">{member.name}</h4>
                                                         </div>
-                                                        <div className="mt-0.5 flex items-center gap-1.5 text-sm text-slate-500">
-                                                        <Clock className="h-3 w-3 text-slate-400" />
-                                                        <span>{member.duration}</span>
-                                                        <span>·</span>
-                                                        <span className="truncate max-w-[85px]">
-                                                            {member.title}
-                                                        </span>
+                                                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
+                                                            <Clock className="h-3 w-3 text-slate-400" />
+                                                            <span>{member.duration}</span>
+                                                            <span>·</span>
+                                                            <span className="truncate max-w-[85px]">
+                                                                {member.title}
+                                                            </span>
                                                         </div>
                                                     </div>
                                                 </div>

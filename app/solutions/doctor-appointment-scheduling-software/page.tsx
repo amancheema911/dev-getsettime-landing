@@ -288,8 +288,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
     </section>
 
     {/* Solution Section */}
-    <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white via-indigo-50/40 to-white overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] hidden sm:block h-[500px] bg-indigo-200/30 blur-3xl rounded-full" />      
+    <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white via-indigo-50/40 to-white overflow-hidden">      
       <div className="mx-auto container px-4 sm:px-6 lg:px-8">        
         <div className="grid gap-8 grid-cols-1 lg:grid-cols-2 items-center relative">
           {/* LEFT */}
@@ -472,7 +471,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                     <div className="relative overflow-hidden rounded-xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/80 via-white to-indigo-50/30 p-4">
                       <div className="pointer-events-none absolute -right-4 -top-4 h-16 w-16 rounded-full bg-emerald-400/15 blur-2xl" aria-hidden />
                       <div className="relative flex gap-3 items-start flex-row flex-wrap justify-between">
-                        <div className="flex items-start gap-3">
+                        <div className="flex flex-wrap items-start gap-3">
                           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-600 text-white drop-shadow-sm">
                             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden>
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
@@ -501,11 +500,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
     </section>
     
     {/* FEATURES SECTION */}
-    <section className="relative pb-14 sm:py-20 sm:bg-gradient-to-br from-slate-50 via-white to-indigo-50 overflow-hidden">
-      
-      <div className="absolute top-0 left-0 w-72 h-72 hidden sm:block bg-indigo-300/30 blur-3xl rounded-full"></div>
-      <div className="absolute bottom-0 right-0 w-72 h-72 hidden sm:block bg-purple-300/30 blur-3xl rounded-full"></div>
-      
+    <section className="relative pb-14 sm:py-20 sm:bg-gradient-to-br from-slate-50 via-white to-indigo-50 overflow-hidden">    
       <div className="container px-4 sm:px-6 lg:px-8 mx-auto relative z-10">
         <Heading
           badge="Features"
@@ -523,12 +518,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
     </section>
 
     {/* SPEED UP YOUR PRACTICE SECTION */}
-    <section className="relative overflow-hidden py-14 sm:py-20 bg-[linear-gradient(180deg,#eef2ff_0%,#e0f2fe_55%,#f8fafc_100%)]">
-      <div className="absolute inset-0 hidden sm:block bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.22),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(56,189,248,0.24),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.18),transparent_35%)]" />
-      <div className="absolute -left-16 top-20 h-48 w-48 hidden sm:block rounded-full bg-emrald-400/25 blur-3xl" />
-      <div className="absolute -right-14 bottom-16 h-56 w-56 hidden sm:block rounded-full bg-indigo-500/25 blur-3xl" />
-      <div className="absolute left-1/2 top-0 h-24 w-[60%] -translate-x-1/2 hidden sm:block rounded-b-[48px] bg-white/35 blur-2xl" />
-      
+    <section className="relative overflow-hidden py-14 sm:py-20 bg-indigo-50">     
       <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-2 items-start">
           {/* Left */}
@@ -577,7 +567,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
           {/* Right */}
           <div className="relative rounded-xl border border-white/70 bg-white/90 p-4 drop-shadow-2xl backdrop-blur">
             <div className="grid gap-3 sm:grid-cols-[1.2fr_0.8fr]">
-              <div className="relative overflow-hidden hidden sm:block rounded-2xl border border-neutral-200 bg-white p-3 drop-shadow-sm">
+              <div className="relative overflow-hidden hidden sm:block drop-shadow-sm">
                 <div className="flex items-center gap-2 font-semibold text-neutral-700">
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
                     <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -589,9 +579,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
                 <div className="mt-3 relative">
                   <div className="grid grid-cols-4 gap-2 sm:grid-cols-3 lg:grid-cols-4">
                     {[
-                      "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM",
-                      "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM",
-                      "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM",
+                      "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM"
                     ].map((time) => (
                       <button key={time} type="button"
                         className={`rounded-xl border px-2 py-2 text-sm xl:text-sm font-medium transition-all duration-200 ${
@@ -625,7 +613,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
             </div>
             <div className="sm:mt-4 flex flex-wrap items-center justify-between">
               <div className="font-semibold text-neutral-900">Clinic Operations Board</div>
-              <span className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700">Live Overview</span>
+              <span className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700">Overview</span>
             </div>
             <div className="mt-4 grid gap-3 grid-cols-2 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-2">
               <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
@@ -651,9 +639,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
     </section>
 
     {/* DOCTOR BUSINESS GROWTH SECTION */}
-    <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white to-indigo-50/40 overflow-hidden"> 
-      <div className="absolute -left-10 top-10 h-52 w-52 hidden sm:block rounded-full bg-indigo-200/30 blur-3xl" />
-      <div className="absolute -right-10 bottom-10 h-56 w-56 hidden sm:block rounded-full bg-emerald-200/30 blur-3xl" />      
+    <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white to-indigo-50/40 overflow-hidden">       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
         {/* left: Content */}
         <div className="space-y-3">
@@ -694,14 +680,7 @@ export default function DoctorAppointmentSchedulingSoftware() {
     </section>
 
     {/* FREQUENTLY ASKED QUESTIONS SECTION */}
-    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-12 sm:py-20">
-        
-        <div className="absolute inset-0 pointer-events-none hidden sm:block">
-          <div className="absolute left-[-6rem] top-20 h-56 w-56 rounded-full bg-violet-400/20 blur-3xl" />
-          <div className="absolute right-[-3rem] top-10 h-44 w-44 rounded-full bg-indigo-400/20 blur-3xl" />
-          <div className="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/20 blur-3xl" />
-        </div>
-
+    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-12 sm:py-20">              
         <div className="relative mx-auto grid container px-4 sm:px-6 lg:px-8 gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
           {/* left: Title */}
           <div className="space-y-3">

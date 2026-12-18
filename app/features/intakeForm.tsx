@@ -140,9 +140,7 @@ export default function IntakeForm() {
   const totalActiveFields = activeStandardList.length + customFields.length;
 
   return (
-    <section className="w-full bg-slate-50 py-14 sm:py-20 relative">
-        <div className="absolute bottom-10 right-4 sm:bottom-16 sm:right-6 md:bottom-20 md:right-10 hidden sm:block w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 bg-emerald-500/20 rounded-full blur-3xl animate-float" />
-
+    <section className="w-full bg-slate-50 py-14 sm:py-20 relative">        
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             {/* Left Column */}
@@ -285,7 +283,7 @@ export default function IntakeForm() {
                         </div>
                       </div>
 
-                      <div className="col-span-1 relative space-y-4">
+                      <div className="col-span-1 relative space-y-4 grid sm:grid-cols-2 lg:grid-cols-1 gap-4">
                         {/* FLOATING BLOCK 2 (Bottom-Left Overlap): 'Custom Field Builder' Floating Card */}
                         <div className="w-full z-30 mt-4 sm:mt-0 rotate-[0.75deg] hover:rotate-0 hover:-translate-y-0.5 transition-transform duration-300">
                           <div className="rounded-2xl bg-white/95 border border-slate-200/90 p-3.5 shadow-lg">

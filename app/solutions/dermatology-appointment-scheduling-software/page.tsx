@@ -347,7 +347,7 @@ export default function DermatologyAppointmentSchedulingSoftware() {
         
         <ScreenGate minWidth={768}>
         {/* Trusted by Dermatology Practices */}
-        <section className="bg-white lg:pt-10 pb-14 md:pb-20">
+        <section className="bg-white lg:pt-10 pb-14 sm:pb-20">
             <div className="mx-auto container px-4 sm:px-6 lg:px-8">
                 <div className="rounded-2xl bg-indigo-50 px-4 py-8">
                     <p className="text-center text-sm font-semibold text-neutral-600">Trusted by Dermatology Practices</p>
@@ -366,10 +366,7 @@ export default function DermatologyAppointmentSchedulingSoftware() {
         </ScreenGate>
 
         {/* Features Section */}
-        <section className="relative overflow-hidden sm:py-20">
-          <div className="absolute top-10 left-10 hidden sm:block w-72 h-72 bg-indigo-600/20 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-10 right-10 hidden sm:block w-80 h-80 bg-emerald-500/20 rounded-full blur-3xl"></div>
-
+        <section className="relative overflow-hidden">          
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             <Heading
               title="All-in-One Dermatology Clinic Software"
@@ -432,14 +429,7 @@ export default function DermatologyAppointmentSchedulingSoftware() {
         />
 
         {/* FAQ SECTION */} 
-        <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">
-            
-            <div className="absolute inset-0 hidden sm:block pointer-events-none">
-                <div className="absolute left-[-6rem] top-20 h-56 w-56 rounded-full bg-violet-400/20 blur-3xl" />
-                <div className="absolute right-[-3rem] top-10 h-44 w-44 rounded-full bg-indigo-400/20 blur-3xl" />
-                <div className="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/20 blur-3xl" />
-            </div>
-
+        <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">                      
             <div className="relative mx-auto grid container px-4 sm:px-6 lg:px-8 gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
                 {/* left: Title */}
                 <div className="space-y-3">

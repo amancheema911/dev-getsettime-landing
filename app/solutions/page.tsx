@@ -231,7 +231,7 @@ export default function SolutionsPage() {
         <BookingTypesSection />
 
         {/* PLATFORM BENEFITS SECTION */}
-        <section className="bg-gradient-to-b from-white to-indigo-50 overflow-hidden py-14 sm:py-16 lg:py-20" aria-labelledby="platform-benefits-heading">
+        <section className="bg-gradient-to-b from-white to-indigo-50 overflow-hidden pb-14 sm:pb-20" aria-labelledby="platform-benefits-heading">
           <div className="mx-auto container px-4 sm:px-6 lg:px-8">
             <Heading            
               title="Manage Your Bookings with Connected Scheduling Tools"

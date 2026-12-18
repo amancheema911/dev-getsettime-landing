@@ -221,10 +221,7 @@ export default function Eventtype() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-white py-14 sm:py-20">
-      <div className="absolute top-10 left-4 sm:top-16 sm:left-6 md:top-20 md:left-10 hidden sm:block w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 bg-indigo-600/30 rounded-full blur-3xl animate-float" />
-      <div className="absolute bottom-10 right-4 sm:bottom-16 sm:right-6 md:bottom-20 md:right-10 hidden sm:block w-40 h-40 sm:w-56 sm:h-56 md:w-80 md:h-80 bg-emerald-500/20 rounded-full blur-3xl animate-float" />
-
+    <section className="relative overflow-hidden bg-white py-14 sm:py-20">      
       <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
         <div className="w-full grid items-center gap-10 grid-cols-1 lg:grid-cols-2 lg:gap-14">
           {/* Left Column */}

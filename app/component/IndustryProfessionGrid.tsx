@@ -300,7 +300,7 @@ const tones = [
   "bg-violet-50 text-violet-600",
 ];
 
-const gridClassName = "grid w-full grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-4 xl:grid-cols-5";
+const gridClassName = "grid w-full grid-cols-1 gap-4 min-[450px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5";
 
 export default function IndustryProfessionGrid() {
   const { professions, status } = useProfessions();

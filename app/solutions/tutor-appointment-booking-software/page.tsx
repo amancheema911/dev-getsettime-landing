@@ -438,10 +438,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
         </section>
 
         {/* WHY CHOOSE US SECTION */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-white to-indigo-50 pb-14 sm:py-20">
-            <div className="absolute top-10 left-10 hidden sm:block w-72 h-72 bg-indigo-600/20 rounded-full blur-3xl"></div>
-            <div className="absolute bottom-10 right-10 hidden sm:block w-80 h-80 bg-emerald-500/20 rounded-full blur-3xl"></div>
-
+        <section className="relative overflow-hidden bg-gradient-to-b from-white to-indigo-50 pb-14 sm:py-20">            
             <div className="relative z-10 container mx-auto min-w-0 px-4 sm:px-6 lg:px-8">
                 <Heading
                     badge="Why tutors choose us"
@@ -467,12 +464,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
         </section>
 
         {/* SHOWCASE SECTION */}
-        <section className="relative overflow-hidden bg-slate-50 py-14 sm:py-20">
-            <div className="absolute inset-0 hidden sm:block">
-              <div className="absolute left-10 top-16 h-72 w-72 rounded-full bg-violet-300/20 blur-3xl" />
-              <div className="absolute bottom-10 right-10 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" />
-            </div>
-
+        <section className="relative overflow-hidden bg-slate-50 py-14 sm:py-20">            
             <div className="relative z-10 container mx-auto grid items-center gap-6 px-4 sm:px-6 sm:px-8 sm:gap-10 lg:grid-cols-2">
                 {/* LEFT CONTENT */}
                 <div className="order-1 min-w-0 space-y-5 sm:space-y-6">
@@ -612,11 +604,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
         </section>
 
         {/* STUDENT BOOKING FLOW SECTION */}
-        <section className="relative overflow-hidden bg-[linear-gradient(180deg,#eef2ff_0%,#f8fafc_45%,#ffffff_100%)] py-14 sm:py-20">
-            <div className="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden>
-                <div className="absolute left-10 top-16 h-72 w-72 rounded-full bg-violet-300/20 blur-3xl" />
-                <div className="absolute bottom-10 right-10 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" />
-            </div>
+        <section className="relative overflow-hidden bg-[linear-gradient(180deg,#eef2ff_0%,#f8fafc_45%,#ffffff_100%)] py-14 sm:py-20">            
             <div className="relative z-10 container mx-auto min-w-0 px-4 sm:px-6 lg:px-8">
               <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
                 {/* LEFT CONTENT */}
@@ -650,12 +638,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
         </section>
 
         {/* TUTOR CATEGORIES SECTION */}
-        <section className="relative overflow-hidden bg-[linear-gradient(180deg,#eef2ff_0%,#f8fafc_45%,#ffffff_100%)] py-14 sm:py-20">
-            <div className="pointer-events-none absolute inset-0 hidden sm:block" aria-hidden>
-                <div className="absolute -left-16 top-8 h-72 w-72 rounded-full bg-indigo-400/20 blur-3xl" />
-                <div className="absolute right-8 bottom-16 h-56 w-56 rounded-full bg-emerald-500/20 blur-3xl" />
-            </div>
-
+        <section className="relative overflow-hidden bg-[linear-gradient(180deg,#eef2ff_0%,#f8fafc_45%,#ffffff_100%)] py-14 sm:py-20">            
             <div className="relative z-10 container mx-auto min-w-0 px-4 sm:px-6 lg:px-8">
                 <Heading
                     badge="Tutor categories"
@@ -679,14 +662,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
         </section>
 
         {/* FAQ SECTION */}
-        <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">
-            
-            <div className="absolute inset-0 hidden sm:block pointer-events-none">
-                <div className="absolute left-[-6rem] top-20 h-56 w-56 rounded-full bg-violet-400/20 blur-3xl" />
-                <div className="absolute right-[-3rem] top-10 h-44 w-44 rounded-full bg-indigo-400/20 blur-3xl" />
-                <div className="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/20 blur-3xl" />
-            </div>
-
+        <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">        
             <div className="relative container mx-auto grid items-center gap-6 px-4 sm:px-6 lg:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
                 {/* left: Title */}
                 <div className="min-w-0 space-y-3">

@@ -342,18 +342,18 @@ export default function HeroBanner() {
                                         <div className="mb-2 flex items-center justify-between">
                                             <div className="text-sm font-semibold text-neutral-800">{calendarMonthYear}</div>
                                         </div>
-                                        <div className="grid grid-cols-7 gap-y-1 text-center text-sm text-neutral-400">
+                                        <div className="grid grid-cols-7 gap-y-1 text-center text-xs text-neutral-400">
                                             {["S", "M", "T", "W", "T", "F", "S"].map((d, i) => (
                                             <span key={i} className="font-medium">{d}</span>
                                             ))}
                                         </div>
-                                        <div className="mt-1 grid grid-cols-7 gap-y-1 text-center text-sm">
+                                        <div className="mt-1 grid grid-cols-7 gap-y-1 text-center text-xs">
                                             {calendarCells.map((cell, index) => (
                                             <span
                                                 key={`cal-${index}`}
                                                 className={
                                                 cell.isToday
-                                                    ? "text-indigo-600 font-bold"
+                                                    ? "text-indigo-600 font-medium"
                                                     : cell.inMonth
                                                     ? ""
                                                     : "text-neutral-300"

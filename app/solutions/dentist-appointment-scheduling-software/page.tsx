@@ -362,11 +362,7 @@ return (
     </section>
 
     {/* Does it matter for Dentists SECTION */}
-    <section className="bg-[#f5f7ff] py-16 relative overflow-hidden">
-        <div className="absolute inset-0 hidden sm:block">
-            <div className="absolute left-10 top-16 h-72 w-72 rounded-full bg-violet-300/20 blur-3xl" />
-            <div className="absolute bottom-10 right-10 h-80 w-80 rounded-full bg-emerald-500/20 blur-3xl" />
-        </div>
+    <section className="bg-[#f5f7ff] py-16 relative overflow-hidden">        
         <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
             <div className="grid items-center gap-10 lg:grid-cols-2">
                 {/* Left column - Content */}
@@ -388,107 +384,143 @@ return (
                         ))}
                     </div>
                 </div>
-                {/* Right column - Interactive Demo */}
-                <div className="rounded-2xl bg-white drop-shadow-xl">
-                    <div className="rounded-2xl text-neutral-900 p-4">
-                        <div className="grid gap-4 sm:grid-cols-2">
-                            <div className="order-2 sm:order-2 rounded-2xl">
-                                <div className="grid grid-cols-1 sm:grid-cols-1 lg:grid-cols-1 space-y-3">
-                                    <div className="rounded-2xl hidden sm:block bg-white p-4 drop-shadow-sm">
-                                        <div className="text-sm text-neutral-600">Appointments growing</div>
-                                        <div className="mt-3 flex items-end gap-2">
-                                            {["h-8","h-12","h-10","h-16","h-14","h-9","h-11","h-16"].map((bar, idx) => (
-                                                <div key={idx} className={`w-3 rounded-full ${bar} ${idx === 3 || idx === 7 ? "bg-indigo-500" : idx === 4 ? "bg-sky-500" : idx === 6 ? "bg-emerald-400" : "bg-indigo-300"}`}/>
-                                            ))}
+                {/* Right column - Interactive Demo */}                
+                <div className="w-full">
+                    <div className="rounded-2xl border border-slate-200/85 bg-white/80 p-4 shadow-showcase backdrop-blur-xl">
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
+                            <div className="flex flex-col gap-4 md:col-span-7">
+                                <div className="widget-box flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
+                                    <div className="flex items-center gap-3">
+                                        <div className="relative shrink-0">
+                                            <Image
+                                            src="/dentist-profile.webp"
+                                            alt="Dental Clinic Profile"
+                                            className="relative min-h-14 min-w-14 rounded-full border-4 border-white object-cover drop-shadow-md"
+                                            width={50}
+                                            height={50}
+                                            priority={true}
+                                            sizes="(max-width: 768px) 100vw, 50vw"
+                                            />                                        
+                                        </div>
+                                        <div>
+                                            <div className="flex items-center gap-1">
+                                                <h2 className="text-sm font-bold text-slate-900">Dr. Mia Taylor</h2>
+                                                <svg className="h-4 w-4 text-[#5B5DFE]" viewBox="0 0 20 20" fill="currentColor">
+                                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                                </svg>
+                                            </div>
+                                            <div className="text-xs font-medium text-slate-500">Dental Specialist &bull; 8+ years</div>
                                         </div>
                                     </div>
+                                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">
+                                        <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]"></span>
+                                        Available
+                                    </span>
+                                </div>
 
-                                    <div className="rounded-2xl bg-indigo-600 p-4 text-white drop-shadow-lg">
-                                        <div className="text-xs uppercase tracking-wide opacity-90">Upcoming Appointment</div>
-                                        <div className="mt-1 text-sm font-semibold">Emma Wilson · 11:00 AM</div>
-                                        <div className="text-sm opacity-90">Dental Checkup</div>
+                                <div id="widget-booking" className="widget-box flex flex-1 flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
+                                <div>
+                                    <div className="mb-2.5 text-xs uppercase tracking-[0.09em] text-slate-400">Dental Clinic Services</div>
+                                    <div className="flex flex-wrap gap-2" id="service-pills">
+                                        <span className="service-pill rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Checkup</span>
+                                        <span className="service-pill rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Cleaning</span>
+                                        <span className="service-pill rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Filling</span>
+                                        <span className="service-pill rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Extraction</span>
+                                        <span className="service-pill rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Implant</span>
+                                    </div>
+
+                                    <div className="mb-2.5 mt-5 text-xs uppercase tracking-[0.09em] text-slate-400">Availability</div>
+                                    <div className="grid grid-cols-3 gap-2">
+                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">09:00</span>
+                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">09:30</span>
+                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">10:00</span>
+                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">10:30</span>
+                                        <span className="cursor-not-allowed rounded-xl border border-red-200/90 bg-red-50/80 py-2.5 text-xs font-bold text-center text-red-500 line-through">11:00</span>
+                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">11:30</span>
+                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">12:00</span>
+                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">12:30</span>
+                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">1:00</span>
                                     </div>
                                 </div>
 
-                                <div className="mt-4 grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-1 gap-3">
-                                    <div className="rounded-xl bg-indigo-50 border border-indigo-100 p-3 drop-shadow-md">
-                                        <div className="text-xs uppercase tracking-wide text-indigo-600">Patient rating</div>
-                                        <div className="text-xl font-bold">4.9/5</div>
+                                <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/90 px-3 py-2.5">
+                                    <div className="truncate text-xs font-semibold text-slate-700">
+                                    Selected: <span className="font-bold text-slate-900">Dental Cleaning at 09:30</span>
                                     </div>
-                                    <div className="rounded-xl bg-emerald-50 border border-emerald-100 p-3 drop-shadow-md">
-                                        <div className="text-xs uppercase tracking-wide text-emerald-600">Reminders sent</div>
-                                        <div className="text-xl font-bold">126</div>
-                                    </div>
+                                    <span className="shrink-0 rounded-lg bg-[#5B5DFE] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all hover:bg-[#4A4CEE] active:scale-95">Confirm</span>
+                                </div>
                                 </div>
                             </div>
 
-                            <div className="order-1 sm:order-1 space-y-3">
-                                <div className="flex flex-row items-center gap-2 rounded-xl border border-neutral-100 bg-white drop-shadow-sm p-3 space-y-1">
-                                    <div className="relative">
-                                        <Image
-                                        src="/dentist-profile.webp"
-                                        alt="Dental Clinic Profile"
-                                        className="relative min-h-14 min-w-14 rounded-full border-4 border-white object-cover drop-shadow-md"
-                                        width={50}
-                                        height={50}
-                                        priority={true}
-                                        sizes="(max-width: 768px) 100vw, 50vw"
-                                        />
+                            <div className="flex flex-col gap-4 md:col-span-5">
+                                <div className="widget-box rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
+                                    <div className="flex items-center justify-between">
+                                        <div className="text-sm text-slate-700">Appointments growing</div>
+                                        <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">+38%</span>
                                     </div>
-                                    <div>
-                                        <div className="font-semibold text-neutral-900">Dr. Mia Taylor</div>
-                                        <div className="text-sm text-neutral-600">Dental Specialist · 8+ years</div>
-                                    </div>
-                                </div>
-
-                                <div className="rounded-2xl bg-white md:p-4 md:drop-shadow-sm space-y-3">                                    
-                                    <div>
-                                        <div className="text-sm uppercase tracking-wide text-neutral-600">Dental Clinic services</div>
-                                        <div className="mt-2 flex flex-wrap gap-2">
-                                            {["Dental Checkup", "Dental Cleaning", "Dental Filling", "Dental Extraction"].map((service, idx) => (
-                                                <span
-                                                    key={service}
-                                                    className={`rounded-full px-3 py-1 text-sm ${
-                                                        idx === 1
-                                                            ? "bg-indigo-600 text-white"
-                                                            : "border border-indigo-100 bg-indigo-50 text-indigo-700"
-                                                    }`}
-                                                >
-                                                    {service}
-                                                </span>
-                                            ))}
+                                    <div className="mt-5 flex h-24 items-end justify-between gap-2 px-1">
+                                        <div className="group relative flex h-full flex-1 flex-col justify-end">
+                                            <span className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 rounded bg-slate-900 px-1.5 py-0.5 text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">24</span>
+                                            <div className="chart-bar-inner h-[42%] w-full rounded-t-md bg-[#5B5DFE]/55 transition-colors group-hover:bg-[#5B5DFE]"></div>
+                                        </div>
+                                        <div className="group relative flex h-full flex-1 flex-col justify-end">
+                                            <span className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 rounded bg-slate-900 px-1.5 py-0.5 text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">36</span>
+                                            <div className="chart-bar-inner h-[62%] w-full rounded-t-md bg-[#5B5DFE]/75 transition-colors group-hover:bg-[#5B5DFE]"></div>
+                                        </div>
+                                        <div className="group relative flex h-full flex-1 flex-col justify-end">
+                                            <span className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 rounded bg-slate-900 px-1.5 py-0.5 text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">31</span>
+                                            <div className="chart-bar-inner h-[52%] w-full rounded-t-md bg-[#5B5DFE]/65 transition-colors group-hover:bg-[#5B5DFE]"></div>
+                                        </div>
+                                        <div className="group relative flex h-full flex-1 flex-col justify-end">
+                                            <span className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 rounded bg-slate-900 px-1.5 py-0.5 text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">52</span>
+                                            <div className="chart-bar-inner h-[92%] w-full rounded-t-md bg-[#5B5DFE]"></div>
+                                        </div>
+                                        <div className="group relative flex h-full flex-1 flex-col justify-end">
+                                            <span className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 rounded bg-slate-900 px-1.5 py-0.5 text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">45</span>
+                                            <div className="chart-bar-inner h-[78%] w-full rounded-t-md bg-[#38BDF8]"></div>
+                                        </div>
+                                        <div className="group relative flex h-full flex-1 flex-col justify-end">
+                                            <span className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 rounded bg-slate-900 px-1.5 py-0.5 text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">39</span>
+                                            <div className="chart-bar-inner h-[64%] w-full rounded-t-md bg-[#10B981]"></div>
+                                        </div>
+                                        <div className="group relative flex h-full flex-1 flex-col justify-end">
+                                            <span className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 rounded bg-slate-900 px-1.5 py-0.5 text-[9px] font-bold text-white opacity-0 transition-opacity group-hover:opacity-100">54</span>
+                                            <div className="chart-bar-inner h-[96%] w-full rounded-t-md bg-[#5B5DFE]"></div>
                                         </div>
                                     </div>
-
-                                    <div className="text-sm uppercase tracking-wide text-neutral-600">Availability</div>                                    
-                                    <div className="grid grid-cols-3 gap-2 text-sm">
-                                        {[
-                                            { time: "09:00", active: false },
-                                            { time: "09:30", active: false },
-                                            { time: "10:00", active: false },
-                                            { time: "10:30", active: false },
-                                            { time: "11:00", active: true },
-                                            { time: "11:30", active: false },
-                                            { time: "12:00", active: false },
-                                            { time: "12:30", active: false },
-                                            { time: "1:00", active: false },
-                                            
-                                        ].map((slot) => (
-                                            <div key={slot.time} className={`rounded-xl border px-2 py-2 text-sm text-center ${
-                                                    slot.active
-                                                        ? "border-red-200 bg-red-50 text-red-600 line-through"
-                                                        : "border-emerald-200 bg-emerald-50 text-emerald-700"
-                                                }`}
-                                            >
-                                                {slot.time}
-                                            </div>
-                                        ))}
-                                    </div>
                                 </div>
+
+                                <div className="widget-box relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#5B5DFE] to-[#7C4DFF] p-4 text-white shadow-[0_14px_30px_-10px_rgba(91,93,254,0.5)]">                                        
+                                    <div className="relative flex items-center justify-between">
+                                        <span className="text-xs uppercase text-indigo-100">Upcoming Appointment</span>                                            
+                                    </div>
+                                    <div className="relative mt-2.5 text-sm font-bold text-white">Emma Wilson &middot; 11:00 AM</div>
+                                    <div className="relative mt-0.5 text-xs font-medium text-indigo-100">Dental Checkup</div>
+                                </div>
+
+                                <div className="widget-box rounded-2xl border border-indigo-100 bg-indigo-50/75 p-4 shadow-card">
+                                    <div className="flex items-center justify-between">
+                                        <div className="text-xs uppercase text-[#5B5DFE]">
+                                            Patient Rating
+                                        </div>
+                                        <span className="text-xs font-bold text-emerald-600">+0.2</span>
+                                    </div>
+                                    <div className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">4.9/5</div>                                        
+                                </div>
+
+                                <div className="widget-box flex items-center justify-between gap-2 rounded-2xl border border-emerald-200/80 bg-emerald-50/75 p-4 shadow-card">
+                                    <div>
+                                        <div className="text-xs uppercase text-emerald-700">Reminders Sent</div>
+                                        <div className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">126</div>
+                                    </div>
+                                    <span className="shrink-0 rounded-xl bg-[#10B981] px-3 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-emerald-600 active:scale-95"
+                                    >Send Reminder</span>
+                                </div>
+
                             </div>
                         </div>
                     </div>
-                </div>
+                </div>                
             </div>
         </div>
     </section>
@@ -526,12 +558,7 @@ return (
     </section>
 
     {/* Why Manual Scheduling SECTION */}
-    <section className="relative overflow-hidden py-14 sm:py-20 bg-[linear-gradient(180deg,#eef2ff_0%,#e0f2fe_55%,#f8fafc_100%)]">      
-      <div className="absolute inset-0 hidden sm:block bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.22),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(56,189,248,0.24),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.18),transparent_35%)]" />
-      <div className="absolute -left-16 top-20 hidden sm:block h-48 w-48 rounded-full bg-emrald-400/25 blur-3xl" />
-      <div className="absolute -right-14 bottom-16 hidden sm:block h-56 w-56 rounded-full bg-indigo-500/25 blur-3xl" />
-      <div className="absolute left-1/2 top-0 hidden sm:block h-24 w-[60%] -translate-x-1/2 rounded-b-[48px] bg-white/35 blur-2xl" />
-      
+    <section className="relative overflow-hidden py-14 sm:py-20 bg-indigo-50">            
       <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-2 items-start">
           {/* Left */}
@@ -574,7 +601,7 @@ return (
           <div className="relative rounded-xl bg-white/90 p-4 drop-shadow-2xl backdrop-blur">
             <ScreenGate minWidth={768}>
             <div className="grid gap-3 sm:grid-cols-[1.2fr_0.8fr]">
-              <div className="relative overflow-hidden rounded-2xl hidden sm:block border border-neutral-200 bg-white p-3 drop-shadow-sm">
+              <div className="relative overflow-hidden hidden sm:block">
                 <div className="flex items-center gap-2 text-neutral-700 font-semibold">
                   <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
                     <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -586,11 +613,9 @@ return (
                 <div className="mt-3 relative">
                   <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
                     {[
-                      "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM",
-                      "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM",
-                      "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM",
+                      "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM"
                     ].map((time) => (
-                      <button key={time} type="button"
+                      <span key={time}
                         className={`rounded-xl border px-2 py-2 text-sm font-medium transition-all duration-200 ${
                           time === "10:00 AM"
                             ? "border-indigo-500 bg-gradient-to-b from-indigo-500 to-indigo-600 text-white drop-shadow-md drop-shadow-indigo-300/60"
@@ -598,7 +623,7 @@ return (
                         }`}
                       >
                         {time}
-                      </button>
+                      </span>
                     ))}
                   </div>
                 </div>
@@ -638,11 +663,7 @@ return (
     </section>
 
     {/* Getting Started SECTION */}
-    <section className="relative overflow-hidden md:bg-gradient-to-br from-indigo-50 via-white to-violet-100 py-14 sm:py-20">        
-        <div className="pointer-events-none hidden lg:block absolute inset-0">
-            <div className="absolute -left-16 top-8 h-72 w-72 rounded-full bg-indigo-400/25 blur-3xl" />
-            <div className="absolute right-8 bottom-16 h-44 w-44 rounded-full bg-violet-400/25 blur-3xl" />
-        </div>        
+    <section className="relative overflow-hidden py-14 sm:py-20">                
         <div className="container px-4 sm:px-6 lg:px-8 mx-auto grid lg:grid-cols-2 gap-12">
             {/* LEFT CONTENT */}
             <div className="relative z-10 space-y-4">
@@ -675,14 +696,7 @@ return (
     </section>
 
     {/* FAQ SECTION */} 
-    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">
-        
-        <div className="absolute inset-0 pointer-events-none hidden lg:block">
-            <div className="absolute left-[-6rem] top-20 h-56 w-56 rounded-full bg-violet-400/20 blur-3xl" />
-            <div className="absolute right-[-3rem] top-10 h-44 w-44 rounded-full bg-indigo-400/20 blur-3xl" />
-            <div className="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/20 blur-3xl" />
-        </div>
-
+    <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">                
         <div className="relative mx-auto grid container px-4 sm:px-6 lg:px-8 gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
             {/* left: Title */}
             <div className="space-y-3">

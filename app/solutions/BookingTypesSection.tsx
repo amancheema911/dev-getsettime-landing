@@ -245,10 +245,7 @@ export default function BookingTypesSection() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20" aria-labelledby="booking-types-heading">
-      <div className="pointer-events-none absolute -left-28 top-8 h-80 w-80 rounded-full bg-indigo-100/80 blur-3xl" aria-hidden />
-      <div className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-indigo-100/70 blur-3xl" aria-hidden />
-
+    <section className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20" aria-labelledby="booking-types-heading">      
       <div className="relative mx-auto container grid grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
         {/* Left Column */}
         <div className="relative">

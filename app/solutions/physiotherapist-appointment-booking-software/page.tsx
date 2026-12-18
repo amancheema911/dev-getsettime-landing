@@ -12,6 +12,7 @@ import ScreenGate from "@/app/component/ScreenGate";
 import PhysioProviderDemo from "./PhysioProviderDemo";
 import PhysioRecurringDemo from "./PhysioRecurringDemo";
 import Button from "@/app/component/ui/button/Button";
+import RecurringPhysiotherapy from "@/app/component/RecurringPhysiotherapy";
 
 const pageUrl = `${BASE_URL}/solutions/physiotherapist-appointment-booking-software`;
 
@@ -236,7 +237,7 @@ const growthRoadmap = [
       </section>
       
       {/* Recurring sessions */}
-      <section className="relative bg-slate-50 py-14 sm:py-20">
+      <section className="relative bg-slate-50 py-14 sm:py-20">        
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
             <div className="space-y-6">
@@ -259,11 +260,11 @@ const growthRoadmap = [
                 ))}
               </div>
             </div>
-            <PhysioRecurringDemo />
+            <RecurringPhysiotherapy/>
           </div>
         </div>
       </section>
-
+      
       {/* Features SECTION */}
       <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white to-indigo-50 overflow-hidden">
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
@@ -282,8 +283,7 @@ const growthRoadmap = [
       </section>
 
       {/* Why It Matters for Physiotherapists SECTION */}
-      <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white via-indigo-50/40 to-white overflow-hidden">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 hidden sm:block w-[500px] h-[500px] bg-indigo-200/30 blur-3xl rounded-full"></div>        
+      <section className="relative py-14 sm:py-20 bg-gradient-to-b from-white via-indigo-50/40 to-white overflow-hidden">        
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
           <div className="relative grid gap-8 lg:grid-cols-[1.02fr_0.98fr] lg:items-center">
             {/* Left column - Content */}
@@ -545,12 +545,7 @@ const growthRoadmap = [
       </section>
 
       {/* Why Manual Scheduling SECTION */}
-      <section className="relative overflow-hidden py-14 sm:py-20 bg-[linear-gradient(180deg,#eef2ff_0%,#e0f2fe_55%,#f8fafc_100%)]">        
-        <div className="absolute inset-0 hidden sm:block bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.22),transparent_30%),radial-gradient(circle_at_80%_20%,rgba(56,189,248,0.24),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(16,185,129,0.18),transparent_35%)]" />
-        <div className="absolute -left-16 top-20 hidden sm:block h-48 w-48 rounded-full bg-emrald-400/25 blur-3xl" />
-        <div className="absolute -right-14 bottom-16 hidden sm:block h-56 w-56 rounded-full bg-indigo-500/25 blur-3xl" />
-        <div className="absolute left-1/2 top-0 hidden sm:block h-24 w-[60%] -translate-x-1/2 rounded-b-[48px] bg-white/35 blur-2xl" />
-        
+      <section className="relative overflow-hidden py-14 sm:py-20 bg-indigo-50">              
         <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-2 items-start">
             {/* Left */}
@@ -597,7 +592,7 @@ const growthRoadmap = [
             <div className="relative rounded-xl border border-white/70 bg-white/90 p-4 drop-shadow-xl">
               <ScreenGate minWidth={768}>
               <div className="grid gap-3 sm:grid-cols-[1.2fr_0.8fr]">
-                <div className="relative overflow-hidden rounded-2xl hidden sm:block border border-neutral-200 bg-white p-3 drop-shadow-sm">
+                <div className="relative overflow-hidden hidden sm:block">
                   <div className="flex items-center gap-2 text-neutral-700 font-semibold">
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
                       <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -609,19 +604,17 @@ const growthRoadmap = [
                   <div className="mt-3 relative">
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
                       {[
-                        "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM",
-                        "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM",
-                        "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM",
+                        "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM"
                       ].map((time) => (
-                        <button key={time} type="button"
-                          className={`rounded-xl border px-2 py-2 text-sm font-medium transition-all duration-200 ${
+                        <span key={time}
+                          className={`rounded-xl border px-2 py-2 text-sm text-center font-medium transition-all duration-200 ${
                             time === "10:00 AM"
                               ? "border-indigo-500 bg-gradient-to-b from-indigo-500 to-indigo-600 text-white drop-shadow-md drop-shadow-indigo-300/60"
                               : "border-neutral-200 bg-white text-neutral-700 hover:border-indigo-200 hover:bg-indigo-50"
                           }`}
                         >
                           {time}
-                        </button>
+                        </span>
                       ))}
                     </div>
                   </div>
@@ -661,11 +654,7 @@ const growthRoadmap = [
       </section>
 
       {/* Getting Started SECTION */}
-      <section className="relative overflow-hidden md:bg-gradient-to-br from-indigo-50 via-white to-violet-100 py-14 sm:py-20">
-          <div className="pointer-events-none absolute hidden sm:block inset-0">
-              <div className="absolute -left-16 top-8 h-72 w-72 rounded-full bg-indigo-400/25 blur-3xl" />
-              <div className="absolute right-8 bottom-16 h-44 w-44 rounded-full bg-violet-400/25 blur-3xl" />
-          </div>
+      <section className="relative overflow-hidden py-14 sm:py-20">          
           <div className="container px-4 sm:px-6 lg:px-8 mx-auto grid lg:grid-cols-2 gap-12 items-center">
               {/* LEFT CONTENT */}
               <div className="relative z-10 space-y-4">
@@ -698,12 +687,7 @@ const growthRoadmap = [
           </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">
-        <div className="absolute inset-0 hidden sm:block pointer-events-none">
-            <div className="absolute left-[-6rem] top-20 h-56 w-56 rounded-full bg-violet-400/20 blur-3xl" />
-            <div className="absolute right-[-3rem] top-10 h-44 w-44 rounded-full bg-indigo-400/20 blur-3xl" />
-            <div className="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/20 blur-3xl" />
-        </div>
+      <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">        
         <div className="relative mx-auto grid container px-4 sm:px-6 lg:px-8 gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
             {/* left: Title */}
             <div className="space-y-3">

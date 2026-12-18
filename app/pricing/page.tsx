@@ -269,12 +269,7 @@ export default async function PricingPage() {
         </section>
 
         {/* Value props */}
-        <section className="relative overflow-hidden pb-14 sm:py-20">
-          <div className="pointer-events-none absolute inset-0 hidden sm:block">
-            <div className="absolute -left-20 top-1/4 h-56 w-56 rounded-full bg-indigo-400/10 blur-3xl" />
-            <div className="absolute -right-16 bottom-0 h-64 w-64 rounded-full bg-violet-400/10 blur-3xl" />
-          </div>
-
+        <section className="relative overflow-hidden pb-14 sm:py-20">          
           <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
             <div className="mb-10 text-center md:mb-12">
               <Heading
@@ -399,14 +394,7 @@ export default async function PricingPage() {
         </section>
 
         {/* FAQ */}
-        <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">
-        
-            <div className="absolute inset-0 pointer-events-none hidden md:block">
-              <div className="absolute left-[-6rem] top-20 h-56 w-56 rounded-full bg-violet-400/20 blur-3xl" />
-              <div className="absolute right-[-3rem] top-10 h-44 w-44 rounded-full bg-indigo-400/20 blur-3xl" />
-              <div className="absolute bottom-0 left-1/2 h-64 w-64 -translate-x-1/2 rounded-full bg-emerald-400/20 blur-3xl" />
-            </div>
-
+        <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">                
             <div className="relative mx-auto grid container px-4 sm:px-6 lg:px-8 gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
               {/* left: Title */}
               <div className="space-y-3">
