@@ -162,9 +162,8 @@ const growthRoadmap = [
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
             <div className="absolute top-1/3 left-1/2 -translate-x-1/3 -translate-y-1/2 w-80 h-80 bg-indigo-600/30 rounded-full blur-3xl" />
         </div>
-
         <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 xl:grid-cols-2 items-center gap-6">
+          <div className="grid grid-cols-1 items-center xl:grid-cols-2 gap-10">
             {/* Left column - Content */}
             <div className="space-y-6">
               <Heading
@@ -173,7 +172,7 @@ const growthRoadmap = [
                 highlightText="Physiotherapy Clinics"
                 description="Stay on your role, forget the admin workload. GetSetTime - your patients book online appointments, receive automatic reminders, and your schedule stays organized."
                 headingTag="h1"
-                titleClassName="text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
+                titleClassName="text-[26px] sm:text-[30px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-black text-neutral-900 capitalize"
               />
               
               <div className="flex gap-2 max-[425px]:flex-col flex-row flex-wrap">
@@ -239,7 +238,7 @@ const growthRoadmap = [
       {/* Recurring sessions */}
       <section className="relative bg-slate-50 py-14 sm:py-20">        
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
             <div className="space-y-6">
               <Heading
                 badge="Recurring sessions"
@@ -322,10 +321,7 @@ const growthRoadmap = [
                 </div>
                 </ScreenGate>
 
-                <div className="relative space-y-4 bg-gradient-to-br from-white via-indigo-50/30 to-white p-4">
-                  {/* Decorative dotted backdrop */}
-                  <div className="pointer-events-none absolute inset-0 opacity-[0.5] [background-image:radial-gradient(rgba(99,102,241,0.12)_1px,transparent_1px)] [background-size:16px_16px]" aria-hidden />
-
+                <div className="relative space-y-4 bg-gradient-to-br from-white via-indigo-50/30 to-white p-4">                  
                   {/* Header */}
                   <div className="relative flex items-center gap-3">
                     <div className="relative shrink-0">
@@ -335,14 +331,10 @@ const growthRoadmap = [
                         </span>
                     </div>
                     <div className="min-w-0 flex-1">
-                      <span className="text-sm font-bold uppercase tracking-wider text-indigo-500">Physiotherapy Dashboard</span>
+                      <span className="text-xs font-bold uppercase tracking-wider text-indigo-500">Physiotherapy Dashboard</span>
                       <div className="truncate text-lg font-bold text-neutral-900">Camille Dubois</div>
                       <div className="truncate text-sm text-neutral-500">Physiotherapist · Booking overview</div>
-                    </div>
-                    <span className="hidden shrink-0 items-center gap-1.5 rounded-full bg-white px-2.5 py-1 text-sm font-semibold text-neutral-500 ring-1 ring-neutral-100 sm:inline-flex">
-                      <svg className="h-3 w-3 text-indigo-500" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
-                      This week
-                    </span>
+                    </div>                    
                   </div>
 
                   <ScreenGate minWidth={768}>
@@ -394,7 +386,6 @@ const growthRoadmap = [
                         </svg>
                         <div className="absolute inset-0 flex flex-col items-center justify-center">
                           <span className="text-2xl font-black text-neutral-900">86%</span>
-                          <span className="text-sm font-medium text-neutral-400">booked</span>
                         </div>
                       </div>
                     </div>
@@ -403,10 +394,9 @@ const growthRoadmap = [
 
                   {/* Next appointment + availability */}
                   <div className="relative grid grid-cols-1 gap-4 md:grid-cols-2">
-                    <div className="relative h-full overflow-hidden rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 p-4 text-white drop-shadow-md drop-shadow-indigo-500/20">
-                      <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-white/10" aria-hidden />
+                    <div className="relative h-full overflow-hidden rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 p-4 text-white drop-shadow-md drop-shadow-indigo-500/20">                      
                       <div className="relative space-y-1">
-                        <div className="flex items-center gap-1.5 text-sm font-medium uppercase tracking-wide text-white/80">
+                        <div className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-white/80">
                           <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                           Next appointment
                         </div>
@@ -421,17 +411,13 @@ const growthRoadmap = [
 
                     <div className="h-full rounded-xl md:border border-neutral-100 md:bg-white md:p-4 md:drop-shadow-sm">
                       <div className="mb-3 flex items-center justify-between">
-                        <div className="text-sm font-semibold uppercase tracking-wide text-neutral-500">Availability</div>
-                        <div className="flex items-center gap-2 text-sm font-medium text-neutral-500">
-                          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-emerald-400" />Open</span>
-                          <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-red-400" />Booked</span>
-                        </div>
+                        <div className="text-xs font-semibold uppercase tracking-wide text-neutral-500">Availability</div>                       
                       </div>
                       <div className="grid grid-cols-4 gap-1.5">
                         {["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "12:30"].map((time, i) => (
                           <span
                             key={i}
-                            className={`rounded-lg border px-1 py-1.5 text-center text-sm font-semibold transition hover:-translate-y-0.5 ${
+                            className={`rounded-lg border px-1 py-1.5 text-center text-xs font-medium transition hover:-translate-y-0.5 ${
                               time === "11:00"
                                 ? "border-red-200 bg-red-50 text-red-400 line-through decoration-red-300"
                                 : "border-emerald-200 bg-emerald-50 text-emerald-700"
@@ -442,21 +428,7 @@ const growthRoadmap = [
                         ))}
                       </div>
                     </div>
-                  </div>
-
-                  {/* Service tags */}
-                  <div className="relative flex flex-wrap gap-2">
-                    {[
-                      "Consultations",
-                      "Evaluations",
-                      "Treatments",
-                      "Follow-up",
-                      "Referrals",
-                      "Reports",
-                    ].map((tag, i) => (
-                      <span key={i} className="rounded-full border border-indigo-100 bg-indigo-50 px-2.5 py-1 text-sm font-semibold text-indigo-700">{tag}</span>
-                    ))}
-                  </div>
+                  </div>                  
                 </div>
               </div>
             </div>
@@ -467,15 +439,15 @@ const growthRoadmap = [
       {/* DAY-TO-DAY USE SECTION */}
       <section className="relative bg-slate-50 py-14 lg:py-20">
        <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center grid-cols-1 lg:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
             <ScreenGate minWidth={768}>
             {/* LEFT COLUMN */}
-            <div className="relative">
+            <div className="order-2 lg:order-1 relative">
               <Image src="/physiotherapy-services-day-bt-day.webp" alt="physiotherapy services available" className="h-full w-full object-cover rounded-xl" width={500} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" />
             </div>
             </ScreenGate>
             {/* RIGHT COLUMN */}
-            <div className="space-y-3">
+            <div className="order-1 lg:order-2 space-y-3">
               <Heading
                 badge="Day-to-Day Use"
                 title="Fits Smoothly, Feels Invisible, Acts as Your Team"
@@ -547,7 +519,7 @@ const growthRoadmap = [
       {/* Why Manual Scheduling SECTION */}
       <section className="relative overflow-hidden py-14 sm:py-20 bg-indigo-50">              
         <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 lg:grid-cols-2 items-start">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
             {/* Left */}
             <div className="space-y-4">
               <Heading
@@ -587,14 +559,14 @@ const growthRoadmap = [
                 </div>
               </div>
             </div>
-
+            
+            <ScreenGate minWidth={640}>
             {/* Right */}
-            <div className="relative rounded-xl border border-white/70 bg-white/90 p-4 drop-shadow-xl">
-              <ScreenGate minWidth={768}>
+            <div className="relative rounded-xl border border-white/70 bg-white/90 p-4 drop-shadow-xl">            
               <div className="grid gap-3 sm:grid-cols-[1.2fr_0.8fr]">
                 <div className="relative overflow-hidden hidden sm:block">
-                  <div className="flex items-center gap-2 text-neutral-700 font-semibold">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
+                  <div className="flex items-center gap-2 text-sm text-neutral-700 font-semibold">
+                    <span className="flex text-indigo-600">
                       <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                       </svg>
@@ -607,7 +579,7 @@ const growthRoadmap = [
                         "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM"
                       ].map((time) => (
                         <span key={time}
-                          className={`rounded-xl border px-2 py-2 text-sm text-center font-medium transition-all duration-200 ${
+                          className={`rounded-xl border px-2 py-2 text-xs text-center font-medium transition-all duration-200 ${
                             time === "10:00 AM"
                               ? "border-indigo-500 bg-gradient-to-b from-indigo-500 to-indigo-600 text-white drop-shadow-md drop-shadow-indigo-300/60"
                               : "border-neutral-200 bg-white text-neutral-700 hover:border-indigo-200 hover:bg-indigo-50"
@@ -621,74 +593,76 @@ const growthRoadmap = [
                 </div>
                 <div className="relative overflow-hidden rounded-2xl border border-neutral-200">
                   <Image src="/physiotherapy-realty.webp" alt="physiotherapy appointment schedule interface" width={700} height={700} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="h-full w-full object-cover" />
-                  <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-sm uppercase tracking-widest text-white">Smart slots</div>
+                  <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-xs uppercase tracking-widest text-white">Smart slots</div>
                 </div>
-              </div>
-              </ScreenGate>
-
+              </div>             
               <div className="md:mt-4 flex flex-wrap items-center justify-between">
-                <div className="font-semibold text-neutral-900">Physiotherapy Operations Board</div>
-                <span className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700">Overview</span>
+                <div className="text-sm font-semibold text-neutral-900">Physiotherapy Operations Board</div>
+                <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">Overview</span>
               </div>
               <div className="mt-4 grid gap-3 grid-cols-2">
                 <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
                   <div className="font-semibold text-indigo-500">Physiotherapy Consultation</div>
-                  <div className="mt-1 text-indigo-900">12 Slots · 7 Booked</div>
+                  <div className="mt-1 text-xs text-indigo-900">12 Slots · 7 Booked</div>
                 </div>
                 <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
                   <div className="font-semibold text-indigo-500">Physiotherapy Evaluation</div>
-                  <div className="mt-1 text-indigo-900">8 Slots · 5 Booked</div>
+                  <div className="mt-1 text-xs text-indigo-900">8 Slots · 5 Booked</div>
                 </div>
                 <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
                   <div className="font-semibold text-indigo-500">Physiotherapy Treatment</div>
-                  <div className="mt-1 text-indigo-900">9 Slots · 6 Booked</div>
+                  <div className="mt-1 text-xs text-indigo-900">9 Slots · 6 Booked</div>
                 </div>
                 <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
                   <div className="font-semibold text-indigo-500">Physiotherapy Follow-up</div>
-                  <div className="mt-1 text-indigo-900">11 Slots · 5 Booked</div>
+                  <div className="mt-1 text-xs text-indigo-900">11 Slots · 5 Booked</div>
                 </div>
               </div>
             </div>
+            </ScreenGate>
           </div>
         </div>
       </section>
 
       {/* Getting Started SECTION */}
       <section className="relative overflow-hidden py-14 sm:py-20">          
-          <div className="container px-4 sm:px-6 lg:px-8 mx-auto grid lg:grid-cols-2 gap-12 items-center">
-              {/* LEFT CONTENT */}
-              <div className="relative z-10 space-y-4">
-                  <Heading
-                    badge="Getting Started"
-                    title="Simple to Set Up, Easier to Run Every Day"
-                    description="No long onboarding process. No IT knowledge required. Most clinics are taking bookings within a single afternoon."
-                  />
-                  
-                  {growthRoadmap.map((point) => (
-                    <div key={point.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
-                      <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${point.iconWrap}`}>
-                        {point.icon}
-                      </div>
-                      <div className="min-w-0">
-                        <h5 className="text-md font-semibold text-slate-900">{point.title}</h5>
-                        <p>{point.detail}</p>
-                      </div>
+        <div className="mx-auto container px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+            {/* LEFT CONTENT */}
+            <div className="relative z-10 space-y-4">
+                <Heading
+                  badge="Getting Started"
+                  title="Simple to Set Up, Easier to Run Every Day"
+                  description="No long onboarding process. No IT knowledge required. Most clinics are taking bookings within a single afternoon."
+                />
+                
+                {growthRoadmap.map((point) => (
+                  <div key={point.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                    <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${point.iconWrap}`}>
+                      {point.icon}
                     </div>
-                  ))}
-              </div>
-              <ScreenGate minWidth={768}>
-              {/* RIGHT FEATURES GRID */}
-              <div className="relative">
-                  <div className="relative">
-                      <Image src="/physiotherapy-getting-started.webp" alt="Physiotherapy growth roadmap" width={600} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover" />
-                  </div>                                    
-              </div>
-              </ScreenGate>
+                    <div className="min-w-0">
+                      <h5 className="text-md font-semibold text-slate-900">{point.title}</h5>
+                      <p>{point.detail}</p>
+                    </div>
+                  </div>
+                ))}
+            </div>
+            <ScreenGate minWidth={768}>
+            {/* RIGHT FEATURES GRID */}
+            <div className="relative">
+                <div className="relative">
+                    <Image src="/physiotherapy-getting-started.webp" alt="Physiotherapy growth roadmap" width={600} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover" />
+                </div>                                    
+            </div>
+            </ScreenGate>
           </div>
+        </div>
       </section>
 
       <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">        
-        <div className="relative mx-auto grid container px-4 sm:px-6 lg:px-8 gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
+        <div className="mx-auto container px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
             {/* left: Title */}
             <div className="space-y-3">
                 <Heading
@@ -713,6 +687,7 @@ const growthRoadmap = [
             <div>
               <FaqSection items={faqItems} />
             </div>
+          </div>
         </div>
       </section>
 

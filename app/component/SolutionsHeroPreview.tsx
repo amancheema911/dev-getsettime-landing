@@ -468,8 +468,10 @@ export default function SolutionsHeroPreview() {
   return (
     <>       
         <div className="relative">
-            <div className="relative px-3 pt-8 pb-8 sm:px-6 sm:pt-10 sm:pb-10">
+            <div className="relative sm:px-3 sm:pt-8 sm:pb-8 sm:px-6 sm:pt-10 sm:pb-10">
+                <ScreenGate minWidth={640}>
                 <div aria-hidden className="absolute inset-4 -z-10 rounded-3xl border border-[#E2E8F0]/80 bg-gradient-to-b from-white/90 to-[#F1F5F9]/70 shadow-xs" />
+                </ScreenGate>
                 
                 <ScreenGate minWidth={1024}>
                     <div className="animate-float-slow absolute -top-1 left-2 z-30 hidden items-center gap-2.5 rounded-2xl border border-[#E2E8F0] bg-white/95 px-3.5 py-2.5 shadow-lg shadow-slate-900/5 backdrop-blur-md sm:left-6 sm:flex">
@@ -477,7 +479,7 @@ export default function SolutionsHeroPreview() {
                             <Icon name="check-circle" className="h-4 w-4" />
                         </div>
                         <div className="text-left">
-                            <p className="text-xs leading-tight font-bold text-[#0F172A]">Calendar synced</p>
+                            <div className="text-xs leading-tight font-bold text-[#0F172A]">Calendar synced</div>
                             <div className="text-sm font-medium text-slate-500">{activeIndustry.timeSlot}</div>
                         </div>
                     </div>
@@ -487,13 +489,21 @@ export default function SolutionsHeroPreview() {
                             <Icon name="message-circle" className="h-4 w-4" />
                         </div>
                         <div className="text-left">
-                            <p className="text-xs leading-tight font-bold text-[#0F172A]">Message status</p>
+                            <div className="text-xs leading-tight font-bold text-[#0F172A]">Message status</div>
                             <div className="text-sm text-emerald-500">Delivered instantly</div>
                         </div>
                     </div>
                 </ScreenGate>
 
-                <div className="relative grid grid-cols-12 items-start gap-3.5 sm:gap-5">
+                <div className="sm:hidden">
+                    <CollageCard
+                        card={activeIndustry}
+                        active
+                        frameClassName="aspect-[4/3] w-full"
+                        onSelect={() => handleSelectIndustry(activeIndex)}
+                    />
+                </div>
+                <div className="relative hidden grid-cols-12 items-start gap-3.5 sm:grid sm:gap-5">
                     <div className="col-span-6 flex flex-col gap-3.5 sm:gap-5">
                         {SLOT_ORDER.slice(0, 2).map((slot) => {
                             const card = displayedCards[slot];
@@ -526,9 +536,8 @@ export default function SolutionsHeroPreview() {
 
                 <div className="relative z-30 mt-5 w-full sm:absolute sm:bottom-2 sm:left-1/2 sm:mt-0 sm:w-[440px] sm:-translate-x-1/2 md:w-[465px]">
                     <div className="rounded-2xl border border-[#E2E8F0] bg-white/95 p-4 shadow-[0_22px_50px_-12px_rgba(15,23,42,0.18)] backdrop-blur-xl transition-all duration-300 sm:p-5">
-                        <div className="mb-2.5 flex items-center justify-between border-b border-slate-100 pb-2.5 text-xs font-medium text-slate-400">
-                            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-600">
-                            <Icon name="sparkles" className="h-3.5 w-3.5 text-[#5B5DFE]" />
+                        <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 text-xs font-medium text-slate-400">
+                            <span className="inline-flex items-center gap-1.5 font-semibold text-slate-600">                            
                             {activeIndustry.provider}
                             </span>
                             <span className="font-semibold text-[#5B5DFE]">{activeIndustry.badgeText}</span>
@@ -536,7 +545,7 @@ export default function SolutionsHeroPreview() {
 
                         <div className="flex items-center justify-between gap-4">
                             <div className="min-w-0 flex-1">
-                                <div className="flex min-h-[32px] items-center sm:min-h-[36px]">
+                                <div className="flex items-center">
                                     <h2 className="truncate font-serif text-2xl leading-none tracking-tight text-[#0F172A] italic sm:text-[1.75rem]">
                                     {typedService}
                                     <span aria-hidden className="animate-cursor ml-0.5 inline-block h-6 w-[2px] bg-[#5B5DFE] align-middle" />

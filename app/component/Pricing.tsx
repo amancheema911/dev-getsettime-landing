@@ -410,7 +410,7 @@ export default function Pricing({
                   description={includedBookings
                     ? `The first plan includes ${includedBookings} bookings ${includedPeriod}. Choose a plan based on the seats returned for your currency.`
                     : "Plan prices, seats, and booking limits load from the plans API."}
-                  titleClassName="text-2xl sm:text-3xl font-bold text-white md:text-4xl lg:text-[40px] capitalize"
+                  titleClassName="text-[20px] sm:text-[28px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-bold text-white capitalize"
                   descriptionClassName="text-indigo-50"
                 />
                 <div className="mt-6 flex flex-wrap gap-3 text-sm text-white">

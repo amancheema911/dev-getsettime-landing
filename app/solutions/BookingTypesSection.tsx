@@ -245,101 +245,103 @@ export default function BookingTypesSection() {
   }
 
   return (
-    <section className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20" aria-labelledby="booking-types-heading">      
-      <div className="relative mx-auto container grid grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
-        {/* Left Column */}
-        <div className="relative">
-          <Heading
-            badge="Flexible booking options"
-            title="Create Booking Options That Match Your Services"
-            description="Set up individual appointments, group sessions, or recurring bookings to suit the services you offer. Define appointment durations."
-          />                          
+    <section className="relative overflow-hidden bg-white py-14 sm:py-16 lg:py-20">      
+      <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+          {/* Left Column */}
+          <div className="relative">
+            <Heading
+              badge="Flexible booking options"
+              title="Create Booking Options That Match Your Services"
+              description="Set up individual appointments, group sessions, or recurring bookings to suit the services you offer. Define appointment durations."
+            />                          
 
-          <div className="mt-8 space-y-3.5">
-            {benefits.map((benefit) => (
-              <div key={benefit.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
-                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${benefit.iconWrap}`}>
-                  {benefit.icon}
-                </span>
-                <span className="min-w-0">
-                  <h5 className="text-md font-semibold text-slate-900">{benefit.title}</h5>
-                  <p>{benefit.description}</p>
-                </span>
-              </div>
-            ))}
+            <div className="mt-8 space-y-3.5">
+              {benefits.map((benefit) => (
+                <div key={benefit.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                  <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${benefit.iconWrap}`}>
+                    {benefit.icon}
+                  </span>
+                  <span className="min-w-0">
+                    <h5 className="text-md font-semibold text-slate-900">{benefit.title}</h5>
+                    <p>{benefit.description}</p>
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Right Column */}
-        <div className="relative">
-          <div ref={showcaseRef} className="relative">            
-            <div className="relative overflow-hidden rounded-2xl bg-white/95 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.09),0_4px_16px_-2px_rgba(15,23,42,0.04),0_0_0_1px_rgba(15,23,42,0.05)] backdrop-blur-md">
-              <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6">
-                <h2 className="text-sm font-bold tracking-tight text-slate-900 sm:text-base">Select meeting type</h2>
-                <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                  Interactive
-                </span>
-              </div>
+          {/* Right Column */}
+          <div className="relative">
+            <div ref={showcaseRef} className="relative">            
+              <div className="relative overflow-hidden rounded-2xl bg-white/95 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.09),0_4px_16px_-2px_rgba(15,23,42,0.04),0_0_0_1px_rgba(15,23,42,0.05)] backdrop-blur-md">
+                <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6">
+                  <h2 className="text-sm font-bold tracking-tight text-slate-900 sm:text-base">Select meeting type</h2>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-600">
+                    <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                    Interactive
+                  </span>
+                </div>
 
-              <div className="space-y-3 p-4 sm:p-6" role="listbox" aria-label="Meeting types">
-                {meetingOrder.map((type) => {
-                  const item = meetingPresets[type];
-                  const active = type === selected;
+                <div className="space-y-3 p-4 sm:p-6" role="listbox" aria-label="Meeting types">
+                  {meetingOrder.map((type) => {
+                    const item = meetingPresets[type];
+                    const active = type === selected;
 
-                  return (
-                    <button
-                      key={type}
-                      type="button"
-                      role="option"
-                      aria-selected={active}
-                      onClick={() => selectMeetingType(type)}
-                      className={`group relative flex w-full items-center justify-between rounded-xl border p-3.5 text-left transition duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:p-4 ${
-                        active ? item.activeCard : item.card
-                      }`}
-                    >
-                      <span className="flex min-w-0 items-start gap-3.5">
-                        <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ring-1 ${item.iconStyle}`}>
-                          <Icon name={item.icon} />
-                        </span>
-                        <span className="min-w-0">
-                          <span className="flex flex-wrap items-center gap-2">
-                            <span className={`text-sm font-bold ${item.titleStyle}`}>{item.label}</span>
-                            {item.badge ? (
-                              <span className="rounded-md border border-emerald-200 bg-emerald-100/90 px-1.5 py-0.5 text-xs font-semibold tracking-wider text-emerald-700 uppercase">
-                                {item.badge}
-                              </span>
-                            ) : null}
-                          </span>
-                          <span className="mt-1 block text-sm font-medium text-slate-700">{item.audience}</span>
-                          <span className="mt-0.5 block text-sm text-slate-500">{item.detail}</span>
-                        </span>
-                      </span>
-                      <span
-                        className={`ml-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-all ${
-                          active ? `${item.check} text-white` : "border border-slate-300 bg-white text-transparent"
+                    return (
+                      <button
+                        key={type}
+                        type="button"
+                        role="option"
+                        aria-selected={active}
+                        onClick={() => selectMeetingType(type)}
+                        className={`group relative flex w-full items-center justify-between rounded-xl border p-3.5 text-left transition duration-300 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 sm:p-4 ${
+                          active ? item.activeCard : item.card
                         }`}
                       >
-                        <Icon name="check" className="h-3 w-3" />
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+                        <span className="flex min-w-0 items-start gap-3.5">
+                          <span className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ring-1 ${item.iconStyle}`}>
+                            <Icon name={item.icon} />
+                          </span>
+                          <span className="min-w-0">
+                            <span className="flex flex-wrap items-center gap-2">
+                              <span className={`text-sm font-bold ${item.titleStyle}`}>{item.label}</span>
+                              {item.badge ? (
+                                <span className="rounded-md border border-emerald-200 bg-emerald-100/90 px-1.5 py-0.5 text-xs font-semibold tracking-wider text-emerald-700 uppercase">
+                                  {item.badge}
+                                </span>
+                              ) : null}
+                            </span>
+                            <span className="mt-1 block text-sm font-medium text-slate-700">{item.audience}</span>
+                            <span className="mt-0.5 block text-sm text-slate-500">{item.detail}</span>
+                          </span>
+                        </span>
+                        <span
+                          className={`ml-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-all ${
+                            active ? `${item.check} text-white` : "border border-slate-300 bg-white text-transparent"
+                          }`}
+                        >
+                          <Icon name="check" className="h-3 w-3" />
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
 
-              <div className="border-t border-slate-100 bg-slate-50/90 px-4 py-3.5 sm:px-6">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-                  <span className="font-medium text-slate-500">Preset:</span>
-                  <div key={selected} className="animate-fade-in flex flex-wrap items-center gap-2">
-                    <MetaPill icon={<Icon name="clock" className="h-3.5 w-3.5 text-slate-400" />} value={preset.duration} />
-                    <MetaPill icon={<Icon name="video" className="h-3.5 w-3.5 text-emerald-500" />} value={preset.location} />
-                    <MetaPill icon={<Icon name="shield" className="h-3.5 w-3.5 text-indigo-500" />} value={preset.rule} />
+                <div className="border-t border-slate-100 bg-slate-50/90 px-4 py-3.5 sm:px-6">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <span className="font-medium text-slate-500">Preset:</span>
+                    <div key={selected} className="animate-fade-in flex flex-wrap items-center gap-2">
+                      <MetaPill icon={<Icon name="clock" className="h-3.5 w-3.5 text-slate-400" />} value={preset.duration} />
+                      <MetaPill icon={<Icon name="video" className="h-3.5 w-3.5 text-emerald-500" />} value={preset.location} />
+                      <MetaPill icon={<Icon name="shield" className="h-3.5 w-3.5 text-indigo-500" />} value={preset.rule} />
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </div>       
+          </div>       
+        </div>
       </div>
     </section>
   );

@@ -236,9 +236,8 @@ export default function TutorAppointmentBookingSoftwarePage() {
                 <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
                 <div className="absolute top-1/3 left-1/2 -translate-x-1/3 -translate-y-1/2 w-80 h-80 bg-indigo-600/30 rounded-full blur-3xl" />
             </div>
-
             <div className="relative z-10 container mx-auto min-w-0 px-4 sm:px-6 lg:px-8">
-                <div className="grid items-center gap-8 sm:gap-10 xl:grid-cols-2 lg:gap-12">
+                <div className="grid grid-cols-1 items-center xl:grid-cols-2 gap-10">
                     {/* LEFT SIDE */}
                     <div className="relative min-w-0 space-y-5 sm:space-y-6">
                         <Heading
@@ -247,7 +246,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                             highlightText="Tutors and Educators"
                             description="Run your entire teaching schedule from one place. GetSetTime is tutoring scheduling software that automates online booking 24x7, manages your student roster, handles payments, and keeps every session organised — so your classes stay easy to book and easy to attend."
                             headingTag="h1"
-                            titleClassName="text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
+                            titleClassName="text-[26px] sm:text-[30px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-black text-neutral-900 capitalize"
                         />
 
                         <div className="flex gap-2 max-[425px]:flex-col flex-row flex-wrap">
@@ -332,7 +331,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                             <div className="truncate text-base font-bold tracking-tight text-neutral-900 sm:text-lg">Your teaching day at a glance</div>
                                         </div>
                                         <div className="flex shrink-0 items-center flex-row flex-wrap justify-end gap-2">
-                                            <span className="hidden rounded-xl border border-neutral-200/80 bg-white px-2.5 py-1.5 text-sm font-semibold text-neutral-600 shadow-sm sm:inline">Thu, Mar 19</span>
+                                            <span className="hidden rounded-xl border border-neutral-200/80 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-600 shadow-sm sm:inline">Thu, Mar 19</span>
                                         </div>
                                     </div>
                                     
@@ -345,7 +344,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                                     <div className="text-sm text-neutral-500">4 sessions · online & in-person</div>
                                                 </div>
                                             </div>
-                                            <span className="rounded-full bg-indigo-600 px-3 py-1 text-xs uppercase text-white">Now 09:00</span>
+                                            <span className="rounded-full bg-indigo-600 px-3 py-1 text-xs text-white">Now 09:00</span>
                                         </div>
                                         <div className="relative overflow-hidden rounded-xl border border-neutral-200/80 h-24">
                                             <div className="absolute inset-0 flex">
@@ -377,8 +376,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                         </div>
                                     </div>
 
-                                    <div className="grid gap-3 sm:grid-cols-2">
-                                        <ScreenGate minWidth={640}>
+                                    <div className="grid gap-3 min-[425px]grid-cols-2">                                        
                                         {/* Schedule column */}
                                         <div className="space-y-3">
                                             <div className="relative">                                                
@@ -400,9 +398,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                                     ))}
                                                 </div>
                                             </div>
-                                        </div>
-                                        </ScreenGate>
-
+                                        </div>                                        
                                         {/* Students column */}
                                         <div className="space-y-3">
                                             {/* Next lesson — under schedule column */}
@@ -413,15 +409,10 @@ export default function TutorAppointmentBookingSoftwarePage() {
                                                     </div>
                                                     <div className="space-y-1">
                                                         <div className="text-sm font-bold leading-snug">SAT Math with Ava Chen</div>
-                                                        <div className="text-sm leading-relaxed text-indigo-100">09:00 – 09:55 · Google Meet</div>
+                                                        <div className="text-xs leading-relaxed text-indigo-100">09:00 – 09:55 · Google Meet</div>
                                                         <div className="text-sm text-indigo-200/90">Weekly series · 12 sessions</div>
-                                                    </div>
-                                                    <div className="grid grid-cols-3 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-1">
-                                                        {["Meet option", "Reminder on", "Seat held"].map((chip) => (
-                                                            <span key={chip} className="rounded-lg border border-white/15 bg-white/10 px-1 py-1 text-center text-sm leading-tight">{chip}</span>
-                                                        ))}
-                                                    </div>
-                                                    <span className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-2 text-sm font-bold text-indigo-700 shadow-sm">
+                                                    </div>                                                    
+                                                    <span className="flex items-center justify-center gap-1.5 w-fit rounded-xl bg-white px-3 py-2 text-sm font-bold text-indigo-700 shadow-sm">
                                                         <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24" aria-hidden><path strokeLinecap="round" strokeLinejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
                                                         Join Google Meet
                                                     </span>
@@ -465,137 +456,139 @@ export default function TutorAppointmentBookingSoftwarePage() {
 
         {/* SHOWCASE SECTION */}
         <section className="relative overflow-hidden bg-slate-50 py-14 sm:py-20">            
-            <div className="relative z-10 container mx-auto grid items-center gap-6 px-4 sm:px-6 sm:px-8 sm:gap-10 lg:grid-cols-2">
-                {/* LEFT CONTENT */}
-                <div className="order-1 min-w-0 space-y-5 sm:space-y-6">
-                    <Heading
-                        badge="showcase"
-                        title="Software With Easy Setup To Book More Tutoring Sessions Online"
-                        description="Manage calendar, students, availability, and bookings from a single calm workspace built for tutors."
-                    />
+            <div className="mx-auto container px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+                    {/* LEFT CONTENT */}
+                    <div className="order-1 min-w-0 space-y-5 sm:space-y-6">
+                        <Heading
+                            badge="showcase"
+                            title="Software With Easy Setup To Book More Tutoring Sessions Online"
+                            description="Manage calendar, students, availability, and bookings from a single calm workspace built for tutors."
+                        />
 
-                    <div className="space-y-3.5">
-                        {showcasePoints.map((item) => (
-                            <div key={item.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
-                                <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${item.iconWrap}`}>
-                                    {item.icon}
-                                </span>
-                                <div className="min-w-0">
-                                    <h5 className="text-md font-semibold text-slate-900">{item.title}</h5>
-                                    <p>{item.detail}</p>
+                        <div className="space-y-3.5">
+                            {showcasePoints.map((item) => (
+                                <div key={item.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                                    <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${item.iconWrap}`}>
+                                        {item.icon}
+                                    </span>
+                                    <div className="min-w-0">
+                                        <h5 className="text-md font-semibold text-slate-900">{item.title}</h5>
+                                        <p>{item.detail}</p>
+                                    </div>
                                 </div>
-                            </div>
-                        ))}
+                            ))}
+                        </div>
                     </div>
-                </div>
 
-                {/* RIGHT GRAPHICS — dashboard */}
-                <div className="relative order-2 min-w-0">
-                    <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-indigo-400/15 blur-2xl" aria-hidden />
-                    <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white drop-shadow-xl">                        
-                        <div className="space-y-3 p-3 sm:p-4">
-                            {/* 01 — Live calendar & lessons */}
-                            <div className="rounded-xl border border-slate-100 bg-white p-3 drop-shadow-sm md:p-3">
-                                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                                    <div className="flex items-start gap-2">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-indigo-600 text-sm font-semibold text-white">01</span>
-                                        <div className="min-w-0">
-                                            <div className="text-sm font-semibold text-neutral-900">Today&apos;s lessons</div>
-                                            <div className="truncate text-sm text-neutral-500">Schedule · Google Meet · conflicts cleared</div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div className="mt-3 space-y-2">
-                                    {[
-                                        { time: "09:00", title: "SAT Math with Ava Chen", meta: "Google Meet ready · 55 min", status: "Next", statusClass: "bg-indigo-50 text-indigo-700 border-indigo-200" },
-                                        { time: "11:30", title: "IELTS Speaking · Ethan", meta: "Reminder sent · 45 min", status: "Soon", statusClass: "bg-amber-50 text-amber-700 border-amber-200" },
-                                        { time: "15:00", title: "Python basics · Maya", meta: "Google Meet · single session", status: "Confirmed", statusClass: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-                                    ].map((item, index) => (
-                                        <div key={item.time} className={`flex gap-2 flex-col rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 min-[450px]:flex-row sm:items-start sm:gap-3 ${index >= 2 ? "hidden sm:flex" : ""}`}>
-                                            <div className="shrink-0 min-[450px]:w-11 sm:pt-0.5 sm:text-center">
-                                                <div className="text-sm font-bold text-neutral-900">{item.time}</div>
-                                            </div>
-                                            <div className="min-w-0 flex-1">
-                                                <div className="flex flex-wrap gap-1 flex-row sm:items-start justify-between sm:gap-2">
-                                                    <div className="truncate text-sm font-semibold text-neutral-900">{item.title}</div>
-                                                    <span className={`w-fit shrink-0 rounded-full border px-2 py-1 text-sm font-semibold ${item.statusClass}`}>{item.status}</span>
-                                                </div>
-                                                <div className="truncate text-sm text-neutral-500">{item.meta}</div>
+                    {/* RIGHT GRAPHICS — dashboard */}
+                    <div className="relative order-2 min-w-0">
+                        <div className="pointer-events-none absolute -right-6 -top-6 h-28 w-28 rounded-full bg-indigo-400/15 blur-2xl" aria-hidden />
+                        <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white drop-shadow-xl">                        
+                            <div className="space-y-3 p-3 sm:p-4">
+                                {/* 01 — Live calendar & lessons */}
+                                <div className="rounded-xl border border-slate-100 bg-white p-3 drop-shadow-sm md:p-3">
+                                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                                        <div className="flex items-start gap-2">
+                                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-indigo-600 text-xs font-medium text-white">01</span>
+                                            <div className="min-w-0">
+                                                <div className="text-sm font-semibold text-neutral-900">Today&apos;s lessons</div>
+                                                <div className="truncate text-sm text-neutral-500">Schedule · Google Meet · conflicts cleared</div>
                                             </div>
                                         </div>
-                                    ))}
-                                </div>
-                            </div>
-
-                            {/* 02 Students + 03 Payments */}
-                            <div className="grid gap-3 sm:grid-cols-5">
-                                <div className="rounded-xl md:border md:border-slate-100 md:bg-white md:p-3 md:drop-shadow-sm sm:col-span-3">
-                                    <div className="flex items-start gap-2">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-600 text-sm font-bold text-white">02</span>
-                                        <div>
-                                            <div className="text-sm font-semibold text-neutral-900">Students &amp; bookings</div>
-                                            <div className="text-sm text-neutral-500">Status from the calendar</div>
-                                        </div>
                                     </div>
-
                                     <div className="mt-3 space-y-2">
                                         {[
-                                            { name: "Ava Chen", pkg: "SAT Math · 12-session series", status: "Confirmed", statusClass: "bg-indigo-50 text-indigo-700 border-indigo-200" },
-                                            { name: "Ethan Park", pkg: "IELTS · 8-session series", status: "Completed", statusClass: "bg-emerald-50 text-emerald-700 border-emerald-200" },
-                                            { name: "Maya Lopez", pkg: "Coding · single session", status: "No-show", statusClass: "bg-violet-50 text-violet-700 border-violet-200" },
-                                        ].map((student, index) => (
-                                            <div key={student.name} className={`rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 ${index >= 2 ? "hidden sm:block" : ""}`}>
-                                                <div className="flex items-center justify-between gap-2">
-                                                    <div className="min-w-0">
-                                                        <div className="truncate text-sm font-semibold text-neutral-900">{student.name}</div>
-                                                        <div className="truncate text-sm text-neutral-500">{student.pkg}</div>
+                                            { time: "09:00", title: "SAT Math with Ava Chen", meta: "Google Meet ready · 55 min", status: "Next", statusClass: "bg-indigo-50 text-indigo-700 border-indigo-200" },
+                                            { time: "11:30", title: "IELTS Speaking · Ethan", meta: "Reminder sent · 45 min", status: "Soon", statusClass: "bg-amber-50 text-amber-700 border-amber-200" },
+                                            { time: "15:00", title: "Python basics · Maya", meta: "Google Meet · single session", status: "Confirmed", statusClass: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+                                        ].map((item, index) => (
+                                            <div key={item.time} className={`flex gap-2 flex-col rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 min-[450px]:flex-row sm:items-start sm:gap-3 ${index >= 2 ? "hidden sm:flex" : ""}`}>
+                                                <div className="shrink-0 min-[450px]:w-11 sm:pt-0.5 sm:text-center">
+                                                    <div className="text-sm font-medium text-neutral-900">{item.time}</div>
+                                                </div>
+                                                <div className="min-w-0 flex-1">
+                                                    <div className="flex flex-wrap gap-1 flex-row sm:items-start justify-between">
+                                                        <div className="truncate text-sm font-semibold text-neutral-900">{item.title}</div>
+                                                        <span className={`w-fit shrink-0 rounded-full border px-2 py-1 text-xs font-medium ${item.statusClass}`}>{item.status}</span>
                                                     </div>
-                                                    <span className={`shrink-0 rounded-full border px-2 py-0.5 text-xs font-semibold ${student.statusClass}`}>{student.status}</span>
+                                                    <div className="truncate text-sm text-neutral-500">{item.meta}</div>
                                                 </div>
                                             </div>
                                         ))}
                                     </div>
                                 </div>
 
-                                <ScreenGate minWidth={640}>
-                                <div className="rounded-xl md:border md:border-slate-100 md:bg-white md:p-3 md:drop-shadow-sm sm:col-span-2">
-                                    <div className="flex items-start gap-2">
-                                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-600 text-sm font-bold text-white">03</span>
-                                        <div>
-                                            <div className="text-sm font-semibold text-neutral-900">Availability</div>
-                                            <div className="text-sm text-neutral-500">Shareable booking windows</div>
+                                {/* 02 Students + 03 Payments */}
+                                <div className="grid gap-3 sm:grid-cols-5">
+                                    <div className="rounded-xl md:border md:border-slate-100 md:bg-white md:p-3 md:drop-shadow-sm sm:col-span-3">
+                                        <div className="flex items-start gap-2">
+                                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-600 text-xs font-medium text-white">02</span>
+                                            <div>
+                                                <div className="text-sm font-semibold text-neutral-900">Students &amp; bookings</div>
+                                                <div className="text-sm text-neutral-500">Status from the calendar</div>
+                                            </div>
+                                        </div>
+
+                                        <div className="mt-3 space-y-2">
+                                            {[
+                                                { name: "Ava Chen", pkg: "SAT Math · 12-session series", status: "Confirmed", statusClass: "bg-indigo-50 text-indigo-700 border-indigo-200" },
+                                                { name: "Ethan Park", pkg: "IELTS · 8-session series", status: "Completed", statusClass: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+                                                { name: "Maya Lopez", pkg: "Coding · single session", status: "No-show", statusClass: "bg-violet-50 text-violet-700 border-violet-200" },
+                                            ].map((student, index) => (
+                                                <div key={student.name} className={`rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-2 ${index >= 2 ? "hidden sm:block" : ""}`}>
+                                                    <div className="flex items-center justify-between gap-2">
+                                                        <div className="min-w-0">
+                                                            <div className="truncate text-sm font-semibold text-neutral-900">{student.name}</div>
+                                                            <div className="truncate text-xs text-neutral-500">{student.pkg}</div>
+                                                        </div>
+                                                        <span className={`shrink-0 rounded-full border px-2 py-0.5 text-xs font-medium ${student.statusClass}`}>{student.status}</span>
+                                                    </div>
+                                                </div>
+                                            ))}
                                         </div>
                                     </div>
-                                    <div className="mt-3 grid grid-cols-2 gap-1.5">
-                                        {[
-                                            { label: "11:00", open: false },
-                                            { label: "11:30", open: true },
-                                            { label: "13:00", open: true },
-                                            { label: "14:30", open: true },
-                                            { label: "15:00", open: false },
-                                            { label: "17:00", open: true },
-                                        ].map((slot) => (
-                                            <span
-                                                key={slot.label}
-                                                className={`rounded-lg px-2 py-1.5 text-center text-xs font-semibold ${
-                                                    slot.open
-                                                        ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
-                                                        : "border border-red-200 bg-red-50 text-red-700 line-through"
-                                                }`}
-                                            >
-                                                {slot.label}
-                                            </span>
-                                        ))}
-                                    </div>
-                                    <div className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-2">
-                                        <div className="flex items-center gap-1.5">
-                                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                                            <span className="text-sm font-bold uppercase tracking-wide text-emerald-700">Active link</span>
+
+                                    <ScreenGate minWidth={640}>
+                                    <div className="rounded-xl md:border md:border-slate-100 md:bg-white md:p-3 md:drop-shadow-sm sm:col-span-2">
+                                        <div className="flex items-start gap-2">
+                                            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-sky-600 text-xs font-medium text-white">03</span>
+                                            <div>
+                                                <div className="text-sm font-semibold text-neutral-900">Availability</div>
+                                                <div className="text-sm text-neutral-500">Shareable bookings</div>
+                                            </div>
                                         </div>
-                                        <div className="mt-1 text-sm font-medium text-neutral-700">Shared on website, WhatsApp &amp; email</div>
+                                        <div className="mt-3 grid grid-cols-2 gap-1.5">
+                                            {[
+                                                { label: "11:00", open: false },
+                                                { label: "11:30", open: true },
+                                                { label: "13:00", open: true },
+                                                { label: "14:30", open: true },
+                                                { label: "15:00", open: false },
+                                                { label: "17:00", open: true },
+                                            ].map((slot) => (
+                                                <span
+                                                    key={slot.label}
+                                                    className={`rounded-lg px-2 py-1.5 text-center text-xs font-medium ${
+                                                        slot.open
+                                                            ? "border border-emerald-200 bg-emerald-50 text-emerald-700"
+                                                            : "border border-red-200 bg-red-50 text-red-600 line-through"
+                                                    }`}
+                                                >
+                                                    {slot.label}
+                                                </span>
+                                            ))}
+                                        </div>
+                                        <div className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-2">
+                                            <div className="flex items-center gap-1.5">
+                                                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                                                <span className="text-sm font-semibold tracking-wide text-emerald-700">Active link</span>
+                                            </div>
+                                            <div className="mt-1 text-xs font-medium text-neutral-700">Shared on website, WhatsApp &amp; email</div>
+                                        </div>
                                     </div>
+                                    </ScreenGate>
                                 </div>
-                                </ScreenGate>
                             </div>
                         </div>
                     </div>
@@ -605,12 +598,14 @@ export default function TutorAppointmentBookingSoftwarePage() {
 
         {/* STUDENT BOOKING FLOW SECTION */}
         <section className="relative overflow-hidden bg-[linear-gradient(180deg,#eef2ff_0%,#f8fafc_45%,#ffffff_100%)] py-14 sm:py-20">            
-            <div className="relative z-10 container mx-auto min-w-0 px-4 sm:px-6 lg:px-8">
-              <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-10">
+            <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
+              <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+                <ScreenGate minWidth={640}>
                 {/* LEFT CONTENT */}
                 <div className="relative order-2 min-w-0 lg:order-1 lg:pb-2">
                   <BookingFlowConsole steps={bookingSteps.map(({ step, title, description }) => ({ step, title, description }))} />
                 </div>
+                </ScreenGate>
 
                 {/* RIGHT CONTENT */}
                 <div className="order-1 min-w-0 space-y-4 lg:order-2">
@@ -647,7 +642,7 @@ export default function TutorAppointmentBookingSoftwarePage() {
                     wrapperClassName="text-center mb-6 space-y-4"                    
                 />
 
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {tutorCategories.map((category) => (
                         <Card
                             key={category.title}
@@ -663,31 +658,31 @@ export default function TutorAppointmentBookingSoftwarePage() {
 
         {/* FAQ SECTION */}
         <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">        
-            <div className="relative container mx-auto grid items-center gap-6 px-4 sm:px-6 lg:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-8">
-                {/* left: Title */}
-                <div className="min-w-0 space-y-3">
-                    <Heading
-                      badge="Frequently Asked Questions"
-                      title="Questions Tutors Ask Before Getting Started"
-                      description="GetSetTime is built for tutors who want to convert inquiries into confirmed lessons. Here are answers to the most common questions about our scheduling platform."
-                      titleClassName="text-2xl font-bold text-neutral-900 sm:text-3xl md:text-4xl lg:text-[40px] capitalize"
-                    />
-                    <ScreenGate minWidth={768}>
-                    <div className="grid gap-4 sm:grid-cols-2 mt-6">
-                        <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+            <div className="mx-auto container px-4 sm:px-6 lg:px-8">
+                <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+                    {/* left: Title */}
+                    <div className="space-y-3">
+                        <Heading
+                        badge="Frequently Asked Questions"
+                        title="Questions Tutors Ask Before Getting Started"
+                        description="GetSetTime is built for tutors who want to convert inquiries into confirmed lessons. Here are answers to the most common questions about our scheduling platform."                        
+                        />
+                        <ScreenGate minWidth={768}>
+                        <div className="grid gap-4 sm:grid-cols-2 mt-6">
+                            <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
 
-                        <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-7 w-7 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                        
-                        <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                        
-                        <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                            <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-7 w-7 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                            
+                            <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                            
+                            <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                        </div>
+                        </ScreenGate>
                     </div>
-                    </ScreenGate>
-
-                </div>
-                {/* right: FAQ Section */}
-                <div className="min-w-0">
-                    <FaqSection items={faqItems} />
+                    {/* right: FAQ Section */}
+                    <div>
+                        <FaqSection items={faqItems} />
+                    </div>
                 </div>
             </div>
         </section>

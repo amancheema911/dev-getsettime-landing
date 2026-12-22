@@ -78,9 +78,8 @@ export default function FeaturesNewPage() {
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
           <div className="absolute top-1/3 left-1/2 -translate-x-1/3 -translate-y-1/2 w-80 h-80 bg-indigo-600/30 rounded-full blur-3xl" />
         </div>
-
         <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 xl:grid-cols-2 items-center gap-6">
+          <div className="grid grid-cols-1 items-center xl:grid-cols-2 gap-10">
             {/* Left column - Content */}
             <div className="space-y-6">
               <Heading
@@ -89,7 +88,7 @@ export default function FeaturesNewPage() {
                 highlightText="Schedule Organised"
                 description="Let customers book 24/7 conveniently while you stay in control of your availability, services, and team. GetSetTime brings appointment scheduling into one place whether you run a clinic, salon, gym or other appointment-based business."
                 headingTag="h1"
-                titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
+                titleClassName="text-[26px] sm:text-[30px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-black text-neutral-900 capitalize"
               />
               <div className="flex gap-2 max-[425px]:flex-col flex-row flex-wrap">
                 <SigngoogleButton signupSource="" />
@@ -142,7 +141,6 @@ export default function FeaturesNewPage() {
                 </div>
               </ScreenGate>
             </div>
-
             {/* Right column - Interactive Demo */}
             <div className="relative">
               <FeatureHero />

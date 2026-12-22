@@ -78,12 +78,10 @@ export default function HeroBanner() {
         </div>
 
         <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 items-center gap-2 xl:grid-cols-2 lg:gap-4 ">
+            <div className="grid grid-cols-1 items-center gap-2 xl:grid-cols-2 sm:gap-10">
                 {/* Left column */}
-                <div className="space-y-5">
-                    
-                    <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize">
-                    Scheduling Software To Manage{" "} <span className="bg-gradient-to-r from-indigo-700 to-violet-600 bg-clip-text text-transparent">Appointments, Availability and Team</span></h1>
+                <div className="space-y-5">                    
+                    <h1 className="text-[26px] sm:text-[30px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-black text-neutral-900 capitalize">Scheduling Software To Manage{" "} <span className="bg-gradient-to-r from-indigo-700 to-violet-600 bg-clip-text text-transparent">Appointments, Availability and Team</span></h1>
 
                     <p>GetSetTime is a smart, fully automated scheduling software designed for service-based professionals and individuals tired of managing appointments.</p>
 
@@ -92,13 +90,13 @@ export default function HeroBanner() {
                         <DemoVideoButton />
                     </div>
 
-                    <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                     <span>No credit card required</span>
                     <span className="text-neutral-500">•</span>
                     <span>Free setup</span>
                     <span className="text-neutral-500">•</span>
                     <span>Cancel anytime</span>
-                    </p>
+                    </div>
 
                     <div className="hidden md:grid grid-cols-1 gap-3 sm:grid-cols-3">
                     

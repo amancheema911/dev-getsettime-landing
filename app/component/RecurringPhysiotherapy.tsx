@@ -191,7 +191,7 @@ export default function RecurringPhysiotherapy({
                   <span className="whitespace-nowrap text-[23px] font-extrabold leading-none tracking-tight">
                     {item.count} <span className="text-[11px] font-semibold tracking-normal">visits</span>
                   </span>
-                  <span className="text-[10px] leading-tight text-slate-500">{item.description}</span>
+                  <span className="text-xs leading-tight text-slate-500">{item.description}</span>
                 </button>
               ))}
             </div>
@@ -266,7 +266,7 @@ export default function RecurringPhysiotherapy({
           <fieldset className="min-w-0">
             <legend className="mb-2 flex w-full items-center justify-between gap-1 text-xs font-bold">
               Available times
-              <span className="flex items-center gap-1.5 text-[10px] font-semibold text-emerald-600">
+              <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-600">
                 <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 {provider.slots.length} sample slots
               </span>
@@ -278,7 +278,7 @@ export default function RecurringPhysiotherapy({
                   type="button"
                   aria-pressed={time === slot}
                   onClick={() => { setTime(slot); resetFeedback(); }}
-                  className={`min-h-[37px] whitespace-nowrap rounded-lg border px-1 py-2 text-xs font-semibold transition-colors min-[481px]:text-[10px] ${focusClass} ${time === slot ? "border-indigo-600 bg-indigo-600 text-white" : "border-slate-200 bg-white hover:border-indigo-300"}`}
+                  className={`min-h-[37px] whitespace-nowrap rounded-lg border px-1 py-2 text-xs font-semibold transition-colors min-[481px]:text-xs ${focusClass} ${time === slot ? "border-indigo-600 bg-indigo-600 text-white" : "border-slate-200 bg-white hover:border-indigo-300"}`}
                 >
                   {slot}
                 </button>
@@ -292,13 +292,13 @@ export default function RecurringPhysiotherapy({
           <div className="mb-3 flex items-center justify-between gap-2">
             <div>
               <h4 className="text-sm font-bold tracking-tight">Session timeline</h4>
-              <p className="mt-1 text-[11px] text-[#52627b]">
+              <div className="mt-1 text-xs">
                 {dates.length
                   ? `${shortDate(dates[0])} – ${shortDate(dates[dates.length - 1])}, ${dates[dates.length - 1].getUTCFullYear()}`
                   : "Select a valid start date"}
-              </p>
+              </div>
             </div>
-            <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-1 text-[10px] font-bold text-indigo-600">{dates.length} visits</span>
+            <span className="shrink-0 rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-600">{dates.length} visits</span>
           </div>
           <div className="grid grid-cols-2 gap-1.5 min-[481px]:grid-cols-4">
             {visibleDates.map((date, index) => (
@@ -310,12 +310,12 @@ export default function RecurringPhysiotherapy({
                 onClick={() => setSelected(index)}
                 className={`grid min-w-0 gap-1.5 rounded-[10px] border p-2.5 text-left transition-colors sm:px-2 ${focusClass} ${activeIndex === index ? "border-indigo-200 bg-indigo-50" : "border-slate-200 bg-white hover:border-indigo-300"}`}
               >
-                <span className="flex items-center justify-between gap-1 text-[9px] font-semibold text-slate-500">
+                <span className="flex items-center justify-between gap-1 text-xs font-semibold text-slate-500">
                   Visit {index + 1}
                   <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                 </span>
                 <span className="whitespace-nowrap text-[13px] font-bold leading-tight tracking-tight">{shortDate(date)}</span>
-                <span className="whitespace-nowrap text-[10px] text-slate-500 min-[851px]:text-[9px]">
+                <span className="whitespace-nowrap text-xs text-slate-500 min-[851px]:text-xs">
                   {formatDate(date, { weekday: "short" })} · {time}
                 </span>
               </button>

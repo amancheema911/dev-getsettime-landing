@@ -178,9 +178,9 @@ export default function AvailabilityFeature() {
   return (
     <section className="availability-stage relative overflow-hidden py-14 sm:py-20">
       <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">          
+        <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">          
           {/* Left column */}
-          <div className="relative min-w-0">
+          <div className="order-2 lg:order-1 relative">
             <div className="av-canvas relative overflow-hidden rounded-2xl border border-indigo-100/80 p-3 sm:overflow-visible sm:rounded-3xl sm:p-8 md:p-10 lg:p-12">
               <div className="pointer-events-none absolute inset-x-6 top-10 bottom-8 hidden rounded-2xl border border-white/80 bg-white/55 sm:inset-x-10 sm:top-12 sm:bottom-10 md:block" />
 
@@ -341,7 +341,7 @@ export default function AvailabilityFeature() {
           </div>
 
           {/* Right column */}
-          <div className="relative">
+          <div className="order-1 lg:order-2 relative">
             <Heading
               badge="Availability"
               title="Show Available Times That Fit Your Working Day"

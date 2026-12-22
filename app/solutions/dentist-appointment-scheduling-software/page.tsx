@@ -140,9 +140,8 @@ return (
             <div className="absolute bottom-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
             <div className="absolute top-1/3 left-1/2 -translate-x-1/3 -translate-y-1/2 w-80 h-80 bg-indigo-600/30 rounded-full blur-3xl" />
         </div>
-
         <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 xl:grid-cols-2 items-center gap-6">
+            <div className="grid grid-cols-1 items-center xl:grid-cols-2 gap-10">
                 {/* Left column - Content */}
                 <div className="space-y-6">
                     <Heading
@@ -151,7 +150,7 @@ return (
                         highlightText="Manage Your Appointments."
                         description="GetSetTime helps dentists automate bookings, reduce no-shows, and free up front-desk time — so your team can focus on patients, not phone calls."
                         headingTag="h1"
-                        titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
+                        titleClassName="text-[26px] sm:text-[30px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-black text-neutral-900 capitalize"
                     />
 
                     <div className="flex gap-2 max-[425px]:flex-col flex-row flex-wrap">
@@ -364,7 +363,7 @@ return (
     {/* Does it matter for Dentists SECTION */}
     <section className="bg-[#f5f7ff] py-16 relative overflow-hidden">        
         <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-10 lg:grid-cols-2">
+            <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
                 {/* Left column - Content */}
                 <div className="space-y-3">
                     <Heading
@@ -386,10 +385,10 @@ return (
                 </div>
                 {/* Right column - Interactive Demo */}                
                 <div className="w-full">
-                    <div className="rounded-2xl border border-slate-200/85 bg-white/80 p-4 shadow-showcase backdrop-blur-xl">
+                    <div className="rounded-2xl bg-white/80 p-4 shadow-xl backdrop-blur-xl">
                         <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
                             <div className="flex flex-col gap-4 md:col-span-7">
-                                <div className="widget-box flex items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
+                                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
                                     <div className="flex items-center gap-3">
                                         <div className="relative shrink-0">
                                             <Image
@@ -412,49 +411,46 @@ return (
                                             <div className="text-xs font-medium text-slate-500">Dental Specialist &bull; 8+ years</div>
                                         </div>
                                     </div>
-                                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">
-                                        <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]"></span>
-                                        Available
-                                    </span>
                                 </div>
 
-                                <div id="widget-booking" className="widget-box flex flex-1 flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
-                                <div>
-                                    <div className="mb-2.5 text-xs uppercase tracking-[0.09em] text-slate-400">Dental Clinic Services</div>
-                                    <div className="flex flex-wrap gap-2" id="service-pills">
-                                        <span className="service-pill rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Checkup</span>
-                                        <span className="service-pill rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Cleaning</span>
-                                        <span className="service-pill rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Filling</span>
-                                        <span className="service-pill rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Extraction</span>
-                                        <span className="service-pill rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Implant</span>
+                                <div id="widget-booking" className="flex flex-1 flex-col justify-between">
+                                    <div className="space-y-2">
+                                        <div className="mb-2.5 text-xs font-medium text-slate-400">Dental Clinic Services</div>
+                                        <div className="flex flex-wrap gap-2" id="service-pills">
+                                            <span className="rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-medium text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Checkup</span>
+                                            <span className="rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-medium text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Cleaning</span>
+                                            <span className="rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-medium text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Filling</span>
+                                            <span className="rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-medium text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Extraction</span>
+                                            <span className="rounded-full border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-xs font-medium text-[#5B5DFE] transition-all hover:border-indigo-200 hover:bg-indigo-100/70">Dental Implant</span>
+                                        </div>
+                                        <ScreenGate minWidth={768}>
+                                        <div className="font-bold text-neutral-900">Availability</div>
+                                        <div className="grid grid-cols-3 gap-2">
+                                            <span className="rounded-lg border px-2 py-2 text-xs text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md border-emerald-200 bg-emerald-50 text-emerald-700">09:00</span>
+                                            <span className="rounded-lg border px-2 py-2 text-xs text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md border-emerald-200 bg-emerald-50 text-emerald-700">09:30</span>
+                                            <span className="rounded-lg border px-2 py-2 text-xs text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md border-emerald-200 bg-emerald-50 text-emerald-700">10:00</span>
+                                            <span className="rounded-lg border px-2 py-2 text-xs text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md border-emerald-200 bg-emerald-50 text-emerald-700">10:30</span>
+                                            <span className="cursor-not-allowed rounded-xl border border-red-200/90 bg-red-50/80 py-2.5 text-xs font-bold text-center text-red-500 line-through">11:00</span>
+                                            <span className="rounded-lg border px-2 py-2 text-xs text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md border-emerald-200 bg-emerald-50 text-emerald-700">11:30</span>
+                                            <span className="rounded-lg border px-2 py-2 text-xs text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md border-emerald-200 bg-emerald-50 text-emerald-700">12:00</span>
+                                            <span className="rounded-lg border px-2 py-2 text-xs text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md border-emerald-200 bg-emerald-50 text-emerald-700">12:30</span>
+                                            <span className="rounded-lg border px-2 py-2 text-xs text-center transition-all duration-300 hover:-translate-y-0.5 hover:drop-shadow-md border-emerald-200 bg-emerald-50 text-emerald-700">1:00</span>
+                                        </div>
+                                        </ScreenGate>
                                     </div>
 
-                                    <div className="mb-2.5 mt-5 text-xs uppercase tracking-[0.09em] text-slate-400">Availability</div>
-                                    <div className="grid grid-cols-3 gap-2">
-                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">09:00</span>
-                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">09:30</span>
-                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">10:00</span>
-                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">10:30</span>
-                                        <span className="cursor-not-allowed rounded-xl border border-red-200/90 bg-red-50/80 py-2.5 text-xs font-bold text-center text-red-500 line-through">11:00</span>
-                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">11:30</span>
-                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">12:00</span>
-                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">12:30</span>
-                                        <span className="rounded-xl border border-emerald-200/90 bg-emerald-50/40 py-2.5 text-xs font-bold text-center text-slate-700 transition-all hover:border-emerald-400 hover:bg-emerald-50">1:00</span>
+                                    <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/90 px-3 py-2.5">
+                                        <div className="truncate text-xs font-semibold text-slate-700">
+                                        Selected: <span className="font-bold text-slate-900">Dental Cleaning at 09:30</span>
+                                        </div>
+                                        <span className="shrink-0 rounded-lg bg-[#5B5DFE] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all hover:bg-[#4A4CEE] active:scale-95">Confirm</span>
                                     </div>
-                                </div>
-
-                                <div className="mt-4 flex items-center justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/90 px-3 py-2.5">
-                                    <div className="truncate text-xs font-semibold text-slate-700">
-                                    Selected: <span className="font-bold text-slate-900">Dental Cleaning at 09:30</span>
-                                    </div>
-                                    <span className="shrink-0 rounded-lg bg-[#5B5DFE] px-3 py-1.5 text-[11px] font-bold text-white shadow-sm transition-all hover:bg-[#4A4CEE] active:scale-95">Confirm</span>
-                                </div>
                                 </div>
                             </div>
 
                             <div className="flex flex-col gap-4 md:col-span-5">
-                                <div className="widget-box rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
-                                    <div className="flex items-center justify-between">
+                                <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-card">
+                                    <div className="flex flex-wrap items-center justify-between">
                                         <div className="text-sm text-slate-700">Appointments growing</div>
                                         <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700">+38%</span>
                                     </div>
@@ -497,25 +493,27 @@ return (
                                     <div className="relative mt-2.5 text-sm font-bold text-white">Emma Wilson &middot; 11:00 AM</div>
                                     <div className="relative mt-0.5 text-xs font-medium text-indigo-100">Dental Checkup</div>
                                 </div>
-
-                                <div className="widget-box rounded-2xl border border-indigo-100 bg-indigo-50/75 p-4 shadow-card">
-                                    <div className="flex items-center justify-between">
-                                        <div className="text-xs uppercase text-[#5B5DFE]">
-                                            Patient Rating
+                                
+                                <ScreenGate minWidth={640}>
+                                <div className="grid grid-cols-2 items-center md:grid-cols-1 gap-2">
+                                    <div className="rounded-2xl border border-indigo-100 bg-indigo-50/75 p-4">
+                                        <div className="flex flex-wrap items-center justify-between">
+                                            <div className="font-medium text-neutral-500">
+                                                Patient Rating
+                                            </div>
+                                            <span className="text-xs font-bold text-emerald-600">+0.2</span>
                                         </div>
-                                        <span className="text-xs font-bold text-emerald-600">+0.2</span>
+                                        <div className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">4.9/5</div>                                        
                                     </div>
-                                    <div className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">4.9/5</div>                                        
-                                </div>
 
-                                <div className="widget-box flex items-center justify-between gap-2 rounded-2xl border border-emerald-200/80 bg-emerald-50/75 p-4 shadow-card">
-                                    <div>
-                                        <div className="text-xs uppercase text-emerald-700">Reminders Sent</div>
-                                        <div className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">126</div>
-                                    </div>
-                                    <span className="shrink-0 rounded-xl bg-[#10B981] px-3 py-2 text-xs font-bold text-white shadow-sm transition-all hover:bg-emerald-600 active:scale-95"
-                                    >Send Reminder</span>
+                                    <div className="rounded-2xl border border-emerald-100 bg-emerald-50/75 p-4">
+                                        <div className="flex flex-col justify-between">
+                                            <div className="font-medium text-neutral-500">Reminders Sent</div>
+                                            <span className="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">126</span>
+                                        </div>                                    
+                                    </div>   
                                 </div>
+                                </ScreenGate>
 
                             </div>
                         </div>
@@ -528,13 +526,16 @@ return (
     {/* Day-to-Day Use SECTION */}
     <section className="relative py-14 sm:py-20 overflow-hidden">
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-            <div className="grid items-center gap-6 lg:grid-cols-2">
+            <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+                <ScreenGate minWidth={768}>
                 {/* Left column - Content */}
-                <div className="relative">
+                <div className="order-2 lg:order-1 relative">
                     <Image src="/dentist-day-by-day.webp" alt="dentist services available" className="h-full w-full object-cover rounded-xl" width={500} height={500} priority={true} sizes="(max-width: 768px) 100vw, 50vw" />
                 </div>
+                </ScreenGate>
+
                 {/* Right column - Interactive Demo */}
-                <div className="relative space-y-3">
+                <div className="order-1 lg:order-2 relative space-y-3">
                     <Heading
                       badge="Day-to-Day Use"
                       title="Fits Smoothly, Feels Invisible, Acts as Your Team"
@@ -560,7 +561,7 @@ return (
     {/* Why Manual Scheduling SECTION */}
     <section className="relative overflow-hidden py-14 sm:py-20 bg-indigo-50">            
       <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-8 lg:grid-cols-2 items-start">
+        <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
           {/* Left */}
           <div className="space-y-4">
             <Heading
@@ -597,13 +598,13 @@ return (
             </div>
 
           </div>
+          <ScreenGate minWidth={640}>
           {/* Right */}
-          <div className="relative rounded-xl bg-white/90 p-4 drop-shadow-2xl backdrop-blur">
-            <ScreenGate minWidth={768}>
+          <div className="relative rounded-xl bg-white/90 p-4 drop-shadow-2xl backdrop-blur">        
             <div className="grid gap-3 sm:grid-cols-[1.2fr_0.8fr]">
               <div className="relative overflow-hidden hidden sm:block">
-                <div className="flex items-center gap-2 text-neutral-700 font-semibold">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
+                <div className="flex items-center gap-2 text-sm font-semibold text-neutral-700">
+                  <span className="flex text-indigo-600">
                     <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -616,7 +617,7 @@ return (
                       "9:00 AM", "9:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "12:00 PM", "12:30 PM", "1:00 PM", "1:30 PM", "2:00 PM", "2:30 PM", "3:00 PM", "3:30 PM", "4:00 PM", "4:30 PM"
                     ].map((time) => (
                       <span key={time}
-                        className={`rounded-xl border px-2 py-2 text-sm font-medium transition-all duration-200 ${
+                        className={`rounded-xl border px-2 py-2 text-xs text-center font-medium transition-all duration-200 drop-shadow-sm ${
                           time === "10:00 AM"
                             ? "border-indigo-500 bg-gradient-to-b from-indigo-500 to-indigo-600 text-white drop-shadow-md drop-shadow-indigo-300/60"
                             : "border-neutral-200 bg-white text-neutral-700 hover:border-indigo-200 hover:bg-indigo-50"
@@ -630,97 +631,101 @@ return (
               </div>
               <div className="relative overflow-hidden rounded-2xl border border-neutral-200">
                 <Image src="/dentist-realty.webp" alt="Dental Clinic Appointment Schedule Interface" width={700} height={700} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="h-full w-full object-cover" />
-                <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-sm uppercase tracking-widest text-white">Smart slots</div>
+                <div className="absolute left-2 top-2 rounded-md bg-indigo-600/90 px-2 py-1 text-xs uppercase tracking-widest text-white">Smart slots</div>
               </div>
-            </div>
-            </ScreenGate>
-
+            </div>            
             <div className="md:mt-4 flex flex-wrap items-center justify-between">
-              <div className="font-semibold text-neutral-900">Dental Clinic Operations Board</div>
-              <span className="rounded-full bg-indigo-50 px-3 py-1 text-sm font-medium text-indigo-700">Overview</span>
+              <div className="text-sm font-semibold text-neutral-900">Dental Clinic Operations Board</div>
+              <span className="rounded-full bg-indigo-50 px-3 py-1 text-xs font-medium text-indigo-700">Overview</span>
             </div>
             <div className="mt-4 grid gap-3 grid-cols-2">
               <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
                 <div className="font-semibold text-indigo-500">Dental Checkup</div>
-                <div className="mt-1 text-indigo-900">12 Slots · 7 Booked</div>
+                <div className="mt-1 text-xs text-indigo-900">12 Slots · 7 Booked</div>
               </div>
               <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
                 <div className="font-semibold text-indigo-500">Dental Cleaning</div>
-                <div className="mt-1 text-indigo-900">8 Slots · 5 Booked</div>
+                <div className="mt-1 text-xs text-indigo-900">8 Slots · 5 Booked</div>
               </div>
               <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
                 <div className="font-semibold text-indigo-500">Dental Filling</div>
-                <div className="mt-1 text-indigo-900">9 Slots · 6 Booked</div>
+                <div className="mt-1 text-xs text-indigo-900">9 Slots · 6 Booked</div>
               </div>
               <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3">
                 <div className="font-semibold text-indigo-500">Dental Extraction</div>
-                <div className="mt-1 text-indigo-900">11 Slots · 5 Booked</div>
+                <div className="mt-1 text-xs text-indigo-900">11 Slots · 5 Booked</div>
               </div>
             </div>
           </div>
+          </ScreenGate>
+
         </div>
       </div>
     </section>
 
     {/* Getting Started SECTION */}
     <section className="relative overflow-hidden py-14 sm:py-20">                
-        <div className="container px-4 sm:px-6 lg:px-8 mx-auto grid lg:grid-cols-2 gap-12">
-            {/* LEFT CONTENT */}
-            <div className="relative z-10 space-y-4">
-                <Heading
-                  badge="Getting Started"
-                  title="Simple to Set Up, Easier to Run Every Day"
-                  description="No long onboarding process. No IT knowledge required. Most clinics are taking bookings within a single afternoon."
-                />
-                <div className="relative space-y-3.5">
-                    {growthRoadmap.map((point) => (
-                        <div key={point.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
-                            <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${point.iconWrap}`}>
-                                {point.icon}
+        <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+                {/* LEFT CONTENT */}
+                <div className="relative z-10 space-y-4">
+                    <Heading
+                    badge="Getting Started"
+                    title="Simple to Set Up, Easier to Run Every Day"
+                    description="No long onboarding process. No IT knowledge required. Most clinics are taking bookings within a single afternoon."
+                    />
+                    <div className="relative space-y-3.5">
+                        {growthRoadmap.map((point) => (
+                            <div key={point.title} className="flex gap-4 rounded-2xl bg-white p-3 shadow-lg ring-1 ring-slate-100 sm:gap-5 sm:p-4">
+                                <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl sm:h-14 sm:w-14 ${point.iconWrap}`}>
+                                    {point.icon}
+                                </div>
+                                <div className="min-w-0">
+                                    <h5 className="text-md font-semibold text-slate-900">{point.title}</h5>
+                                    <p>{point.detail}</p>
+                                </div>
                             </div>
-                            <div className="min-w-0">
-                                <h5 className="text-md font-semibold text-slate-900">{point.title}</h5>
-                                <p>{point.detail}</p>
-                            </div>
-                        </div>
-                    ))}
+                        ))}
+                    </div>
                 </div>
+                <ScreenGate minWidth={768}>
+                {/* RIGHT FEATURES GRID */}
+                <div className="relative">                
+                    <Image src="/dentist-service-set-up.webp" alt="Dental Clinic Growth Roadmap" width={700} height={600} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover"/>
+                </div>
+                </ScreenGate>
             </div>
-            <ScreenGate minWidth={768}>
-            {/* RIGHT FEATURES GRID */}
-            <div className="relative">                
-                <Image src="/dentist-service-set-up.webp" alt="Dental Clinic Growth Roadmap" width={700} height={600} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="w-full h-full rounded-xl object-cover"/>
-            </div>
-            </ScreenGate>
         </div>
     </section>
 
     {/* FAQ SECTION */} 
     <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">                
-        <div className="relative mx-auto grid container px-4 sm:px-6 lg:px-8 gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
-            {/* left: Title */}
-            <div className="space-y-3">
-                <Heading
-                  badge="Frequently Asked Questions"
-                  title="Questions Dental Clinic Owners Ask Before Getting Started"
-                  description="GetSetTime is built for dental clinic owners who want to grow their business online. We answer the most common questions dental clinic owners have about our platform."
-                />
-                <ScreenGate minWidth={768}>
-                <div className="grid gap-4 sm:grid-cols-2  mt-6">
-                    <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+        <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+                {/* left: Title */}
+                <div className="space-y-3">
+                    <Heading
+                    badge="Frequently Asked Questions"
+                    title="Questions Dental Clinic Owners Ask Before Getting Started"
+                    description="GetSetTime is built for dental clinic owners who want to grow their business online. We answer the most common questions dental clinic owners have about our platform."
+                    />
+                    <ScreenGate minWidth={768}>
+                    <div className="grid gap-4 sm:grid-cols-2  mt-6">
+                        <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
 
-                    <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-7 w-7 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                    
-                    <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                    
-                    <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                        <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-7 w-7 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                        
+                        <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                        
+                        <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                    </div>
+                    </ScreenGate>
                 </div>
-                </ScreenGate>
-            </div>
 
-            {/* right: FAQ Section */}
-            <div>
-                <FaqSection items={faqItems} />
+                {/* right: FAQ Section */}
+                <div>
+                    <FaqSection items={faqItems} />
+                </div>
             </div>
         </div>
     </section>

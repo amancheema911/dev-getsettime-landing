@@ -78,7 +78,7 @@ export default function BlogPage() {
               highlightText="Services and Businesses"
               description="Discover expert tips, industry best practices, and the latest insights to help you streamline your appointment management and grow your business."
               headingTag="h1"
-              titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
+              titleClassName="text-[26px] sm:text-[30px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-black text-neutral-900 capitalize"
             />
           </div>
         </div>

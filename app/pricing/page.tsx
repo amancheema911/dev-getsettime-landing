@@ -172,98 +172,98 @@ export default async function PricingPage() {
   return (
     <>
         {/* Hero */}
-        <section className="relative overflow-hidden py-14 sm:py-20">
-          
+        <section className="relative overflow-hidden py-14 sm:py-20">        
           <div className="absolute inset-0 -z-10 hidden sm:block">
             <div className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-emerald-500/20 blur-3xl" />
             <div className="absolute top-1/3 left-1/2 h-80 w-80 -translate-x-1/3 -translate-y-1/2 rounded-full bg-indigo-600/30 blur-3xl" />
           </div>
+          <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-center xl:grid-cols-2 gap-10">
+              {/* Left section */}
+              <div className="space-y-6">
+                <Heading
+                  badge="Pricing"
+                  title="Affordable and Transparent, Choose The Best"
+                  highlightText="Appointment for Your Business and Team"
+                  description="Start scheduling by claiming the free plan. Collaboration features are available on Starter, Professional, and Enterprise—choose based on team size."
+                  headingTag="h1"
+                  titleClassName="text-[26px] sm:text-[30px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-black text-neutral-900 capitalize"
+                />
 
-          <div className="relative z-10 mx-auto grid container px-4 sm:px-6 lg:px-8 items-center gap-6 xl:grid-cols-2 lg:gap-14">
-            {/* Left section */}
-            <div className="space-y-6">
-              <Heading
-                badge="Pricing"
-                title="Affordable and Transparent, Choose The Best"
-                highlightText="Appointment for Your Business and Team"
-                description="Start scheduling by claiming the free plan. Collaboration features are available on Starter, Professional, and Enterprise—choose based on team size."
-                headingTag="h1"
-                titleClassName="text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black text-neutral-900 capitalize"
-              />
+                <div className="flex gap-2 max-[425px]:flex-col flex-row flex-wrap">
+                  <SigngoogleButton signupSource="pricing" />
+                  <Button buttonLink={`${BASE_URL}/support`} buttonText="Talk to sales" ariaLabel="Talk to sales" source="pricing" tone="dark" />
+                </div>
 
-              <div className="flex gap-2 max-[425px]:flex-col flex-row flex-wrap">
-                <SigngoogleButton signupSource="pricing" />
-                <Button buttonLink={`${BASE_URL}/support`} buttonText="Talk to sales" ariaLabel="Talk to sales" source="pricing" tone="dark" />
+                <div className="flex flex-wrap gap-2 font-medium text-neutral-600">
+                  {heroHighlights.map((item) => (
+                    item.key === "seats" ? (
+                      <RegionalPrice
+                        key={item.key}
+                        plan="extraSeat"
+                        prefix="Extra seats "
+                        suffix="/month + GST"
+                        className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-sm text-neutral-700 drop-shadow-sm"
+                      />
+                    ) : (
+                      <span key={item.key} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-sm text-neutral-700 drop-shadow-sm">
+                        {item.node}
+                      </span>
+                    )
+                  ))}
+                </div>
+                
+                <ScreenGate minWidth={640}>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
+                        <div className="flex items-center gap-2">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                </svg>
+                            </span>
+                            <div>
+                                <div className="text-sm font-bold text-neutral-900">250 Free Bookings</div>                              
+                            </div>
+                        </div>
+                        <div className="text-sm text-neutral-500">Included every month on Starter</div>
+                    </div>
+
+                    <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
+                        <div className="flex items-center gap-2">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
+                                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4 0m4 0a4 4 0 014 4" />
+                                </svg>
+                            </span>
+                            <div>
+                                <div className="text-sm font-bold text-neutral-900">Seat-Based Plans</div>
+                            </div>
+                        </div>
+                        <div className="text-sm text-neutral-500">Add providers anytime you grow</div>
+                    </div>
+
+                    <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
+                        <div className="flex items-center gap-2">
+                            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+                                <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg>
+                            </span>
+                            <div>
+                                <div className="text-sm font-bold text-neutral-900">Transparent INR</div>
+                            </div>
+                        </div>
+                        <div className="text-sm text-neutral-500">No per-booking fees on Starter</div>
+                    </div>
+                </div>
+                </ScreenGate>
               </div>
 
-              <div className="flex flex-wrap gap-2 font-medium text-neutral-600">
-                {heroHighlights.map((item) => (
-                  item.key === "seats" ? (
-                    <RegionalPrice
-                      key={item.key}
-                      plan="extraSeat"
-                      prefix="Extra seats "
-                      suffix="/month + GST"
-                      className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-sm text-neutral-700 drop-shadow-sm"
-                    />
-                  ) : (
-                    <span key={item.key} className="inline-flex items-center gap-1 rounded-full border border-neutral-200 bg-white/80 px-2 py-1.5 text-sm text-neutral-700 drop-shadow-sm">
-                      {item.node}
-                    </span>
-                  )
-                ))}
+              {/* Right section */}
+              <div className="mx-auto w-full">
+                <PricingHeroPreview />
               </div>
-              
-              <ScreenGate minWidth={640}>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
-                      <div className="flex items-center gap-2">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
-                              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                              </svg>
-                          </span>
-                          <div>
-                              <div className="text-sm font-bold text-neutral-900">250 Free Bookings</div>                              
-                          </div>
-                      </div>
-                      <div className="text-sm text-neutral-500">Included every month on Starter</div>
-                  </div>
-
-                  <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
-                      <div className="flex items-center gap-2">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-violet-50 text-violet-600">
-                              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M17 20h5v-2a4 4 0 00-3-3.87M9 20H4v-2a4 4 0 013-3.87m6-1.13a4 4 0 10-4 0m4 0a4 4 0 014 4" />
-                              </svg>
-                          </span>
-                          <div>
-                              <div className="text-sm font-bold text-neutral-900">Seat-Based Plans</div>
-                          </div>
-                      </div>
-                      <div className="text-sm text-neutral-500">Add providers anytime you grow</div>
-                  </div>
-
-                  <div className="rounded-2xl border border-neutral-100 bg-white p-3 drop-shadow-sm space-y-1">
-                      <div className="flex items-center gap-2">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
-                              <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                              </svg>
-                          </span>
-                          <div>
-                              <div className="text-sm font-bold text-neutral-900">Transparent INR</div>
-                          </div>
-                      </div>
-                      <div className="text-sm text-neutral-500">No per-booking fees on Starter</div>
-                  </div>
-              </div>
-              </ScreenGate>
-            </div>
-
-            {/* Right section */}
-            <div className="mx-auto w-full">
-              <PricingHeroPreview />
             </div>
           </div>
         </section>
@@ -334,7 +334,7 @@ export default async function PricingPage() {
         {/* Extra seats + trust why teams choose us */}
         <section className="relative overflow-hidden pb-14 sm:pb-20">
           <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
-              <div className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:gap-10">
+              <div className="grid lg:grid-cols-12 gap-10">
                 {/* left: Extra seats */}
                 <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-neutral-900 via-neutral-900 to-indigo-950 p-5 text-white drop-shadow-2xl sm:p-8 lg:col-span-5">
                   <div className="relative">
@@ -395,31 +395,32 @@ export default async function PricingPage() {
 
         {/* FAQ */}
         <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">                
-            <div className="relative mx-auto grid container px-4 sm:px-6 lg:px-8 gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
-              {/* left: Title */}
-              <div className="space-y-3">
-                  <Heading
-                  badge="Pricing FAQ"
-                  title="Questions before you subscribe?"
-                  description="Clear answers on bookings, GST, seats, and plan changes."
-                  />
-                  
-                  <ScreenGate minWidth={768}>
-                    <div className="grid gap-4 sm:grid-cols-2 mt-6 grid">
-                    <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-
-                    <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-8 w-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+            <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
+              <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+                {/* left: Title */}
+                <div className="space-y-3">
+                    <Heading
+                    badge="Pricing FAQ"
+                    title="Questions before you subscribe?"
+                    description="Clear answers on bookings, GST, seats, and plan changes."
+                    />
                     
-                    <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                    
-                    <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
-                    </div>
-                  </ScreenGate>
+                    <ScreenGate minWidth={768}>
+                      <div className="grid gap-4 sm:grid-cols-2 mt-6 grid">
+                      <Card title="Smart scheduling" description="Highlight automation, reminders, and live availability." icon={<svg className="h-8 w-8 text-violet-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
 
-              </div>
-              {/* right: FAQ Section */}
-              <div>
-                  <FaqSection items={pricingFaqItems as PricingFaqItem[]} />
+                      <Card title="Build trust" description="Reduce friction with short supportive answers and better clarity." icon={<svg className="h-8 w-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16.051 12.616a1 1 0 0 1 1.909.024l.737 1.452a1 1 0 0 0 .737.535l1.634.256a1 1 0 0 1 .588 1.806l-1.172 1.168a1 1 0 0 0-.282.866l.259 1.613a1 1 0 0 1-1.541 1.134l-1.465-.75a1 1 0 0 0-.912 0l-1.465.75a1 1 0 0 1-1.539-1.133l.258-1.613a1 1 0 0 0-.282-.866l-1.156-1.153a1 1 0 0 1 .572-1.822l1.633-.256a1 1 0 0 0 .737-.535z"/><path d="M8 15H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                      
+                      <Card title="Premium feel" description="Matches polished hero and feature sections better than a plain list." icon={<svg className="h-8 w-8 text-fuchsia-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                      
+                      <Card title="Easy growth" description="Scale bookings smoothly with structured workflows and clear next steps." icon={<svg fill="#00a63e" className="h-8 w-8" version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" enableBackground="new 0 0 512 512" stroke="#000000" strokeWidth="8.192"><g id="SVGRepo_bgCarrier" strokeWidth="0"></g><g id="SVGRepo_tracerCarrier" strokeLinecap="round" strokeLinejoin="round"></g><g id="SVGRepo_iconCarrier"> <g> <g> <path d="m266.1,237.1h-82.2c-6.2,0-10.4,5.2-10.4,10.4v243c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 10.4-10.4v-243c0-6.2-5.2-10.4-10.4-10.4zm-10.4,243h-61.4v-222.1h61.4v222.1z"></path> <path d="M103.7,272.6H21.5c-6.2,0-10.4,5.2-10.4,10.4v207.6c0,6.3,5.2,10.4,10.4,10.4h82.2c5.2,0,10.4-4.2,10.4-10.4V283 C114.1,276.7,108.9,272.6,103.7,272.6z M93.3,480.1H31.9V293.4h61.4V480.1z"></path> <path d="m499.2,157.8l-103-142.9c-4.2-5.2-12.5-5.2-16.6,0l-103,142.9c-4.2,5.9-2.6,15.6 8.3,15.6h51v317.1c0,6.3 5.2,10.4 10.4,10.4h82.2c5.2,0 10.4-4.2 11.4-10.4v-317h51c10.2,0 12.4-10.4 8.3-15.7zm-70.8-5.2c-6.2,0-10.4,5.2-10.4,10.4v317.1h-61.4-1v-317.1c0-6.3-5.2-10.4-10.4-10.4h-41.6l83.2-114.7 83.2,114.7h-41.6z"></path> </g> </g> </g></svg>} iconWrapperClassName = "flex h-8 w-8 items-center justify-center" wrapperClassName = "relative" />
+                      </div>
+                    </ScreenGate>
+                </div>
+                {/* right: FAQ Section */}
+                <div>
+                    <FaqSection items={pricingFaqItems as PricingFaqItem[]} />
+                </div>
               </div>
             </div>
         </section>

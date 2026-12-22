@@ -253,8 +253,8 @@ export default function TeamsServices() {
       <div className="pointer-events-none absolute inset-0 z-0 w-full bg-gradient-to-br from-transparent via-indigo-400/20 to-transparent" />
 
       <div className="relative z-[1] container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="w-full lg:col-span-6">
+        <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+          <div className="relative">
             <Heading
               badge="Team Scheduling"
               title="Make It Easier to Book the Right Service Provider"
@@ -278,7 +278,7 @@ export default function TeamsServices() {
             </div>
           </div>
 
-          <div className="w-full lg:col-span-6">
+          <div className="relative">
             <div className="relative">
               <div className="overflow-hidden rounded-2xl border border-slate-100/90 bg-white shadow-xl">
                 <div className="p-5 sm:p-7">

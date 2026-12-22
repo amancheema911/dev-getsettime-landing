@@ -1,6 +1,6 @@
 "use client";
-
 import { useEffect, useState, type ReactNode, type SVGProps } from "react";
+import ScreenGate from "@/app/component/ScreenGate";
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -181,7 +181,8 @@ export default function FeatureHero() {
 
   return (
     <div className="feature-hero-stage relative mx-auto w-full select-none max-w-[600px]">        
-      <div className="relative min-h-[520px] sm:min-h-[500px]">
+      <div className="relative sm:min-h-[500px]">
+        <ScreenGate minWidth={640}>
         {/* Team routing signal */}
         <div className="fh-float-a absolute top-10 left-0 z-20 w-[220px] sm:w-[250px]">
           <div className="fh-panel rounded-2xl p-3.5">           
@@ -236,10 +237,11 @@ export default function FeatureHero() {
             </div>
           </div>
         </div>
+        </ScreenGate>
 
         {/* Central booking page */}
-        <div className="absolute top-[92px] left-1/2 z-10 w-[min(100%,340px)] -translate-x-1/2 sm:top-[100px] sm:w-[400px]">
-          <div className="fh-anchor overflow-hidden rounded-[1.35rem]">
+        <div className="sm:absolute sm:top-[92px] sm:left-1/2 z-10 sm:w-[min(100%,340px)] sm:-translate-x-1/2 md:top-[100px] sm:w-[400px]">
+          <div className="fh-anchor overflow-hidden rounded-2xl">
             <div className={`relative fh-sheen flex items-center gap-2 bg-gradient-to-r px-3.5 py-2.5 ${theme.chrome}`}>
               <div className="flex items-center gap-1.5">
                 <span className="h-2 w-2 rounded-full bg-white/70" />
@@ -324,7 +326,7 @@ export default function FeatureHero() {
             </div>
           </div>
         </div>
-
+        <ScreenGate minWidth={640}>
         {/* Intake + sync signal */}
         <div className="fh-float-c absolute bottom-0 left-0 z-20 w-[230px] sm:w-[250px]">
           <div className="fh-panel rounded-2xl p-3.5">
@@ -364,6 +366,7 @@ export default function FeatureHero() {
             </div>
           </div>
         </div>
+        </ScreenGate>
       </div>      
     </div>
   );

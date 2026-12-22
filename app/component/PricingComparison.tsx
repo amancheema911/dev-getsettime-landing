@@ -331,20 +331,20 @@ export default function PricingComparison() {
                         >
                           {isPopular && (
                             <span
-                              className={`mb-1.5 inline-block text-xs font-bold uppercase tracking-wider ${
-                                isActive && isPopular ? "text-indigo-100" : "text-indigo-600"
-                              }`}
+                              className={`mb-2 inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium uppercase tracking-wider text-indigo-600 ring-1 ring-indigo-200`}
                             >
+                              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden></span>
                               Popular
                             </span>
                           )}
                           <span
-                            className={`block text-sm font-bold uppercase tracking-wide ${
+                            className={`block text-xs font-medium uppercase tracking-wide ${
                               isActive && isPopular ? "text-white" : "text-indigo-700"
                             }`}
                           >
                             {plan}
                           </span>
+                          
                           <span
                             className={`mt-1 block text-lg font-black leading-none sm:text-xl ${
                               isActive && isPopular ? "text-white" : "text-slate-900"

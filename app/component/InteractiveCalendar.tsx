@@ -144,7 +144,7 @@ export default function InteractiveCalendar() {
         <div className="absolute left-10 top-16 h-72 w-72 rounded-full bg-indigo-600/20 blur-3xl" />
       </div>
       <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-        <div className="relative grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+        <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
           {/* Left: Interactive Calendar */}
           <div className="order-2 lg:order-1 relative">
             <div className="relative rounded-xl bg-white drop-shadow-xl p-4">
@@ -230,7 +230,7 @@ export default function InteractiveCalendar() {
               description="Turn this section into a premium live experience instead of a flat illustration. Show a real calendar, active time slots, automation status, and booking flow so visitors instantly understand how powerful your platform feels."
             />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-1">
               {FEATURES.map((feature) => (
                 <CheckListItem key={feature} text={feature} />
               ))}

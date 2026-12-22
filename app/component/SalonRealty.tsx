@@ -1,5 +1,6 @@
 "use client";
 
+import ScreenGate from "./ScreenGate";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
@@ -51,7 +52,7 @@ export default function SalonRealty() {
   }, [toast]);
 
   return (       
-    <div className="grid h-full grid-cols-1 items-stretch gap-5 lg:grid-cols-2 lg:gap-6">
+    <div className="grid h-full grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:gap-6">
         <aside className="flex h-full flex-col justify-between rounded-[28px] border border-white/10 p-6 text-white shadow-xl [background-image:radial-gradient(circle_at_85%_0%,rgba(124,77,255,0.24),transparent_45%),linear-gradient(180deg,#1A1822_0%,#141318_100%)]">
             <div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
@@ -118,7 +119,8 @@ export default function SalonRealty() {
 
             <div className="text-xs font-normal text-white/50">All displayed names, appointments and figures are fictional examples.</div>
         </aside>
-
+        
+        <ScreenGate minWidth={768}>
         <div className="group relative h-full min-h-[380px] overflow-hidden rounded-[28px] border border-[#141318]/12 bg-[#141318] shadow-xl">                
                 <Image
                     src="/salon-bookings.webp"
@@ -143,6 +145,7 @@ export default function SalonRealty() {
                     </div>
                 </div>
         </div>
+        </ScreenGate>
     </div>    
   );
 }

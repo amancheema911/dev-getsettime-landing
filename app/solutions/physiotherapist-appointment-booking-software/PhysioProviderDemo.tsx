@@ -58,34 +58,11 @@ export default function PhysioProviderDemo() {
   }, [toast]);
 
   return (
-    <div className="physio-provider-demo relative mx-auto w-full max-w-xl select-none lg:max-w-none">      
+    <div className="physio-provider-demo relative mx-auto w-full select-none">      
       <div aria-hidden className="absolute right-2 bottom-4 -z-10 hidden h-72 w-72 rounded-3xl bg-gradient-to-br from-indigo-100/80 to-fuchsia-100/60 sm:block" />
 
-      <div className="relative pt-6 pb-8 sm:px-4">
-        <ScreenGate minWidth={640}>              
-        <div className="ppd-float-b relative z-30 mb-4 sm:absolute sm:-top-3 sm:right-0 sm:mb-0">
-          <div className="ppd-glass max-w-[230px] rounded-2xl p-3.5 sm:p-4">
-            <div className="mb-1 flex items-center gap-2">
-              <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
-                <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.2">
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-                  />
-                </svg>
-              </span>
-              <span className="text-xs font-bold tracking-wider text-slate-400 uppercase">
-                Booked online · 10:40 PM
-              </span>
-            </div>
-            <div className="text-sm leading-tight font-bold text-slate-900 sm:text-base">10:40 PM</div>
-            <div className="mt-0.5 text-sm text-slate-500">While the clinic was shut</div>
-          </div>
-        </div>
-        </ScreenGate>
-
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] border-4 border-white bg-slate-100 shadow-xl sm:mt-8 sm:mr-6 sm:ml-24 sm:aspect-[16/10]">
+      <div className="relative pt-6 pb-8 sm:px-4">        
+        <div className="relative aspect-[16/9] overflow-hidden rounded-[1.75rem] border-4 border-white bg-slate-100 shadow-xl sm:mt-8 sm:mr-6 sm:ml-24 sm:aspect-[16/10]">
           <Image
             src="/physiotherapy-appointment.webp"
             alt="Physiotherapist treating a patient on a clinic plinth"
@@ -163,8 +140,8 @@ export default function PhysioProviderDemo() {
           </div>
 
           <div className="ppd-glass rounded-2xl p-4 sm:mb-2 sm:w-[225px]">
-            <div className="mb-1 flex items-center justify-between gap-2">
-              <span className="text-xs font-bold tracking-wider text-slate-400 uppercase">
+            <div className="mb-1 flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
                 Paid class booking
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/70 bg-emerald-50 px-1.5 py-0.5 text-xs font-semibold text-emerald-700">

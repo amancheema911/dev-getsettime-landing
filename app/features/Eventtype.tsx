@@ -223,9 +223,9 @@ export default function Eventtype() {
   return (
     <section className="relative overflow-hidden bg-white py-14 sm:py-20">      
       <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">
-        <div className="w-full grid items-center gap-10 grid-cols-1 lg:grid-cols-2 lg:gap-14">
+        <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
           {/* Left Column */}
-          <div className="relative">
+          <div className="order-2 lg:order-1 relative">
             <div ref={showcaseRef} className="relative">            
               <div className="relative overflow-hidden rounded-2xl bg-white/95 shadow-[0_24px_48px_-12px_rgba(15,23,42,0.09),0_4px_16px_-2px_rgba(15,23,42,0.04),0_0_0_1px_rgba(15,23,42,0.05)] backdrop-blur-md">
                 <div className="flex items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-6">
@@ -296,8 +296,7 @@ export default function Eventtype() {
           </div>
 
           {/* Right Column */}
-          <div className="relative">
-            <div className="max-w-xl">              
+          <div className="order-1 lg:order-2 relative">            
               <Heading
                 badge="Scheduling flexibility"
                 title="Set Up Appointments  That Fit Around the Services You Offer"
@@ -317,7 +316,7 @@ export default function Eventtype() {
                   </div>
                 ))}
               </div>
-            </div>
+            
           </div>
         </div>
       </div>

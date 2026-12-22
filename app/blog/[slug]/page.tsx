@@ -89,7 +89,7 @@ export default async function BlogDetailPage({ params }: BlogDetailPageProps) {
       <section className="relative overflow-hidden pt-10">
         <div className="relative z-10 mx-auto container px-4 sm:px-6 lg:px-8">
           {/* Title */}
-          <h1 className="text-2xl sm:text-3xl font-bold leading-tight tracking-tight text-neutral-900 sm:text-4xl lg:text-5xl">{post.title}</h1>
+          <h1 className="text-[26px] sm:text-[30px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-black text-neutral-900 capitalize">{post.title}</h1>
           {/* Author + meta */}
           <div className="mt-4 flex flex-wrap items-center border-y border-black/8 py-4 gap-x-5 gap-y-3 text-sm">
             <div className="flex items-center gap-1">

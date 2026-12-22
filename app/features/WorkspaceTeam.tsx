@@ -153,9 +153,9 @@ export default function WorkspaceTeam() {
   return (    
     <section className="relative overflow-hidden py-14 sm:py-20">   
         <div className="relative mx-auto container px-4 sm:px-6 lg:px-8">        
-            <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+            <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
                 {/* Left Column */}
-                <div className="relative lg:col-span-6">                   
+                <div className="order-2 lg:order-1 relative">                   
                     <div className="relative">
                         {/* Stacked depth background card effect */}
                         <div aria-hidden="true" className="mx-4 -mb-1 h-3 rounded-t-2xl border-x border-t border-slate-200/70 bg-white/60" />
@@ -231,7 +231,7 @@ export default function WorkspaceTeam() {
                                                         <div className="flex items-center gap-1.5">
                                                             <h4 className="text-sm font-semibold text-slate-900 leading-tight">{member.name}</h4>
                                                         </div>
-                                                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm text-slate-500">
+                                                        <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
                                                             <Clock className="h-3 w-3 text-slate-400" />
                                                             <span>{member.duration}</span>
                                                             <span>·</span>
@@ -244,7 +244,7 @@ export default function WorkspaceTeam() {
 
                                                 {/* Clickable Role Badge (Demonstrating RBAC) */}
                                                 <span
-                                                className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-sm font-semibold transition-colors ${
+                                                className={`inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-xs font-semibold transition-colors ${
                                                     member.role === 'Admin'
                                                     ? 'border-violet-200 bg-violet-50 text-violet-700'
                                                     : member.role === 'Provider'
@@ -270,7 +270,7 @@ export default function WorkspaceTeam() {
                                                             ? 'Managed template locked by admin'
                                                             : 'Member can edit services'
                                                         }
-                                                        className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-sm font-medium transition-colors ${
+                                                        className={`inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium transition-colors ${
                                                         member.templateLocked
                                                             ? 'bg-amber-50 text-amber-700 border border-amber-200/70 hover:bg-amber-100/70'
                                                             : 'bg-slate-100 text-slate-600 border border-slate-200/70 hover:bg-slate-200/60'
@@ -299,7 +299,7 @@ export default function WorkspaceTeam() {
                                                         >
                                                             <span className="truncate">{service}</span>
                                                             {member.templateLocked && (
-                                                            <span className="text-sm text-slate-400">
+                                                            <span className="text-xs text-slate-400">
                                                                 Synced
                                                             </span>
                                                             )}
@@ -331,7 +331,7 @@ export default function WorkspaceTeam() {
 
                                         {/* Bottom Interactive Control Bar: Live Booking Status Toggle */}
                                         <div className="mt-3.5 flex items-center justify-between border-t border-slate-100 pt-2.5">
-                                            <span className="text-sm font-medium text-slate-500">
+                                            <span className="text-xs font-medium text-slate-500">
                                                 {member.active
                                                 ? 'Accepting bookings'
                                                 : 'New bookings paused'}
@@ -354,12 +354,7 @@ export default function WorkspaceTeam() {
                                 </div>
 
                                 {/* Interactive Prompt Hint Strip */}
-                                <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-100/80 bg-indigo-50/50 px-3.5 py-2 text-sm text-indigo-900/80">
-                                    <span className="flex items-center gap-1.5 font-medium">
-                                    <Settings2 className="h-3.5 w-3.5 text-indigo-600" />
-                                    Interactive preview: toggle locks, roles, or pause bookings
-                                    </span>                                    
-                                </div>
+                                <div className="mt-3.5 flex flex-wrap justify-between gap-2 rounded-xl border border-indigo-100/80 bg-indigo-50/50 px-3.5 py-2 text-sm text-indigo-900/80">Interactive preview: toggle locks, roles, or pause bookings</div>
                             </div>
 
                             {/* Subtle Clean Footer Attribution */}
@@ -374,7 +369,7 @@ export default function WorkspaceTeam() {
                 </div>
 
                 {/* Right Column */}
-                <div className="lg:col-span-6 lg:pl-6">
+                <div className="order-1 lg:order-2 relative">
                     <Heading
                         badge="administration"
                         title="Keep Your Workspaces & team administration Consistent"

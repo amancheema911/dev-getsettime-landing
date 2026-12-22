@@ -239,12 +239,12 @@ export default function DermatologyAppointmentSchedulingSoftware() {
             <div className="relative z-20 mx-auto container px-4 sm:px-6 lg:px-8">
                 <div className="space-y-6 lg:max-w-[calc(50%-3rem)]">
                     <Heading
-                        badge="Dermatologist Appointment Scheduling Software"
+                        badge="Dermatologist booking Software"
                         title="Patient Scheduling Software for"
                         highlightText="Dermatologists"
                         description="GetSetTime is built for modern skincare clinics to manage every booking seamlessly, from routine skin checks to specialised cosmetic procedures."
                         headingTag="h1"
-                        titleClassName="text-3xl font-black capitalize text-neutral-900 md:text-4xl xl:text-[50px]"
+                        titleClassName="text-[26px] sm:text-[30px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-black text-neutral-900 capitalize"
                     />
 
                     <CheckList
@@ -306,7 +306,7 @@ export default function DermatologyAppointmentSchedulingSoftware() {
                         </div>
 
                         <div className="mt-3">
-                          <p className="mb-2 text-sm font-semibold text-slate-800">Available Slots</p>
+                          <div className="mb-2 text-sm font-semibold text-slate-800">Available Slots</div>
                           <div className="flex flex-wrap gap-1.5">
                               {timeSlots.map((slot) => (
                               <span
@@ -327,17 +327,17 @@ export default function DermatologyAppointmentSchedulingSoftware() {
                     </div>
 
                     {/* Confirmation — bottom-right of image */}
-                    <div className="hidden lg:block absolute bottom-4 left-[35%] lg:left-[50%] xl:left-[40%] z-20 w-1/2 rounded-2xl bg-white p-3 shadow-[0_20px_55px_rgba(15,23,42,0.2)] sm:-bottom-4 sm:p-3.5 w-[min(88%,15.75rem)]">
+                    <div className="hidden lg:block absolute bottom-4 left-[35%] lg:left-[40%] xl:left-[40%] z-20 w-1/2 rounded-2xl bg-white p-3 shadow-[0_20px_55px_rgba(15,23,42,0.2)] sm:-bottom-4 sm:p-3.5 w-[min(88%,15.75rem)]">
                         <div className="flex items-center gap-3">
                         <Image src="/dermatology-patient-1.png" alt="Dr. Sarah Johnson" width={40} height={40} priority={true} sizes="(max-width: 768px) 100vw, 50vw" className="h-10 w-10 rounded-full object-cover"/>
                         <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-slate-900">Sarah Johnson</p>
-                            <div className="text-sm text-slate-500">Follow-up Visit</div>
+                            <div className="truncate text-sm font-semibold text-slate-900">Sarah Johnson</div>
+                            <div className="text-xs text-slate-500">Follow-up Visit</div>
                         </div>
                         </div>
                         <div className="mt-2 text-sm text-slate-400">{selectedDateLabel} · 11:30 AM</div>
                         <div className="mt-2.5">
-                        <span className="inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">Confirmed</span>
+                        <span className="inline-flex rounded-full bg-emerald-50 border border-emerald-200 px-2.5 py-1 text-xs font-semibold text-emerald-600">Confirmed</span>
                         </div>
                     </div>
                 </div>
@@ -350,7 +350,7 @@ export default function DermatologyAppointmentSchedulingSoftware() {
         <section className="bg-white lg:pt-10 pb-14 sm:pb-20">
             <div className="mx-auto container px-4 sm:px-6 lg:px-8">
                 <div className="rounded-2xl bg-indigo-50 px-4 py-8">
-                    <p className="text-center text-sm font-semibold text-neutral-600">Trusted by Dermatology Practices</p>
+                    <div className="text-center text-sm font-semibold text-neutral-600">Trusted by Dermatology Practices</div>
 
                     <div className="mt-6 flex flex-wrap justify-center gap-x-10 sm:gap-x-14 md:gap-x-20">
                     {trustItems.map((item) => (
@@ -390,14 +390,14 @@ export default function DermatologyAppointmentSchedulingSoftware() {
         {/* Easy to Use Section */}
         <section className="bg-white py-14 sm:py-20">
             <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
                     {/* Left — doctor dashboard mockup */}
-                    <div className="lg:col-span-7 relative mx-auto w-full">
+                    <div className="order-2 lg:order-1 lg:col-span-7 relative mx-auto w-full">
                         <Image src='/best-software-for-dermatology-practices.webp' alt='best software for dermatology practices' width={800} height={800} priority={true} sizes="(max-width: 768px) 100vw, 50vw" />
                     </div>
 
                     {/* Right — heading + checklist + CTA */}
-                    <div className="lg:col-span-5 space-y-6 lg:pl-2">
+                    <div className="order-1 lg:order-2 lg:col-span-5 space-y-6 lg:pl-2">
                         <Heading
                             badge="Easy to use"
                             title="Best Software for Dermatology Practices"
@@ -430,7 +430,8 @@ export default function DermatologyAppointmentSchedulingSoftware() {
 
         {/* FAQ SECTION */} 
         <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">                      
-            <div className="relative mx-auto grid container px-4 sm:px-6 lg:px-8 gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12">
+          <div className="mx-auto container px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
                 {/* left: Title */}
                 <div className="space-y-3">
                     <Heading
@@ -455,6 +456,7 @@ export default function DermatologyAppointmentSchedulingSoftware() {
                     <FaqSection items={faqItems} />
                 </div>
             </div>
+          </div>
         </section>
 
         {/* Call-to-Action Section */}

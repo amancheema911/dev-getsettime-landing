@@ -199,7 +199,7 @@ export default function PublicBooking() {
         </div>
 
         {/* 2. Compact Selection Summary Row: Department + Service & Specialist */}
-        <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-2.5 min-[575px]:grid-cols-2">
             {/* Selected Department Pill Card */}
             <div className="rounded-2xl border border-slate-200/85 bg-slate-50/70 p-3">
                 <div className="flex items-center justify-between text-xs uppercase tracking-wider text-slate-400">
@@ -303,7 +303,7 @@ export default function PublicBooking() {
               AVAILABLE TIMES
           </div>
 
-          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <div className="grid grid-cols-3 min-[500px]:grid-cols-4 gap-2 md:grid-cols-4">
               {TIME_SLOTS.map((slot) => (
               <div
                   key={slot.time}

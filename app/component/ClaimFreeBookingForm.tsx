@@ -194,11 +194,9 @@ export default function ClaimFreeBookingForm() {
 
   return (
     <div id="apply-form" className="mx-auto w-full rounded-2xl border border-neutral-200 bg-white p-4 drop-shadow-lg sm:p-6">
-      <div className="mb-4 text-center sm:mb-5">
-        <h2 className="text-lg font-bold text-neutral-900 sm:text-xl">Apply for Free Setup</h2>
-        <p className="mt-1 text-sm leading-relaxed text-neutral-500">
-          Fill out the form and we&apos;ll create your booking page free in 24 hours.
-        </p>
+      <div className="mb-4 xl:text-center sm:mb-5">
+        <div className="text-lg font-bold text-neutral-900 sm:text-xl">Apply for Free Setup</div>
+        <div className="mt-1 text-sm leading-relaxed text-neutral-500">Fill out the form and we&apos;ll create your booking page free in 24 hours.</div>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-3.5" aria-live="polite">
@@ -465,7 +463,7 @@ export default function ClaimFreeBookingForm() {
         <button
           type="submit"
           disabled={status === "sending"}
-          className="mt-1 flex w-full items-center justify-center gap-2 rounded-lg bg-[#3D3AF3] px-4 py-3.5 text-sm font-semibold text-white drop-shadow-md transition hover:bg-[#3532db] disabled:opacity-70 sm:py-3 cursor-pointer"
+          className="mt-1 flex items-center justify-center gap-2 rounded-lg bg-[#3D3AF3] px-4 py-3.5 text-sm font-semibold text-white drop-shadow-md transition hover:bg-[#3532db] disabled:opacity-70 sm:py-3 cursor-pointer"
         >
           {status === "sending" ? "Submitting…" : "Claim My Free Booking Page"}
         </button>

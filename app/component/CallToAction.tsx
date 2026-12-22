@@ -30,13 +30,13 @@ export default function CallToAction({
     <section className="w-full bg-gradient-to-br from-indigo-500/10 via-indigo-200/20 to-indigo-500/10 py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-indigo-600 to-indigo-500 p-4 sm:p-10">
-          <div className="relative grid grid-cols-1 items-center gap-6 lg:grid-cols-2">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
             <div className="space-y-4">
               <Heading
                 badge={badge}
                 title={title}
                 description={description}
-                titleClassName="text-2xl sm:text-3xl font-bold text-white md:text-4xl lg:text-[40px] capitalize"
+                titleClassName="text-[25px] sm:text-[28px] md:text-[30px] lg:text-[30px] xl:text-[40px] leading-[1.2] font-bold text-white capitalize"
                 descriptionClassName="text-white"
               />
 
@@ -64,7 +64,7 @@ export default function CallToAction({
               )}
             </div>
 
-            <div className="relative mx-auto hidden w-full lg:block">
+            <div className="relative mx-auto w-full">
               <div className="rounded-xl bg-white/14 backdrop-blur-xl sm:p-4">
                 <div className="rounded-xl bg-white p-3 drop-shadow-xl sm:p-4">
                   <h3 className="mt-2 text-xl font-semibold text-neutral-900">Send a message</h3>

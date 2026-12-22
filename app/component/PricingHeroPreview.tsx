@@ -1,6 +1,4 @@
-import Link from "next/link";
-import { BASE_URL, REGISTER_GOOGLE_URL } from "@/lib/config";
-import RegionalPrice from "./RegionalPrice";
+import ScreenGate from "./ScreenGate";
 
 export default function PricingHeroPreview() {
   return (    
@@ -310,7 +308,7 @@ export default function PricingHeroPreview() {
               </div>
             </div>
           </div>
-
+          <ScreenGate minWidth={640}>
           <div className="sm:col-span-5 flex flex-col justify-between gap-4">
             <div className="relative flex-1 min-h-[215px] flex items-center justify-center select-none">
               <div className="animate-float-delayed absolute -top-1 left-10 z-10">
@@ -457,6 +455,7 @@ export default function PricingHeroPreview() {
               </svg>
             </div>
           </div>
+          </ScreenGate>
         </div>
       </div>
     </div>    

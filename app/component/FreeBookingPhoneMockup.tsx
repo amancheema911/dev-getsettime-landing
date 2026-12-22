@@ -58,16 +58,16 @@ export default function FreeBookingPhoneMockup() {
           </div>
 
           <div className="space-y-4 px-3 pb-3">
-            <p className="text-sm font-semibold text-neutral-800">Your Business</p>
+            <div className="text-sm font-semibold text-neutral-800">Your Business</div>
 
             {/* Stepper */}
             <div className="flex flex-col gap-3">
-              <div className="text-sm text-center font-semibold text-neutral-800">Book Your Appointment</div>
+              <div className="text-sm text-center text-neutral-800">Book Your Appointment</div>
               <div className="flex items-center justify-between text-sm relative">
                 {["Service", "Time", "Details", "Confirm"].map((step, i) => (
                   <div key={step} className="flex flex-col items-center gap-0.5 relative z-10">
                     <span
-                      className={`flex h-4 w-4 items-center justify-center rounded-full font-bold ${
+                      className={`flex h-4 w-4 items-center justify-center rounded-full text-xs ${
                         i === 0
                           ? "bg-[#3D3AF3] text-white"
                           : i < 2
@@ -77,7 +77,7 @@ export default function FreeBookingPhoneMockup() {
                     >
                       {i + 1}
                     </span>
-                    <span className={i === 0 ? "font-semibold text-[#3D3AF3]" : "text-neutral-400"}>
+                    <span className={i === 0 ? "font-medium text-[#3D3AF3]" : "text-neutral-400"}>
                       {step}
                     </span>
                   </div>
@@ -105,28 +105,27 @@ export default function FreeBookingPhoneMockup() {
                           s.selected ? "border-[#3D3AF3] bg-[#3D3AF3]" : "border-neutral-300"
                         }`}
                       />
-                      <span className="font-medium text-neutral-700">{s.name}</span>
+                      <span className="text-xs font-medium text-neutral-700">{s.name}</span>
                     </span>
                   </div>
                 ))}
-              </div>
-              {/* <div className="mt-4 text-sm text-indigo-600">View More Services</div> */}
+              </div>              
             </div>
 
             {/* Calendar */}
-            <div className="mb-1 text-sm font-semibold text-neutral-800">Select Date &amp; Time</div>
+            <div className="mb-2 text-sm font-semibold text-neutral-800">Select Date &amp; Time</div>
             <div className="rounded-lg bg-white p-2 drop-shadow-sm">
               <div className="mb-1 flex items-center justify-between text-sm font-semibold text-neutral-700">
                 <span>‹</span>
                 <span>{monthLabel}</span>
                 <span>›</span>
               </div>
-              <div className="grid grid-cols-7 gap-0.5 text-center text-sm text-neutral-400">
+              <div className="grid grid-cols-7 gap-0.5 text-center text-xs text-neutral-400">
                 {days.map((d, i) => (
                   <span key={i}>{d}</span>
                 ))}
               </div>
-              <div className="mt-0.5 grid grid-cols-7 gap-1 text-center text-sm">
+              <div className="mt-0.5 grid grid-cols-7 gap-1 text-center text-xs">
                 {calendarDays.map((d, i) => (
                   <span
                     key={i}
@@ -149,7 +148,7 @@ export default function FreeBookingPhoneMockup() {
               {timeSlots.map((t, i) => (
                 <span
                   key={t}
-                  className={`rounded-md py-3 text-sm text-center font-medium ${
+                  className={`rounded-md py-3 text-xs text-center font-medium ${
                     i === 0
                       ? "bg-[#3D3AF3] text-white"
                       : "border border-neutral-200 bg-white text-neutral-600"

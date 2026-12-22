@@ -63,7 +63,7 @@ export default function TermsOfConditions() {
         </div>
 
         <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="bg-white rounded-2xl drop-shadow-sm border border-neutral-100 p-4 sm:p-12">
+          <div className="bg-white rounded-2xl drop-shadow-sm border border-neutral-100 p-4 sm:p-8">
             <div className="prose prose-neutral max-w-none">
               
               {/* Introduction */}

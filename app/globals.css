@@ -16,6 +16,7 @@ p{
   letter-spacing: .2px;
   word-spacing: 1px;
   font-weight: 300;
+  
 }
 
 /* Animations */
@@ -135,8 +136,9 @@ p{
   min-width: 100%;
 }
 .blog-content h1, .blog-content h2, .blog-content h3, .blog-content h4 {
-  font-weight: 500;
+  font-weight: 700;
   color: var(--color-neutral-900);
+  line-height: 1.2;
 }
 .blog-content h2 {
   font-size: 1.5rem;
@@ -277,6 +279,10 @@ p{
 
 @media (max-width: 639px) {
   .sg-max-639 { display: contents; }
+  
+  p{
+    font-size: 15px;    
+  }
 }
 
 @media (max-width: 1023px) {

@@ -142,7 +142,7 @@ export default function IntakeForm() {
   return (
     <section className="w-full bg-slate-50 py-14 sm:py-20 relative">        
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+            <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
             {/* Left Column */}
             <div className="relative">            
                 <Heading
@@ -172,18 +172,17 @@ export default function IntakeForm() {
             <div className="relative">
                 <div className="relative">             
                   {/* Layered Illustration Stage */}
-                  <div className="relative z-10 min-h-[520px] grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
-
+                  <div className="relative z-10 min-h-[520px] grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
                       {/* CENTRAL HERO BLOCK: Main Customer Booking Form Card */}
                       <div className="col-span-1 w-full z-20 rounded-2xl bg-white/98 border border-white shadow-xl overflow-hidden">
                         {/* Sleek #1d1f2b Dark Header Bar */}
                         <div className="bg-[#1d1f2b] px-5 py-4 text-white flex items-center justify-between gap-2">
                             <div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                                 <span className="text-sm font-bold tracking-tight text-white">
                                 Book Your Session
                                 </span>
-                                <span className="text-sm font-semibold px-2 py-0.5 rounded-full bg-white/10 text-indigo-200 border border-white/10">
+                                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-white/10 text-indigo-200 border border-white/10">
                                 {totalActiveFields} fields
                                 </span>
                             </div>
@@ -251,7 +250,7 @@ export default function IntakeForm() {
                                           <span className="text-sm font-semibold text-slate-700 truncate">
                                           {cf.name}
                                           </span>
-                                          <span className="text-sm font-semibold text-indigo-600 bg-indigo-50/50 px-1.5 py-0.2 rounded">
+                                          <span className="text-xs font-medium text-indigo-600 bg-indigo-50/50 px-1.5 py-0.2 rounded">
                                           Custom
                                           </span>
                                       </div>
@@ -287,14 +286,13 @@ export default function IntakeForm() {
                         {/* FLOATING BLOCK 2 (Bottom-Left Overlap): 'Custom Field Builder' Floating Card */}
                         <div className="w-full z-30 mt-4 sm:mt-0 rotate-[0.75deg] hover:rotate-0 hover:-translate-y-0.5 transition-transform duration-300">
                           <div className="rounded-2xl bg-white/95 border border-slate-200/90 p-3.5 shadow-lg">
-                              <div className="flex items-center justify-between mb-2">
-                              <span className="text-sm font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
-                                  <Plus className="w-3.5 h-3.5 text-indigo-600" />
-                                  Custom Field Builder
-                              </span>
-                              <span className="text-sm font-medium text-slate-400">
-                                  Live sync
-                              </span>
+                              <div className="flex flex-wrap items-center justify-between mb-2">
+                                <span className="text-sm font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">                                    
+                                    Custom Field Builder
+                                </span>
+                                <span className="text-sm font-medium text-slate-400">
+                                    Live sync
+                                </span>
                               </div>
 
                               {/* Inline Input + Add Button */}
@@ -347,42 +345,42 @@ export default function IntakeForm() {
                         </div> 
                         {/* FLOATING BLOCK 1 (Top-Left Overlap): 'Intake Toggles' Frosted Glass Pill Card */}
                         <div className="w-full z-30 mb-4 sm:mb-0 -rotate-1 hover:rotate-0 hover:-translate-y-0.5 transition-transform duration-300">
-                        <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-white p-3.5 shadow-lg">
-                            <div className="flex items-center justify-between mb-2.5">
-                            <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
-                                <SlidersHorizontal className="w-3 h-3 text-[#5B5DFE]" />
-                                Intake Toggles
-                            </span>
-                            <span className="text-xs font-semibold text-[#5B5DFE] bg-[#EEF0FF] px-1.5 py-0.5 rounded-md">
-                                {activeStandardList.length}/{STANDARD_FIELDS.length}
-                            </span>
-                            </div>
+                          <div className="rounded-2xl bg-white/95 backdrop-blur-md border border-white p-3.5 shadow-lg">
+                              <div className="flex items-center justify-between mb-2.5">
+                              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                                  <SlidersHorizontal className="w-3 h-3 text-[#5B5DFE]" />
+                                  Intake Toggles
+                              </span>
+                              <span className="text-xs font-semibold text-[#5B5DFE] bg-[#EEF0FF] px-1.5 py-0.5 rounded-md">
+                                  {activeStandardList.length}/{STANDARD_FIELDS.length}
+                              </span>
+                              </div>
 
-                            <div className="space-y-1.5">
-                            {STANDARD_FIELDS.map((field) => {
-                                const Icon = field.icon;
-                                const isOn = enabledFields[field.id];
-                                return (
-                                <span key={field.id} className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
-                                    isOn
-                                        ? "bg-[#EEF0FF]/65 border-indigo-200/85 text-slate-900"
-                                        : "bg-slate-50/80 border-slate-200/60 text-slate-400 hover:text-slate-600"
-                                    }`}
-                                >
-                                    <span className="flex items-center gap-2 text-[12px] font-semibold">
-                                    <Icon className={`w-3.5 h-3.5 ${ isOn ? "text-[#5B5DFE]" : "text-slate-400" }`}/>
-                                    <span>{field.shortLabel}</span>
-                                    </span>
+                              <div className="space-y-1.5">
+                              {STANDARD_FIELDS.map((field) => {
+                                  const Icon = field.icon;
+                                  const isOn = enabledFields[field.id];
+                                  return (
+                                  <span key={field.id} className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl border text-left transition-all duration-150 cursor-pointer ${
+                                      isOn
+                                          ? "bg-[#EEF0FF]/65 border-indigo-200/85 text-slate-900"
+                                          : "bg-slate-50/80 border-slate-200/60 text-slate-400 hover:text-slate-600"
+                                      }`}
+                                  >
+                                      <span className="flex items-center gap-2 text-[12px] font-semibold">
+                                      <Icon className={`w-3.5 h-3.5 ${ isOn ? "text-[#5B5DFE]" : "text-slate-400" }`}/>
+                                      <span>{field.shortLabel}</span>
+                                      </span>
 
-                                    {/* Compact Pill Switch */}
-                                    <span className={`relative inline-flex h-4 w-7 shrink-0 rounded-full p-0.5 transition-colors duration-200 ${ isOn ? "bg-[#5B5DFE]" : "bg-slate-200" }`}>
-                                    <span className={`h-3 w-3 rounded-full bg-white shadow-2xs transition-transform duration-200 ${ isOn ? "translate-x-3" : "translate-x-0" }`}/>
-                                    </span>
-                                </span>
-                                );
-                            })}
-                            </div>
-                        </div>
+                                      {/* Compact Pill Switch */}
+                                      <span className={`relative inline-flex h-4 w-7 shrink-0 rounded-full p-0.5 transition-colors duration-200 ${ isOn ? "bg-[#5B5DFE]" : "bg-slate-200" }`}>
+                                      <span className={`h-3 w-3 rounded-full bg-white shadow-2xs transition-transform duration-200 ${ isOn ? "translate-x-3" : "translate-x-0" }`}/>
+                                      </span>
+                                  </span>
+                                  );
+                              })}
+                              </div>
+                          </div>
                         </div> 
                       </div>              
                   </div>
