@@ -13,24 +13,14 @@ export const dynamic = "force-dynamic";
 const NONCE_COOKIE = "gst_one_tap_nonce";
 
 function landingOrigins(): string[] {
+  const configured = readAllowedOrigins(process.env.ONE_TAP_LANDING_ORIGINS, []);
   const base = process.env.NEXT_PUBLIC_BASE_URL?.trim().replace(/\/$/, "");
-  return readAllowedOrigins(process.env.ONE_TAP_LANDING_ORIGINS, [
-    "http://localhost:3001",
-    "https://www.getsettime.com",
-    "https://getsettime.com",
-    ...(base ? [base] : []),
-  ]);
+  if (base && !configured.includes(base)) configured.push(base);
+  return configured;
 }
 
 function appOrigin(): string {
-  const configured = process.env.ONE_TAP_APP_ORIGIN?.trim();
-  if (configured) return configured.replace(/\/$/, "");
-
-  if (process.env.NODE_ENV !== "production") {
-    return "http://localhost:3002";
-  }
-
-  return (process.env.NEXT_PUBLIC_LOGIN_URL?.trim() || "https://app.getsettime.com").replace(/\/$/, "");
+  return process.env.ONE_TAP_APP_ORIGIN?.trim().replace(/\/$/, "") || "";
 }
 
 function clearNonce(response: NextResponse) {
