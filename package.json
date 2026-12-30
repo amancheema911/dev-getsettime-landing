@@ -33,6 +33,8 @@
     "ip-geo"
   ],
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
     "next": "^16.4.6",
     "nodemailer": "^7.0.12",
     "react": "19.3.1",

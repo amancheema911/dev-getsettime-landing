@@ -126,7 +126,7 @@ export function findPublicPlan(catalog: PublicPlans | null | undefined, slug: st
 export function bookingSummary(plan: PublicPlan) {
   if (plan.bookingLimit === "unlimited") return "Unlimited bookings";
   if (plan.bookingLimitPeriod === "lifetime") return `${plan.bookingLimit} bookings included`;
-  return `${plan.bookingLimit} bookings/${plan.bookingLimitPeriod} included`;
+  return `${plan.bookingLimit} bookings/${plan.bookingLimitPeriod}`;
 }
 
 /** Annual billing discount from the plans API for this tier. */
@@ -174,7 +174,7 @@ export function toPricingTier(plan: PublicPlan): PricingTier {
     price: free ? "Free" : String(plan.price),
     period: plan.period,
     description: plan.description,
-    seatTitle: plan.seats > 0 ? `${plan.seats} seat${plan.seats === 1 ? "" : "s"} included` : undefined,
+    seatTitle: plan.seats > 0 ? `${plan.seats} seat${plan.seats === 1 ? "" : "s"}` : "",
     seatDescription: bookingSummary(plan),
     features: includedFeatures(plan),
     popular: plan.popular,

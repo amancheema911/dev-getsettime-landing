@@ -385,7 +385,7 @@ export default function Home() {
 
       <section className="relative overflow-hidden bg-[radial-gradient(circle_at_top_left,rgba(99,102,241,0.14),transparent_28%),radial-gradient(circle_at_top_right,rgba(168,85,247,0.16),transparent_24%),linear-gradient(180deg,#f8fafc_0%,#ffffff_48%,#f8fafc_100%)] py-14 sm:py-20">              
         <div className="mx-auto container px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
             {/* left: Title */}
             <div className="space-y-3">
               <Heading

@@ -313,7 +313,7 @@ export default async function PricingPage() {
           variant="page" 
           headerContent={{
             badge: "Free Price Card",
-            wrapperClassName: "mb-8 space-y-3 text-center",
+            wrapperClassName: "mb-2 space-y-3 text-center",
           }} 
           pricingSource="pricing-page"
         />

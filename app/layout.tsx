@@ -6,6 +6,7 @@ import PageJsonLd from "./component/PageJsonLd";
 import "./globals.css";
 import Navbar from "./component/Navbar";
 import Footer from "./component/Footer";
+import GoogleOneTap from "./component/auth/GoogleOneTap";
 
 const roboto = Roboto({
   variable: "--font-roboto",
@@ -23,11 +24,11 @@ export const metadata: Metadata = {
   title: "GetSetTime – Smart Scheduling App for Booking Automation",
   description: "Smart appointment automation for doctors, clinics, salons, and service professionals. Set up fast, reduce no-shows, and start scheduling automatically. Try GetSetTime - A Next-Gen Scheduling App and free demo available today.",
   robots: {
-    index: false,
-    follow: false,
+    index: true,
+    follow: true,
     googleBot: {
-      index: false,
-      follow: false,
+      index: true,
+      follow: true,
       "max-video-preview": -1,
       "max-image-preview": "large",
       "max-snippet": -1,
@@ -85,6 +86,8 @@ export default function RootLayout({ children, }: Readonly<{ children: React.Rea
         <noscript>
           <iframe src={`https://www.googletagmanager.com/ns.html?id=GTM-WBQPQS8H`} height={0} width={0} style={{ display: "none", visibility: "hidden" }} title="Google Tag Manager"/>
         </noscript>
+        
+        <GoogleOneTap />
 
         <Navbar />
         <main className="min-w-0 overflow-x-clip">
